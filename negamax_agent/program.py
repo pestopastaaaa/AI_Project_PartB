@@ -2,12 +2,14 @@
 # Project Part B: Game Playing Agent
 
 import time
+import random
 
 from referee.game import PlayerColor, Coord, Direction, \
     Action, PlaceAction, MoveAction, EatAction, CascadeAction
 from referee.game.board import Board, GamePhase
 from referee.game.constants import BOARD_N, PLACEMENT_TURNS, MAX_TURNS, INITIAL_STACK_HEIGHT
 from referee.game.coord import CARDINAL_DIRECTIONS 
+from .bitboard import BitboardState
 
 class Agent:
     """
@@ -31,8 +33,26 @@ class Agent:
         self.nodes_explored = 0
 
         # for transposition table to store previously evaluated game states
-        # TO-DO!
         self.transposition_table = {}
+
+        # killer heuristic storage
+        # stores up to 2 killer moves per depth level
+        self.killer_moves = [[None, None] for _ in range(30)]
+
+        # Zobrist Hashing setup
+        # Table: [square 0-63][piece_type]
+        # piece_types: 0=Empty, 1=Red Stack, 2=Blue Stack
+        # (Since stack height changes, we actually need to include height)
+        # Simplified for this game: [square][color][height 1-4]
+
+        self.zobrist_table = {}
+        for s in range(64):
+            for c in [PlayerColor.RED, PlayerColor.BLUE]:
+                for h in range(1, 5):
+                    self.zobrist_table[(s, c, h)] = random.getrandbits(64)
+        self.zobrist_red_turn = random.getrandbits(64)
+
+
 
 
     def action(self, **referee: dict) -> Action:
@@ -53,7 +73,11 @@ class Agent:
         if self.board.phase.value == 0:
             return self._get_smart_placement_move()
         
-        # 2. TIME MANAGEMENT SETUP
+        # 2. BITBOARD CONVERSION
+        # Convert the dictionary-based referee board into bits once per turn. 
+        initial_bit_state = BitboardState.from_referee_board(self.board._state)
+
+        # 3. TIME MANAGEMENT SETUP
         # Read the actual time remaining from the referee, default to 180 if not found
         total_time_left = referee.get("time_remaining", 180.0)
 
@@ -78,7 +102,7 @@ class Agent:
         try:
             # Iterative deepening: keep searching deeper until timeout
             while not self._is_time_up() and depth <= max_reasonable_depth:
-                action = self._find_best_move(depth, previous_best)
+                action = self._find_best_move(initial_bit_state, depth, previous_best)
 
                 if action:
                     best_action = action 
@@ -111,7 +135,7 @@ class Agent:
         return (time.time() - self.start_time) >= self.turn_time_limit
 
     
-    def _find_best_move(self, depth, previous_best) -> Action | None:
+    def _find_best_move(self, bit_state: BitboardState, depth: int, previous_best: Action) -> Action | None:
         """
         Find the best move at the given depth using negamax with alpha-beta pruning.
         """
@@ -120,66 +144,94 @@ class Agent:
         alpha = float('-inf')
         beta = float('inf')
 
-        # get legal moves in roughly ordered way
-        moves = self._get_legal_moves_ordered()
-        if previous_best in moves:
-            moves.remove(previous_best)
-            moves.insert(0, previous_best) # move the previous best to the front for better pruning
+        # We now use bit_state.generate_legal_states()
+        # This returns pairs of (Action, NewBitboardState)
+        moves = list(bit_state.generate_legal_states(self._color == PlayerColor.RED))
 
-        for move in moves:
-            # make move
-            self.board.apply_action(move)
-            try:
-                # Trigger interrupt if we are out of time
-                if self._is_time_up():
-                    raise TimeoutError()
+        # Move Ordering: Put previous best at the front
+        if previous_best:
+            moves.sort(key=lambda x: x[0] == previous_best, reverse=True)
 
-                # recursively evaluate
-                value = -self._negamax(depth - 1, -beta, -alpha)
-            finally:
-                # undo move
-                self.board.undo_action()
+        for action, next_state in moves:
+            if self._is_time_up(): raise TimeoutError()
 
-            # update best
+            # Negamax now happens entirely in bit-space
+            # We pass next_state (a BitboardState), not a referee board
+            value = -self._negamax(next_state, depth - 1, -beta, -alpha, not (self._color == PlayerColor.RED))
+            
             if value > best_value:
                 best_value = value
-                best_action = move
-
+                best_action = action
             alpha = max(alpha, value)
             if alpha >= beta:
-                break # beta cutoff
+                break
         
         return best_action
+
+
     
-    def _negamax(self, depth: int, alpha: float, beta: float) -> float:
+    def _negamax(self, bit_state: BitboardState, depth: int, alpha: float, beta: float, is_red_turn: bool) -> float:
         """
         Negamax with alpha-beta pruning.
         Returns the evaluation score from the perspective of the
         current player.
         """
+        # update exploration counter
         self.nodes_explored += 1
 
-        # leaf node or depth limit
-        if depth == 0 or self.board.game_over:
-            return self._evaluate()
+        # 1. Transposition Table Lookup
+        state_hash = bit_state.get_hash()
+        if state_hash in self.transposition_table:
+            cached_depth, cached_val = self.transposition_table[state_hash]
+            if cached_depth >= depth:
+                return cached_val
+        
+        # 2. Terminal Check (Win/Loss)
+        terminal_result = bit_state.is_terminal(is_red_turn)
+        
+        if terminal_result is not False:
+            # Determine who we are in this specific recursive call
+            current_player_color = PlayerColor.RED if is_red_turn else PlayerColor.BLUE
+            
+            # CASE 1: Game ended because someone has 0 pieces (Wiped out)
+            if isinstance(terminal_result, PlayerColor):
+                if terminal_result == current_player_color:
+                    return 10000 + depth  # Win: Higher depth = faster win
+                else:
+                    return -10000 - depth # Loss: Higher depth = faster loss (bad)
+
+            # CASE 2: Game ended because current player has no legal moves (Trapped)
+            if terminal_result is True:
+                # Being trapped on your turn is always a loss.
+                # We subtract depth so that a loss further away (smaller depth) 
+                # results in a "better" (less negative) score.
+                return -10000 - depth
+
+        # 3. Depth limit
+        if depth == 0:
+            # Pass is_red_turn to evaluate so it knows whose turn it is
+            return self._evaluate_bitboard(bit_state, is_red_turn)
 
         value = float('-inf')
+        move_found = False
 
-        for move in self._get_legal_moves_ordered():
-            self.board.apply_action(move)
-            try:
-                # Trigger interrupt if we are out of time
-                if self._is_time_up():
-                    raise TimeoutError()
+        # 4. Bitboard Loop
+        for _, next_state in bit_state.generate_legal_states(is_red_turn):
+            move_found = True
+            if self._is_time_up(): 
+                raise TimeoutError()
             
-                value = max(value, -self._negamax(depth - 1, -beta, -alpha))
-            finally:
-                self.board.undo_action()
-
+            # --- THE KEY SWITCH ---
+            # We flip 'is_red_turn' using 'not' and flip the score with '-'
+            res = -self._negamax(next_state, depth - 1, -beta, -alpha, not is_red_turn)
+            
+            value = max(value, res)
             alpha = max(alpha, value)
             if alpha >= beta:
                 break
-
+        
+        # 5. Store and Return
+        self.transposition_table[state_hash] = (depth, value)
         return value
 
     def _get_legal_moves_ordered(self) -> list[Action]:
@@ -276,6 +328,54 @@ class Agent:
         """
         moves = self._get_legal_moves_ordered()
         return moves[0] if moves else None
+    
+    def _evaluate_bitboard(self, bit_state: BitboardState, is_red_turn: bool) -> float:
+        """
+        Exact implementation of your original _evaluate function 
+        translated for BitboardState.
+        """
+        # 1. MOBILITY BONUS
+        # Reward having options, penalize being trapped
+        # We count how many legal states the CURRENT player can reach.
+        my_moves = 0
+        for _ in bit_state.generate_legal_states(is_red_turn):
+            my_moves += 1
+        
+        score = my_moves * 0.5
+        
+        # 2. BITBOARD ITERATION
+        # Instead of self.board._state.items(), we iterate 0-63
+        for i in range(64):
+            height = bit_state.heights[i]
+            if height == 0:
+                continue
+                
+            # Determine if this stack belongs to the player whose turn it is
+            is_my_piece = False
+            if is_red_turn:
+                if (bit_state.red_bits >> i) & 1:
+                    is_my_piece = True
+            else:
+                if (bit_state.blue_bits >> i) & 1:
+                    is_my_piece = True
+            
+            multiplier = 1 if is_my_piece else -1
+            
+            # 2a. MATERIAL
+            score += multiplier * height * 10
+            
+            # 2b. POSITION (Center Control)
+            # Convert index back to r, c for the coordinate check
+            r, c = divmod(i, 8) # BOARD_N is 8
+            if 2 <= r <= 5 and 2 <= c <= 5: # Expanded "Active" center
+                score += multiplier * 2
+                
+            # 3. THREAT EVALUATION
+            # If a stack is height 1, it's very vulnerable to being 'Eaten'
+            if height == 1:
+                score -= multiplier * 4
+
+        return score
     
     def _evaluate(self) -> float:
         """
