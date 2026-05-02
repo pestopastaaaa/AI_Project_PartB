@@ -1,7 +1,9 @@
 # COMP30024 Artificial Intelligence, Semester 1 2026
 # Project Part B: Game Playing Agent
 
+import asyncio
 import os
+import socket
 import sys
 import traceback
 from asyncio import subprocess, wait_for
@@ -39,6 +41,7 @@ class RemoteProcessClassClient:
         res_limit_tolerance: float,
         recv_timeout: float, # Hard timeout (s) for receiving a reply
         subproc_output: bool,
+        allow_stdin: bool = False,
         *cons_args, 
         log: LogStream=NullLogger(),
         **cons_kwargs
@@ -50,12 +53,16 @@ class RemoteProcessClassClient:
         self._res_limit_tolerance = res_limit_tolerance
         self._recv_timeout = recv_timeout
         self._subproc_output = subproc_output
+        self._allow_stdin = allow_stdin
         self._log = log
         self._cons_args = cons_args
         self._cons_kwargs = cons_kwargs
         self._proc: Process | None = None
         self._status: AsyncProcessStatus | None = None
         self._killed: bool = False
+        # Socket for human agent communication
+        self._socket_server: asyncio.Server | None = None
+        self._socket_conn = None
 
     @property
     def pid(self) -> int:
@@ -116,12 +123,27 @@ class RemoteProcessClassClient:
 
     async def _graceful_exit(self):
         assert self._proc is not None
-        assert self._proc.stdin is not None
 
-        # Gracefully end process by writing EOF to stdin
-        self._log.debug(
-            f"gracefully ending subprocess {self._proc.pid}...")
-        self._proc.stdin.write_eof()
+        # Gracefully end process by writing EOF to stdin or closing socket
+        if self._allow_stdin:
+            # For human agents: close the socket connection to signal EOF
+            if self._socket_conn is not None:
+                reader, writer = self._socket_conn
+                writer.close()
+                try:
+                    await writer.wait_closed()
+                except:
+                    pass
+            self._log.debug(f"gracefully ending subprocess {self._proc.pid}...")
+        else:
+            # For other agents: write EOF to stdin
+            if self._proc.stdin is not None:
+                self._log.debug(
+                    f"gracefully ending subprocess {self._proc.pid}...")
+                self._proc.stdin.write_eof()
+            else:
+                self._log.debug(f"gracefully ending subprocess {self._proc.pid}...")
+        
         await self._proc.wait()
 
     async def _kill(self):
@@ -133,23 +155,65 @@ class RemoteProcessClassClient:
 
     async def __aenter__(self):
         # Start subprocess
-        self._proc = await create_subprocess_exec(
-            sys.executable, "-m", _SUBPROC_MODULE,
-            m_pickle((
-                self._pkg, self._cls,
-                self._time_limit, self._space_limit,
-                self._res_limit_tolerance,
-                self._cons_args,
-                self._cons_kwargs
-            )),
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL if not self._subproc_output else None,
-            limit = _CHUNK_LIMIT_KB * 1000,
-            env=_SUBPROCESS_ENV,
-        )
+        # For human agents, allow stdin from parent (keyboard). For other agents, use pipe.
+        stdin_mode = None if self._allow_stdin else subprocess.PIPE
+        
+        # Set environment variable for subprocess to know if stdin should be allowed
+        env = _SUBPROCESS_ENV.copy()
+        if self._allow_stdin:
+            env["ALLOW_AGENT_STDIN"] = "true"
+            
+            # For human agents: create a socket server for method call communication
+            # This allows stdin to be inherited (for keyboard input)
+            async def handle_connection(reader, writer):
+                self._socket_conn = (reader, writer)
+            
+            self._socket_server = await asyncio.start_server(
+                handle_connection, '127.0.0.1', 0
+            )
+            
+            # Get the port that was assigned
+            addr = self._socket_server.sockets[0].getsockname()
+            socket_port = addr[1]
+            env["AGENT_SOCKET_PORT"] = str(socket_port)
+            self._log.debug(f"socket server listening on port {socket_port}")
+            
+            # Create subprocess with socket port
+            self._proc = await create_subprocess_exec(
+                sys.executable, "-m", _SUBPROC_MODULE,
+                m_pickle((
+                    self._pkg, self._cls,
+                    self._time_limit, self._space_limit,
+                    self._res_limit_tolerance,
+                    self._cons_args,
+                    self._cons_kwargs
+                )),
+                stdin=stdin_mode,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL if not self._subproc_output else None,
+                limit = _CHUNK_LIMIT_KB * 1000,
+                env=env,
+            )
+        else:
+            # For other agents: use stdin/stdout as normal
+            self._proc = await create_subprocess_exec(
+                sys.executable, "-m", _SUBPROC_MODULE,
+                m_pickle((
+                    self._pkg, self._cls,
+                    self._time_limit, self._space_limit,
+                    self._res_limit_tolerance,
+                    self._cons_args,
+                    self._cons_kwargs
+                )),
+                stdin=stdin_mode,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL if not self._subproc_output else None,
+                limit = _CHUNK_LIMIT_KB * 1000,
+                env=env,
+            )
+        
         assert self._proc is not None
-        assert self._proc.stdin is not None
+        assert self._proc.stdin is not None or self._allow_stdin
         self._log.debug(f"subprocess {self._proc.pid} started")
         
         # Expect ack that constructor was called
@@ -170,7 +234,6 @@ class RemoteProcessClassClient:
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         assert self._proc is not None
-        assert self._proc.stdin is not None
 
         if exc_type is not None:
             self._log.debug(f"an exception occured!")
@@ -182,8 +245,13 @@ class RemoteProcessClassClient:
                 self._log.debug(line)
 
         if not self._killed:
-            # Gracefully end process by writing EOF to stdin
+            # Gracefully end process
             await self._graceful_exit()
+
+        # Clean up socket server for human agents
+        if self._allow_stdin and self._socket_server is not None:
+            self._socket_server.close()
+            await self._socket_server.wait_closed()
 
         # Check for errors
         if self._proc.returncode != 0 and not self._killed:
@@ -197,15 +265,31 @@ class RemoteProcessClassClient:
 
         async def call(*args, **kwargs):
             assert self._proc is not None
-            assert self._proc.stdin is not None
             assert self._proc.stdout is not None
 
             # Send method call, wait for result
-            self._log.debug(
-                f"send method call request to subprocess "
-                f"{self._proc.pid} (stdin)"
-            )
-            self._proc.stdin.write(m_pickle((name, args, kwargs)))
+            if self._allow_stdin:
+                # For human agents: write to socket connection
+                if self._socket_conn is None:
+                    raise RuntimeError("Socket not connected for human agent")
+                reader, writer = self._socket_conn
+                self._log.debug(
+                    f"send method call request to subprocess "
+                    f"{self._proc.pid} (socket)"
+                )
+                writer.write(m_pickle((name, args, kwargs)))
+                await writer.drain()
+
+            else:
+                # For other agents: write to stdin
+                assert self._proc.stdin is not None
+                self._log.debug(
+                    f"send method call request to subprocess "
+                    f"{self._proc.pid} (stdin)"
+                )
+                self._proc.stdin.write(m_pickle((name, args, kwargs)))
+                # No flush needed for pipes; .write() is sufficient
+
             return await self._recv_reply()
 
         return call
