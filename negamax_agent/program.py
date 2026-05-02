@@ -62,6 +62,8 @@ class Agent:
         self.turn_time_limit = min(3.0, total_time_left * 0.05) - 0.1
 
         best_action = None
+        # track the best move from previous depth 
+        previous_best = None
         depth = 1
 
         # DYNAMIC DEPTH MANAGEMENT
@@ -76,10 +78,11 @@ class Agent:
         try:
             # Iterative deepening: keep searching deeper until timeout
             while not self._is_time_up() and depth <= max_reasonable_depth:
-                action = self._find_best_move(depth)
+                action = self._find_best_move(depth, previous_best)
 
-                if action is not None:
+                if action:
                     best_action = action 
+                    previous_best = action
 
                 depth += 1
 
@@ -108,7 +111,7 @@ class Agent:
         return (time.time() - self.start_time) >= self.turn_time_limit
 
     
-    def _find_best_move(self, depth) -> Action | None:
+    def _find_best_move(self, depth, previous_best) -> Action | None:
         """
         Find the best move at the given depth using negamax with alpha-beta pruning.
         """
@@ -119,6 +122,9 @@ class Agent:
 
         # get legal moves in roughly ordered way
         moves = self._get_legal_moves_ordered()
+        if previous_best in moves:
+            moves.remove(previous_best)
+            moves.insert(0, previous_best) # move the previous best to the front for better pruning
 
         for move in moves:
             # make move

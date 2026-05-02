@@ -41,9 +41,12 @@ class Agent:
         """
 
         start_time = time.time()
-        # safety margin of max 5 seconds per move
-        time_limit = 5.0
+        total_time_left = referee.get("time_remaining", 180.0)
+        time_limit = min(3.0, total_time_left * 0.05) - 0.1
 
+        # PLACEMENT BYPASS 
+        if self.board.phase.name == "PLACEMENT":
+            return self._get_smart_placement_move()
 
         legal_actions = self.get_legal_actions(self.board, self._color)
         if not legal_actions:
@@ -253,7 +256,48 @@ class Agent:
 
             return min_eval
     
+    def _get_placement_moves(self) -> list[Action]:
+        """
+        Generate valid placement move during placement phase.
+        """
+        moves = []
+        for r in range(BOARD_N):
+            for c in range(BOARD_N):
+                coord = Coord(r, c)
+                if not self.board._cell_empty(coord):
+                    continue
 
+                # first move of the game: can place anywhere
+                if self.board.turn_count == 0:
+                    moves.append(PlaceAction(coord))
+                # subsequent moves: can't be adjacent to oppponent
+                elif not self.board._is_adjacent_to_opponent(coord):
+                    moves.append(PlaceAction(coord))
+                    
+        return moves
+    
+    def _get_smart_placement_move(self) -> Action:
+        """
+        O(N) static evaluation for placement phase to entirely avoid Negamax overhead.
+        Prioritizes central control.
+        """
+        best_score = float('-inf')
+        best_move = None
+        center = BOARD_N // 2
+
+        for move in self._get_placement_moves():
+            r, c = move.coord.r, move.coord.c
+            
+            # Simple heuristic: Manhatten distance to the center of the board.
+            # Negative because lower distance is better.
+            dist_to_center = abs(r - center) + abs(c - center)
+            score = -dist_to_center
+            
+            if score > best_score:
+                best_score = score
+                best_move = move
+                
+        return best_move if best_move else self.get_legal_actions(self.board, self._color)[0] # fallback to any legal move if something goes wrong
     
     def get_legal_actions(self, board: Board, color: PlayerColor) -> list[Action]:
         """
