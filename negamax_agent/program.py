@@ -16,7 +16,6 @@ class Agent:
     A game-playing agent that uses Negamax with alpha-beta pruning
     and iterative deepening search (IDS)
     """
-
     def __init__(self, color: PlayerColor, **referee: dict):
         """
         An agent must be initialised with its colour.
@@ -44,15 +43,28 @@ class Agent:
         # piece_types: 0=Empty, 1=Red Stack, 2=Blue Stack
         # (Since stack height changes, we actually need to include height)
         # Simplified for this game: [square][color][height 1-4]
-
         self.zobrist_table = {}
         for s in range(64):
             for c in [PlayerColor.RED, PlayerColor.BLUE]:
-                for h in range(1, 5):
+                for h in range(1, 21):
                     self.zobrist_table[(s, c, h)] = random.getrandbits(64)
         self.zobrist_red_turn = random.getrandbits(64)
 
-
+    def _get_zobrist_hash(self, bit_state, is_red_turn):
+        """Calculates the hash from scratch (call this at the root)."""
+        h = 0
+        if is_red_turn:
+            h ^= self.zobrist_red_turn
+        
+        for i in range(64):
+            height = bit_state.heights[i]
+            if height > 0:
+                color = PlayerColor.RED if (bit_state.red_bits >> i) & 1 else PlayerColor.BLUE
+                # Use .get() with a fallback of 0 to completely prevent KeyErrors on massive stacks
+                # i feel like there'll be a test case w a crazy big stack, so i gotta make sure i come back and change before submission
+                # IMPORTANT
+                h ^= self.zobrist_table.get((i, color, height), 0)
+        return h
 
 
     def action(self, **referee: dict) -> Action:
@@ -64,7 +76,6 @@ class Agent:
             - time_remaining: seconds left for this agent
             - space_remaining: MB of memory left
         """
-
         self.start_time = time.time()
         self.nodes_explored = 0
 
@@ -76,6 +87,8 @@ class Agent:
         # 2. BITBOARD CONVERSION
         # Convert the dictionary-based referee board into bits once per turn. 
         initial_bit_state = BitboardState.from_referee_board(self.board._state)
+        is_red = self._color == PlayerColor.RED
+        current_hash = self._get_zobrist_hash(initial_bit_state, is_red)
 
         # 3. TIME MANAGEMENT SETUP
         # Read the actual time remaining from the referee, default to 180 if not found
@@ -84,6 +97,9 @@ class Agent:
         # Allocate a safe fraction for THIS turn (e.g., 5% of total, capped at 3 seconds)
         # We subtract 0.1s immediately as a strict safety buffer.
         self.turn_time_limit = min(3.0, total_time_left * 0.05) - 0.1
+
+        # Reset Killers for the new turn
+        self.killer_moves = [[None, None] for _ in range(30)]
 
         best_action = None
         # track the best move from previous depth 
@@ -102,7 +118,7 @@ class Agent:
         try:
             # Iterative deepening: keep searching deeper until timeout
             while not self._is_time_up() and depth <= max_reasonable_depth:
-                action = self._find_best_move(initial_bit_state, depth, previous_best)
+                action = self._find_best_move(initial_bit_state, depth, previous_best, current_hash)
 
                 if action:
                     best_action = action 
@@ -135,7 +151,7 @@ class Agent:
         return (time.time() - self.start_time) >= self.turn_time_limit
 
     
-    def _find_best_move(self, bit_state: BitboardState, depth: int, previous_best: Action) -> Action | None:
+    def _find_best_move(self, bit_state, depth, previous_best, current_hash):
         """
         Find the best move at the given depth using negamax with alpha-beta pruning.
         """
@@ -143,21 +159,25 @@ class Agent:
         best_action = None
         alpha = float('-inf')
         beta = float('inf')
+        is_red = self._color == PlayerColor.RED
 
-        # We now use bit_state.generate_legal_states()
-        # This returns pairs of (Action, NewBitboardState)
-        moves = list(bit_state.generate_legal_states(self._color == PlayerColor.RED))
+        # Get moves with updated hashes
+        moves = list(bit_state.generate_legal_states(is_red, current_hash, self.zobrist_table, self.zobrist_red_turn))
 
         # Move Ordering: Put previous best at the front
         if previous_best:
             moves.sort(key=lambda x: x[0] == previous_best, reverse=True)
 
-        for action, next_state in moves:
-            if self._is_time_up(): raise TimeoutError()
+        for action, next_state, next_h in moves:
+            if self._is_time_up(): 
+                raise TimeoutError()
+            
+            if next_h is None:
+                next_h = self._get_zobrist_hash(next_state, not is_red)
 
             # Negamax now happens entirely in bit-space
             # We pass next_state (a BitboardState), not a referee board
-            value = -self._negamax(next_state, depth - 1, -beta, -alpha, not (self._color == PlayerColor.RED))
+            value = -self._negamax(next_state, depth - 1, -beta, -alpha, not is_red, next_h)
             
             if value > best_value:
                 best_value = value
@@ -170,21 +190,28 @@ class Agent:
 
 
     
-    def _negamax(self, bit_state: BitboardState, depth: int, alpha: float, beta: float, is_red_turn: bool) -> float:
+    def _negamax(self, bit_state, depth, alpha, beta, is_red_turn, current_hash):
         """
         Negamax with alpha-beta pruning.
         Returns the evaluation score from the perspective of the
         current player.
         """
+        alpha_orig = alpha
         # update exploration counter
         self.nodes_explored += 1
 
         # 1. Transposition Table Lookup
-        state_hash = bit_state.get_hash()
-        if state_hash in self.transposition_table:
-            cached_depth, cached_val = self.transposition_table[state_hash]
-            if cached_depth >= depth:
-                return cached_val
+        entry = self.transposition_table.get(current_hash)
+        if entry and entry['depth'] >= depth:
+            if entry['flag'] == 'EXACT':
+                return entry['value']
+            elif entry['flag'] == 'LOWERBOUND':
+                alpha = max(alpha, entry['value'])
+            elif entry['flag'] == 'UPPERBOUND':
+                beta = min(beta, entry['value'])
+            
+            if alpha >= beta:
+                return entry['value']
         
         # 2. Terminal Check (Win/Loss)
         terminal_result = bit_state.is_terminal(is_red_turn)
@@ -211,28 +238,48 @@ class Agent:
         if depth == 0:
             # Pass is_red_turn to evaluate so it knows whose turn it is
             return self._evaluate_bitboard(bit_state, is_red_turn)
+        
+        # 4. Move Generation & Ordering
+        moves = list(bit_state.generate_legal_states(is_red_turn, current_hash, self.zobrist_table, self.zobrist_red_turn))
+        
+        # KILLER HEURISTIC SCORING
+        def move_priority(move_tuple):
+            action = move_tuple[0]
+            if action == self.killer_moves[depth][0]: return 100
+            if action == self.killer_moves[depth][1]: return 50
+            return 0
 
-        value = float('-inf')
-        move_found = False
+        moves.sort(key=move_priority, reverse=True)
 
-        # 4. Bitboard Loop
-        for _, next_state in bit_state.generate_legal_states(is_red_turn):
-            move_found = True
+        best_value = float('-inf')
+
+        for action, next_state, next_h in moves:
             if self._is_time_up(): 
                 raise TimeoutError()
+
+            # ZOBRIST HASHING
+            if next_h is None: next_h = self._get_zobrist_hash(next_state, not is_red_turn)
+
+            val = -self._negamax(next_state, depth - 1, -beta, -alpha, not is_red_turn, next_h)
             
-            # --- THE KEY SWITCH ---
-            # We flip 'is_red_turn' using 'not' and flip the score with '-'
-            res = -self._negamax(next_state, depth - 1, -beta, -alpha, not is_red_turn)
-            
-            value = max(value, res)
-            alpha = max(alpha, value)
+            if val > best_value:
+                best_value = val
+            alpha = max(alpha, val)
+
             if alpha >= beta:
+                # Store Killer Move
+                if action != self.killer_moves[depth][0]:
+                    self.killer_moves[depth][1] = self.killer_moves[depth][0]
+                    self.killer_moves[depth][0] = action
                 break
-        
-        # 5. Store and Return
-        self.transposition_table[state_hash] = (depth, value)
-        return value
+
+        # 5. Store in Transposition Table with Flags
+        flag = 'EXACT'
+        if best_value <= alpha_orig: flag = 'UPPERBOUND'
+        elif best_value >= beta: flag = 'LOWERBOUND'
+        self.transposition_table[current_hash] = {'value': best_value, 'depth': depth, 'flag': flag}
+
+        return best_value
 
     def _get_legal_moves_ordered(self) -> list[Action]:
         """

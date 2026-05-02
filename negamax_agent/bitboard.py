@@ -44,51 +44,71 @@ class BitboardState:
         
         return (self.red_bits, self.blue_bits, self.heights)
 
-    def generate_legal_states(self, is_red_turn: bool):
+        # bitboard.py
+
+    def generate_legal_states(self, is_red_turn, current_hash=None, zobrist_table=None, zobrist_red_turn=None):
         """
-        Generates (Action, BitboardState) pairs for all legal moves.
-        This is where your logic from Part A is integrated.
+        Generates (Action, NewState, NewHash).
+        Works for both the search (with hash) and evaluation (without hash).
         """
         my_bits = self.red_bits if is_red_turn else self.blue_bits
         opp_bits = self.blue_bits if is_red_turn else self.red_bits
-        all_occupied = my_bits | opp_bits
 
-        # Iterate through every bit that is '1' in my_bits
+        # Check if we should perform incremental hashing
+        do_hashing = (current_hash is not None and 
+                    zobrist_table is not None and 
+                    zobrist_red_turn is not None)
+        
+        if do_hashing:
+            base_hash = current_hash ^ zobrist_red_turn
+            my_color = PlayerColor.RED if is_red_turn else PlayerColor.BLUE
+            opp_color = my_color.opponent
+
         temp_bits = my_bits
         while temp_bits:
-            # Get index of the lowest set bit
             idx = (temp_bits & -temp_bits).bit_length() - 1
-            r, c = divmod(idx, BOARD_N)
+            r, c = divmod(idx, 8)
             curr_coord = Coord(r, c)
-            curr_height = self.heights[idx]
+            h_from = self.heights[idx]
 
-            # 1. MOVE & EAT Logic
             for direction in CARDINAL_DIRECTIONS:
-                # Direction objects in the referee code have .r and .c attributes
                 nr, nc = r + direction.r, c + direction.c
-
-                if 0 <= nr < BOARD_N and 0 <= nc < BOARD_N:
-                    n_idx = nr * BOARD_N + nc
+                if 0 <= nr < 8 and 0 <= nc < 8:
+                    n_idx = nr * 8 + nc
                     target_mask = (1 << n_idx)
+                
+                    # VALID MOVE OR EAT
+                    if not (opp_bits & target_mask) or h_from >= self.heights[n_idx]:
+                        new_state = self._apply_move(idx, n_idx, is_red_turn)
                     
-                    # MOVE (to empty or friendly)
-                    if not (opp_bits & target_mask):
-                        yield (MoveAction(curr_coord, direction), 
-                               self._apply_move(idx, n_idx, is_red_turn))
+                        new_h = None
+                        if do_hashing:
+                            new_h = base_hash
+                            # remove piece from old square
+                            new_h ^= zobrist_table[(idx, my_color, h_from)]
+                            # if eat, remove opponent piece
+                            if opp_bits & target_mask:
+                                new_h ^= zobrist_table[(n_idx, opp_color, self.heights[n_idx])]
+                            # if merge, remove your existing piece before adding the combined stack
+                            elif my_bits & target_mask:
+                                new_h ^= zobrist_table[(n_idx, my_color, self.heights[n_idx])]
+                            # add piece to new square
+                            new_h ^= zobrist_table[(n_idx, my_color, new_state.heights[n_idx])]
                     
-                    # EAT (to enemy and height >= target)
-                    elif (opp_bits & target_mask) and curr_height >= self.heights[n_idx]:
-                        yield (EatAction(curr_coord, direction), 
-                               self._apply_move(idx, n_idx, is_red_turn))
+                        action = MoveAction(curr_coord, direction) if not (opp_bits & target_mask) else EatAction(curr_coord, direction)
+                        yield (action, new_state, new_h)
 
-            # 2. CASCADE Logic
-            if curr_height >= 2:
+            # CASCADE Logic
+            if h_from >= 2:
                 for direction in CARDINAL_DIRECTIONS:
-                    yield (CascadeAction(curr_coord, direction), 
-                           self._apply_cascade(idx, direction, is_red_turn))
+                    new_state = self._apply_cascade(idx, direction, is_red_turn)
+                    # Cascades are too complex for simple XORing, 
+                    # signal the Agent to re-calculate from scratch.
+                    yield (CascadeAction(curr_coord, direction), new_state, None)
 
-            # Clear the bit we just processed to move to the next one
             temp_bits &= (temp_bits - 1)
+
+
         
     def _apply_move(self, src_idx, dst_idx, is_red_turn):
         """Returns a NEW BitboardState after a Move or Eat."""
