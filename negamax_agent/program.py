@@ -26,7 +26,6 @@ class Agent:
         self._color = color
         # start with an empty board
         self.board = Board()
-        self.opponent_color = color.opponent
         self.turn_time_limit = 0.0
         self.start_time = None
         self.nodes_explored = 0
@@ -101,6 +100,7 @@ class Agent:
         # 2. BITBOARD CONVERSION
         # Convert the dictionary-based referee board into bits once per turn. 
         initial_bit_state = BitboardState.from_referee_board(self.board._state)
+
         is_red = self._color == PlayerColor.RED
         current_hash = self._get_zobrist_hash(initial_bit_state, is_red)
 
@@ -115,7 +115,7 @@ class Agent:
         # Clear killer moves and transposition table for the new turn
         # This prevents contamination from previous turns and manages memory usage
         self.killer_moves.clear()
-        if len(self.transposition_table) > 500000:  # Reduced threshold for better memory management
+        if len(self.transposition_table) > 300000:  # Reduced threshold for better memory management
             self.transposition_table.clear()
 
         best_action = None
@@ -169,7 +169,6 @@ class Agent:
         """
 
         return (time.time() - self.start_time) >= self.turn_time_limit
-
     
     def _find_best_move(self, bit_state, depth, previous_best, current_hash):
         """
@@ -220,8 +219,6 @@ class Agent:
                 break
         
         return best_action
-
-
     
     def _negamax(self, bit_state, depth, alpha, beta, is_red_turn, current_hash):
         """
@@ -296,7 +293,6 @@ class Agent:
         # Moves that caused cutoffs are likely to fail high again, so try them first
         def move_priority(move_tuple):
             """Score moves for ordering: killer moves get high priority."""
-
             action = move_tuple[0]
             if action == self.killer_moves[depth][0]:
                 return 100  # Primary killer move: most likely to fail high
@@ -504,66 +500,6 @@ class Agent:
                 score -= multiplier * 4  # Penalty for vulnerable pieces
 
         return score
-    
-    def _evaluate(self) -> float:
-        """
-        Evaluate the current board position from the perspective
-        of the player whose turn it is (self.board.turn_color).
-        
-        Returns a score where:
-            - positive = current player is winning
-            - negative = current player is losing
-            - zero = roughly equal position
-        """
-
-        # terminal states
-        if self.board.game_over:
-            winner = self.board.winner_color
-            current_player = self.board.turn_color
-
-            if winner == current_player:
-                return 1000 # win
-            elif winner is None:
-                return 0 # draw
-            else:
-                return -1000 # loss
-        
-        score = 0.0
-        my_color = self.board.turn_color
-        opp_color = my_color.opponent
-
-        # 1. MOBILITY BONUS
-        # Reward having options, penalize being trapped
-        my_moves = len(self._get_legal_moves_ordered())
-        # Note: Calculating opponent moves here is expensive but very effective
-        score += my_moves * 0.5
-        for coord, cell in self.board._state.items():
-            multiplier = 1 if cell.color == my_color else -1
-        
-            # 2. MATERIAL & POSITION
-            # Height is power, but center control is only vital early on
-            score += multiplier * cell.height * 10
-        
-            r, c = coord.r, coord.c
-            if 2 <= r <= 5 and 2 <= c <= 5: # Expanded "Active" center
-                score += multiplier * 2
-            
-            # 3. THREAT EVALUATION (Simple version)
-            # If a stack is height 1, it's very vulnerable to being 'Eaten'
-            if cell.height == 1:
-                score -= multiplier * 4
-
-        return score
-    
-    def _time_remaining(self, turn_time_limit: float) -> float:
-        """
-        Calculate remaining time for this agent in the current turn.
-        """
-
-        if self.start_time is None:
-            return self.time_limit
-        elapsed = time.time() - self.start_time
-        return self.time_limit - elapsed
     
     def __str__(self) -> str:
         return f"NegamaxAgent({self._color.name})"

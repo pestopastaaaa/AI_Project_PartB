@@ -161,8 +161,6 @@ class BitboardState:
 
             temp_bits &= (temp_bits - 1)
 
-
-        
     def _apply_move(self, src_idx, dst_idx, is_red_turn):
         """
         Apply a move or eat action to create a new BitboardState.
@@ -327,8 +325,3 @@ class BitboardState:
             else: b_bits |= (1 << t_idx)
             
         return r_bits, b_bits, h_list
-
-
-
-
-
