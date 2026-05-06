@@ -42,7 +42,7 @@ def main():
     args = parser.parse_args()
     
     if args.debug:
-        print("🐛 DEBUG: Testing baseline against itself...")
+        print(" DEBUG: Testing baseline against itself...")
         print("   If RED wins >> 50%, placement/evaluation has RED bias\n")
         
         stats = run_fair_benchmark(
@@ -54,7 +54,7 @@ def main():
         red_rate = stats['red_wins'] / 20
 
         if red_rate > 0.60:
-            print(f"\n⚠️  POSSIBLE RED BIAS: RED won {stats['red_wins']}/20 games")
+            print(f"\n  POSSIBLE RED BIAS: RED won {stats['red_wins']}/20 games")
             print("   This may indicate placement/evaluation/PVS side bias.")
         else:
             print(
@@ -65,7 +65,7 @@ def main():
             )
     
     elif args.test:
-        print("🧪 Testing current best weights...\n")
+        print(" Testing current best weights...\n")
         stats = run_fair_benchmark(
             weights=OPTIMAL_WEIGHTS,
             baseline_weights=BASELINE_WEIGHTS,
@@ -73,7 +73,7 @@ def main():
         )
         
     elif args.bench:
-        print(f"📊 Benchmarking current weights with {args.bench} games...\n")
+        print(f" Benchmarking current weights with {args.bench} games...\n")
         stats = run_fair_benchmark(
             weights=OPTIMAL_WEIGHTS,
             baseline_weights=BASELINE_WEIGHTS,
@@ -81,7 +81,7 @@ def main():
         )
         
     elif args.quick:
-        print("⚡ Running QUICK GA (5 gen, 6 pop, 4 games)...\n")
+        print(" Running QUICK GA (5 gen, 6 pop, 4 games)...\n")
         best = run_genetic_algorithm(
             generations=5,
             pop_size=6,
@@ -89,7 +89,7 @@ def main():
         )
     
     elif args.overnight:
-        print("🌙 Running OVERNIGHT GA")
+        print(" Running OVERNIGHT GA")
         print("   100 generations, 30 population, 8 games per individual")
         print("   Then benchmarking best weights with 200 games\n")
 
@@ -100,11 +100,11 @@ def main():
         )
 
         print("\n" + "=" * 60)
-        print("🏁 GA finished. Best weights found:")
+        print(" GA finished. Best weights found:")
         print(best)
         print("=" * 60)
 
-        print("\n📊 Final benchmark: best weights vs baseline, 200 games...\n")
+        print("\n Final benchmark: best weights vs baseline, 200 games...\n")
 
         final_stats = run_fair_benchmark(
             weights=best,
@@ -112,12 +112,12 @@ def main():
             num_games=200
         )
 
-        print("\n🌙 Overnight run complete.")
+        print("\n Overnight run complete.")
         print("Final benchmark stats:")
         print(final_stats)
         
     elif args.full:
-        print("🚀 Running FULL GA (50 gen, 20 pop, 5 games)...\n")
+        print(" Running FULL GA (50 gen, 20 pop, 5 games)...\n")
         best = run_genetic_algorithm(
             generations=50,
             pop_size=20,
@@ -126,7 +126,7 @@ def main():
         
     else:
         # Default: quick GA
-        print("🚀 Running quick GA optimization...")
+        print(" Running quick GA optimization...")
         print("   Use:")
         print("     --debug    to check for RED bias")
         print("     --test     to test current weights")
@@ -146,10 +146,10 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n⚠️  Interrupted by user")
+        print("\n  Interrupted by user")
         sys.exit(1)
     except Exception as e:
-        print(f"\n❌ Error: {e}")
+        print(f"\n Error: {e}")
         import traceback
         traceback.print_exc()
         sys.exit(1)
