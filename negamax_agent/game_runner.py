@@ -261,6 +261,99 @@ def run_benchmark(weights: dict, num_games: int = 10) -> dict:
         'results': results
     }
 
+def run_fair_benchmark(weights: dict, baseline_weights: dict, num_games: int = 20) -> dict:
+    """
+    Fair benchmark: test candidate weights vs baseline, both alternating sides.
+    
+    Args:
+        weights: Candidate weight configuration
+        baseline_weights: Baseline weight configuration (from BASELINE_WEIGHTS)
+        num_games: Number of games (should be even for perfect balance)
+        
+    Returns:
+        Dict with detailed statistics
+    """
+    
+    if num_games % 2 != 0:
+        print(f"⚠️  num_games={num_games} should be even. Using {num_games + 1}")
+        num_games += 1
+    
+    candidate_wins = 0
+    candidate_losses = 0
+    draws = 0
+    
+    red_wins = 0
+    blue_wins = 0
+    
+    total_red_tokens = 0
+    total_blue_tokens = 0
+    
+    print(f"Benchmarking candidate vs baseline ({num_games} games):")
+    
+    for i in range(num_games):
+        # Alternate: candidate plays RED on even turns, BLUE on odd turns
+        candidate_is_red = (i % 2 == 0)
+        
+        result = play_single_game(weights, red_is_optimized=candidate_is_red)
+        
+        # Determine outcome from candidate's perspective
+        if candidate_is_red:
+            if result == "RED_WIN":
+                candidate_wins += 1
+            elif result == "BLUE_WIN":
+                candidate_losses += 1
+            else:
+                draws += 1
+        else:  # candidate is BLUE
+            if result == "BLUE_WIN":
+                candidate_wins += 1
+            elif result == "RED_WIN":
+                candidate_losses += 1
+            else:
+                draws += 1
+        
+        # Track RED wins separately
+        if result == "RED_WIN":
+            red_wins += 1
+        elif result == "BLUE_WIN":
+            blue_wins += 1
+        
+        side = "RED" if candidate_is_red else "BLUE"
+        outcome = "WIN" if (
+            (candidate_is_red and result == "RED_WIN") or 
+            (not candidate_is_red and result == "BLUE_WIN")
+        ) else ("LOSS" if result != "DRAW" else "DRAW")
+        
+        print(f"  Game {i + 1:2d}/{num_games}: candidate={side:4s}, result={result:9s}, outcome={outcome}")
+    
+    win_rate = candidate_wins / num_games
+    score_rate = (candidate_wins + 0.5 * draws) / num_games
+    
+    print()
+    print("=" * 60)
+    print(f"CANDIDATE PERSPECTIVE:")
+    print(f"  Wins:     {candidate_wins}/{num_games}")
+    print(f"  Losses:   {candidate_losses}/{num_games}")
+    print(f"  Draws:    {draws}/{num_games}")
+    print(f"  Win rate: {win_rate:.1%}")
+    print(f"  Score rate: {score_rate:.1%}")
+    print()
+    print(f"SIDE PERSPECTIVE:")
+    print(f"  RED wins:  {red_wins}/{num_games} ({red_wins/num_games:.1%})")
+    print(f"  BLUE wins: {blue_wins}/{num_games} ({blue_wins/num_games:.1%})")
+    print(f"  Draws:     {draws}/{num_games}")
+    print("=" * 60)
+    
+    return {
+        'candidate_wins': candidate_wins,
+        'candidate_losses': candidate_losses,
+        'draws': draws,
+        'win_rate': win_rate,
+        'score_rate': score_rate,
+        'red_wins': red_wins,
+        'blue_wins': blue_wins,
+    }
+
 
 if __name__ == "__main__":
     red_wins = 0

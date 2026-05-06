@@ -379,7 +379,7 @@ class Agent:
                 
                 # If null window fails high, we need a full re-search
                 if val > alpha and val < beta:
-                    val = -self._pvs(next_state, depth - 1, -beta, -alpha, not is_red_turn, next_h, False)
+                    val = -self._pvs(next_state, depth - 1, -beta, -val, not is_red_turn, next_h, False)
             
             if val > best_value:
                 best_value = val
@@ -594,28 +594,34 @@ class Agent:
     
     def _get_smart_placement_move(self) -> Action:
         """
-        O(N) static evaluation for placement phase to entirely avoid Negamax overhead.
-        Prioritizes central control.
+        Placement strategy: prefer central control, but randomize equal-score moves.
+        This prevents RED from getting deterministic first-mover central advantage.
         """
-
-        best_score = float('-inf')
-        best_move = None
-        #center = BOARD_N // 2
-        center = (BOARD_N - 1) / 2
-
-        for move in self._get_placement_moves():
+        placement_moves = self._get_placement_moves()
+        
+        if not placement_moves:
+            return self._get_any_legal_move()
+        
+        # Center of 8x8 board is 3.5
+        center = (BOARD_N - 1) / 2.0
+        
+        # Group moves by their score
+        move_by_score = {}
+        for move in placement_moves:
             r, c = move.coord.r, move.coord.c
-            
-            # Simple heuristic: Manhatten distance to the center of the board.
-            # Negative because lower distance is better.
             dist_to_center = abs(r - center) + abs(c - center)
-            score = -dist_to_center
+            score = -dist_to_center  # Negative distance: closer = higher score
             
-            if score > best_score:
-                best_score = score
-                best_move = move
-                
-        return best_move if best_move else self._get_any_legal_move()
+            if score not in move_by_score:
+                move_by_score[score] = []
+            move_by_score[score].append(move)
+        
+        # Get best score (maximum)
+        best_score = max(move_by_score.keys())
+        best_moves = move_by_score[best_score]
+        
+        # RANDOMIZE among tied moves (prevents deterministic placement)
+        return random.choice(best_moves)
     
     def _get_any_legal_move(self) -> Action:
         """
