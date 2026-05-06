@@ -36,6 +36,8 @@ def main():
                        help='Full GA (50 generations, 20 population, 5 games)')
     parser.add_argument('--debug', action='store_true',
                        help='Debug: test baseline vs baseline to check for bias')
+    parser.add_argument('--overnight', action='store_true',
+                   help='Overnight GA (large generations/population + final benchmark)')
     
     args = parser.parse_args()
     
@@ -49,11 +51,18 @@ def main():
             num_games=20
         )
         
-        if stats['red_wins'] > stats['blue_wins']:
-            print(f"\n⚠️  RED BIAS DETECTED: {stats['red_wins']} > {stats['blue_wins']}")
-            print("   Check placement strategy and PVS bounds!")
+        red_rate = stats['red_wins'] / 20
+
+        if red_rate > 0.60:
+            print(f"\n⚠️  POSSIBLE RED BIAS: RED won {stats['red_wins']}/20 games")
+            print("   This may indicate placement/evaluation/PVS side bias.")
         else:
-            print(f"\n✓ Balanced: RED {stats['red_wins']} ≈ BLUE {stats['blue_wins']}")
+            print(
+                f"\n✓ No obvious side bias: "
+                f"RED {stats['red_wins']}, "
+                f"BLUE {stats['blue_wins']}, "
+                f"DRAWS {stats['draws']}"
+            )
     
     elif args.test:
         print("🧪 Testing current best weights...\n")
@@ -78,6 +87,34 @@ def main():
             pop_size=6,
             games_per_individual=4
         )
+    
+    elif args.overnight:
+        print("🌙 Running OVERNIGHT GA")
+        print("   100 generations, 30 population, 8 games per individual")
+        print("   Then benchmarking best weights with 200 games\n")
+
+        best = run_genetic_algorithm(
+            generations=100,
+            pop_size=30,
+            games_per_individual=8
+        )
+
+        print("\n" + "=" * 60)
+        print("🏁 GA finished. Best weights found:")
+        print(best)
+        print("=" * 60)
+
+        print("\n📊 Final benchmark: best weights vs baseline, 200 games...\n")
+
+        final_stats = run_fair_benchmark(
+            weights=best,
+            baseline_weights=BASELINE_WEIGHTS,
+            num_games=200
+        )
+
+        print("\n🌙 Overnight run complete.")
+        print("Final benchmark stats:")
+        print(final_stats)
         
     elif args.full:
         print("🚀 Running FULL GA (50 gen, 20 pop, 5 games)...\n")
