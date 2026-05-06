@@ -54,28 +54,37 @@ def initialize_population(pop_size: int) -> List[Individual]:
 def evaluate_fitness(individual: Individual, num_games: int = 5) -> float:
     """
     Evaluate fitness by playing games against random agent.
+
+    The optimised agent plays as RED half the time and BLUE half the time
+    to avoid overfitting to first-player advantage.
     
     Args:
         individual: Individual to evaluate
         num_games: Number of games to play
         
     Returns:
-        Win rate (0.0 to 1.0): wins / total_games
+        Fitness score from optimised agent perspective:
+        win = 1.0, draw = 0.5, loss = 0.0
     """
-    wins = 0
+    score = 0
     
-    for _ in range(num_games):
-        # Play as RED with optimized weights vs BLUE random agent
-        result = play_single_game(individual.weights, red_is_optimized=True)
+    for i in range(num_games):
+        red_is_optimized = (i % 2 == 0) # Alternate perspectives
+  
+        result = play_single_game(individual.weights, 
+                                  red_is_optimized=red_is_optimized)
         
-        if result == "RED_WIN":
-            wins += 1
-        elif result == "BLUE_WIN":
-            wins += 0
-        else:  # DRAW
-            wins += 0.5
-    
-    fitness = wins / num_games
+        optimized_won = (
+            (red_is_optimized and result == "RED_WIN") or
+            ((not red_is_optimized) and result == "BLUE_WIN")
+        )
+        
+        if optimized_won:
+            score += 1.0
+        elif result == "DRAW":
+            score += 0.5
+
+    fitness = score / num_games
     individual.fitness = fitness
     return fitness
 

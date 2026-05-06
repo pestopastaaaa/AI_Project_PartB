@@ -2,8 +2,8 @@
 # DO NOT EDIT MANUALLY - use ga_optimizer.py to regenerate
 
 OPTIMAL_WEIGHTS = {
-    'mobility_weight': 0.702169,
-    'material_weight': 13.033056,
-    'position_weight': 1.765911,
-    'threat_weight': 7.841068,
+    'mobility_weight': 1.229130,
+    'material_weight': 19.521987,
+    'position_weight': 0.691754,
+    'threat_weight': 2.171304,
 }

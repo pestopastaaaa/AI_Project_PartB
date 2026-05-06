@@ -96,6 +96,12 @@ class Agent:
         self.start_time = time.time()
         self.nodes_explored = 0
 
+        if self.board.turn_color != self._color:
+            print(
+                f"WARNING: {self._color} agent asked to move, "
+                f"but internal board.turn_color is {self.board.turn_color}"
+            )
+
         # 1. THE PLACEMENT BYPASS
         # Do not use tree search here. Pruning won't work because all moves evaluate equally.
         if self.board.phase.value == 0:
@@ -105,7 +111,7 @@ class Agent:
         # Convert the dictionary-based referee board into bits once per turn. 
         initial_bit_state = BitboardState.from_referee_board(self.board._state)
 
-        is_red = self._color == PlayerColor.RED
+        is_red = self.board.turn_color == PlayerColor.RED
         current_hash = self._get_zobrist_hash(initial_bit_state, is_red)
 
         # 3. TIME MANAGEMENT SETUP
@@ -190,7 +196,7 @@ class Agent:
             Best Action found at this depth
         """
 
-        is_red = self._color == PlayerColor.RED
+        is_red = self.board.turn_color == PlayerColor.RED
         # Use aspiration window search - returns both action and value
         best_action, best_value = self._aspiration_search(bit_state, depth, previous_best, current_hash, is_red)
         return best_action
@@ -373,7 +379,7 @@ class Agent:
                 
                 # If null window fails high, we need a full re-search
                 if val > alpha and val < beta:
-                    val = -self._pvs(next_state, depth - 1, -beta, -val, not is_red_turn, next_h, False)
+                    val = -self._pvs(next_state, depth - 1, -beta, -alpha, not is_red_turn, next_h, False)
             
             if val > best_value:
                 best_value = val
@@ -594,7 +600,8 @@ class Agent:
 
         best_score = float('-inf')
         best_move = None
-        center = BOARD_N // 2
+        #center = BOARD_N // 2
+        center = (BOARD_N - 1) / 2
 
         for move in self._get_placement_moves():
             r, c = move.coord.r, move.coord.c

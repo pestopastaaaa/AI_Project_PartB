@@ -6,18 +6,26 @@ import os
 from multiprocessing import Pool
 from typing import Literal
 
+
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from referee.game import PlayerColor
 from referee.game.board import Board
 from negamax_agent.program import Agent as NegamaxAgent
-from random_agent.program import Agent as RandomAgent
+from referee.game.constants import MAX_TURNS, PLACEMENT_TURNS
+
+BASELINE_WEIGHTS = {
+    'mobility_weight': 0.5,
+    'material_weight': 10.0,
+    'position_weight': 2.0,
+    'threat_weight': 4.0,
+}
 
 
-def play_single_game(weights: dict, red_is_optimized: bool = True, max_turns: int = 200) -> str:
+def play_single_game(weights: dict, red_is_optimized: bool = True, max_turns: int = None) -> str:
     """
-    Play a single game between optimized agent and random agent.
+    Plays games between optimized negamax agent and baseline negamax agent
     
     Args:
         weights: Weight configuration dict for optimized agent
@@ -33,19 +41,20 @@ def play_single_game(weights: dict, red_is_optimized: bool = True, max_turns: in
     board = Board()
     
     # Create agents
-    if red_is_optimized:
-        red_agent = NegamaxAgent(PlayerColor.RED)
-        blue_agent = RandomAgent(PlayerColor.BLUE)
-        opt_color = PlayerColor.RED
-    else:
-        red_agent = RandomAgent(PlayerColor.RED)
-        blue_agent = NegamaxAgent(PlayerColor.BLUE)
-        opt_color = PlayerColor.BLUE
+    red_agent = NegamaxAgent(PlayerColor.RED)
+    blue_agent = NegamaxAgent(PlayerColor.BLUE)
     
-    # Inject weights into optimized agent
+    # Choose which side gets the GA candidate weights
     opt_agent = red_agent if red_is_optimized else blue_agent
+    baseline_agent = blue_agent if red_is_optimized else red_agent
+
+    # Inject weights
     opt_agent._evaluation_weights = weights
-    
+    baseline_agent._evaluation_weights = BASELINE_WEIGHTS
+
+    if max_turns is None:
+        max_turns = PLACEMENT_TURNS + MAX_TURNS
+        
     # Game loop
     turn = 0
     while turn < max_turns:
@@ -54,36 +63,104 @@ def play_single_game(weights: dict, red_is_optimized: bool = True, max_turns: in
             current_agent = red_agent
         else:
             current_agent = blue_agent
-        
+
+        # store who made the actin BEFORE applying it
+        action_color = board.turn_color
+            
         # Get action
         try:
             action = current_agent.action(time_remaining=10.0, space_remaining=100)
             if action is None:
-                # No legal moves - current player loses
-                winner = PlayerColor.BLUE if board.turn_color == PlayerColor.RED else PlayerColor.RED
+                winner = PlayerColor.BLUE if action_color == PlayerColor.RED else PlayerColor.RED
                 return "RED_WIN" if winner == PlayerColor.RED else "BLUE_WIN"
         except Exception as e:
             print(f"Error getting action: {e}")
             return "DRAW"
-        
+
+
         # Apply action
         try:
             board.apply_action(action)
-            red_agent.update(board.turn_color, action, time_remaining=10.0, space_remaining=100)
-            blue_agent.update(board.turn_color, action, time_remaining=10.0, space_remaining=100)
+            red_agent.update(action_color, action, time_remaining=10.0, space_remaining=100)
+            blue_agent.update(action_color, action, time_remaining=10.0, space_remaining=100)
         except Exception as e:
             print(f"Error applying action: {e}")
             return "DRAW"
         
-        # Check win conditions using board token counts
-        if board.red_tokens == 0:
-            return "BLUE_WIN"
-        if board.blue_tokens == 0:
-            return "RED_WIN"
-        
+        # Avoid declaring a winner before both players have had a chance to place.
         turn += 1
+
+        if turn >= PLACEMENT_TURNS:
+            if board.red_tokens == 0:
+                return "BLUE_WIN"
+
+            if board.blue_tokens == 0:
+                return "RED_WIN"
+        
+    # Max turns reached - decide by remaining token count
+    if board.red_tokens > board.blue_tokens:
+        return "RED_WIN"
+
+    if board.blue_tokens > board.red_tokens:
+        return "BLUE_WIN"
+
+    return "DRAW"
+
+def play_random_vs_random(max_turns: int = None) -> str:
+    """
+    Debug test: play RandomAgent RED vs RandomAgent BLUE.
+    """
+
+    board = Board()
+
+    red_agent = RandomAgent(PlayerColor.RED)
+    blue_agent = RandomAgent(PlayerColor.BLUE)
+
+    if max_turns is None:
+        max_turns = PLACEMENT_TURNS + MAX_TURNS
     
-    # Max turns reached - draw
+    turn = 0
+
+    while turn < max_turns:
+        action_color = board.turn_color
+        current_agent = red_agent if action_color == PlayerColor.RED else blue_agent
+
+        try:
+            action = current_agent.action(time_remaining=10.0, space_remaining=100)
+
+            if action is None:
+                winner = PlayerColor.BLUE if action_color == PlayerColor.RED else PlayerColor.RED
+
+                return "RED_WIN" if winner == PlayerColor.RED else "BLUE_WIN"
+
+        except Exception as e:
+            return "DRAW"
+
+        try:
+            board.apply_action(action)
+
+            red_agent.update(action_color, action, time_remaining=10.0, space_remaining=100)
+            blue_agent.update(action_color, action, time_remaining=10.0, space_remaining=100)
+
+        except Exception as e:
+            return "DRAW"
+
+        turn += 1
+
+        if turn >= PLACEMENT_TURNS:
+            if board.red_tokens == 0:
+                return "BLUE_WIN"
+
+            if board.blue_tokens == 0:
+                return "RED_WIN"
+    
+    # Max turns reached - decide by remaining token count
+    if board.red_tokens > board.blue_tokens:
+        return "RED_WIN"
+
+    if board.blue_tokens > board.red_tokens:
+        return "BLUE_WIN"
+
     return "DRAW"
 
 
@@ -124,42 +201,84 @@ def run_benchmark(weights: dict, num_games: int = 10) -> dict:
     """
     Run comprehensive benchmark of given weights.
     
-    Args:
-        weights: Weight configuration to benchmark
-        num_games: Number of games to play
-        
-    Returns:
-        Dict with win rates and statistics
+    Optimized agent alternates between RED and BLUE
+    Win rate is calculate from optimized agent perspective (wins / total games)
     """
     
     print(f"Benchmarking weights: {weights}")
     results = []
+
+    optimized_wins = 0
+    optimized_losses = 0
+    draws = 0
+
+    red_wins = 0
+    blue_wins = 0  
     
     for i in range(num_games):
-        result = play_single_game(weights, red_is_optimized=(i % 2 == 0))
+        red_is_optimized = (i % 2 == 0)  # Alternate perspectives
+
+        result = play_single_game(weights, red_is_optimized=red_is_optimized)
         results.append(result)
-        print(f"  Game {i + 1}/{num_games}: {result}")
     
-    red_wins = results.count("RED_WIN")
-    blue_wins = results.count("BLUE_WIN")
-    draws = results.count("DRAW")
+        if result == "RED_WIN":
+            red_wins += 1
+        elif result == "BLUE_WIN":
+            blue_wins += 1
+        else:
+            draws += 1
+    
+        optimized_won = (
+            (red_is_optimized and result == "RED_WIN") or
+            ((not red_is_optimized) and result == "BLUE_WIN")
+        )
+
+        optimized_lost = (
+            (red_is_optimized and result == "BLUE_WIN") or
+            ((not red_is_optimized) and result == "RED_WIN")
+        )
+
+        if optimized_won:
+            optimized_wins += 1
+            outcome = "OPT_WIN"
+        elif optimized_lost:
+            optimized_losses += 1
+            outcome = "OPT_LOSS"
+        else:
+            outcome = "DRAW"
+
+        side = "RED" if red_is_optimized else "BLUE"
+        print(f"  Game {i + 1}/{num_games}: optimized={side}, result={result}, outcome={outcome}")
     
     return {
+        'optimized_wins': optimized_wins,
+        'optimized_losses': optimized_losses,
         'red_wins': red_wins,
         'blue_wins': blue_wins,
         'draws': draws,
-        'win_rate': red_wins / num_games,
+        'win_rate': optimized_wins / num_games,
+        'score_rate': (optimized_wins + 0.5 * draws) / num_games,
         'results': results
     }
 
 
 if __name__ == "__main__":
-    # Test with default weights
-    from agent_weights import OPTIMAL_WEIGHTS
-    
-    stats = run_benchmark(OPTIMAL_WEIGHTS, num_games=5)
-    print(f"\nBenchmark Results:")
-    print(f"  Red wins: {stats['red_wins']}")
-    print(f"  Blue wins: {stats['blue_wins']}")
-    print(f"  Draws: {stats['draws']}")
-    print(f"  Win rate: {stats['win_rate']:.2%}")
+    red_wins = 0
+    blue_wins = 0
+    draws = 0
+
+    for i in range(50):
+        result = play_random_vs_random()
+        print(f"Random vs random game {i + 1}/50: {result}")
+
+        if result == "RED_WIN":
+            red_wins += 1
+        elif result == "BLUE_WIN":
+            blue_wins += 1
+        else:
+            draws += 1
+
+    print()
+    print(f"Red wins: {red_wins}")
+    print(f"Blue wins: {blue_wins}")
+    print(f"Draws: {draws}")

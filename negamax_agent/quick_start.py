@@ -32,29 +32,34 @@ def main():
         # Test current weights
         print("🧪 Testing current best weights...")
         stats = run_benchmark(OPTIMAL_WEIGHTS, num_games=5)
-        print(f"\n✓ Test Results:")
+        print(f"  Optimized wins: {stats['optimized_wins']}")
+        print(f"  Optimized losses: {stats['optimized_losses']}")
         print(f"  Red wins: {stats['red_wins']}")
         print(f"  Blue wins: {stats['blue_wins']}")
         print(f"  Draws: {stats['draws']}")
         print(f"  Win rate: {stats['win_rate']:.1%}")
+        print(f"  Score rate: {stats['score_rate']:.1%}")
         
     elif args.bench:
         # Benchmark with custom number of games
         print(f"📊 Benchmarking with {args.bench} games...")
         stats = run_benchmark(OPTIMAL_WEIGHTS, num_games=args.bench)
+        print(f"  Optimized wins: {stats['optimized_wins']}")
+        print(f"  Optimized losses: {stats['optimized_losses']}")
         print(f"\n✓ Benchmark Results:")
         print(f"  Red wins: {stats['red_wins']}")
         print(f"  Blue wins: {stats['blue_wins']}")
         print(f"  Draws: {stats['draws']}")
         print(f"  Win rate: {stats['win_rate']:.1%}")
+        print(f"  Score rate: {stats['score_rate']:.1%}")
         
     elif args.quick:
         # Quick optimization
-        print("⚡ Running QUICK optimization (10 gen, 10 pop, 3 games)...")
+        print("⚡ Running QUICK optimization (5 gen, 6 pop, 4 games)...")
         best = run_genetic_algorithm(
-            generations=10,
-            pop_size=10,
-            games_per_individual=3
+            generations=5,
+            pop_size=6,
+            games_per_individual=4
         )
         
     elif args.full:
