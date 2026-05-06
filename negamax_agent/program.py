@@ -40,11 +40,11 @@ class Agent:
         self.killer_moves = {}
 
         # Zobrist Hashing: provides fast hash keys for game states
-        # Optimization: Limited to max stack height of 10 (realistic max in this game)
+        # Optimization: Limited to max possible stack height of 12
         # Format: (square_index, player_color, stack_height) -> 64-bit random value
         # Allows incremental hash updates via XOR operations instead of full recalculation
         self.zobrist_table = {}
-        MAX_STACK_HEIGHT = 10  # Realistic maximum stack height in the game
+        MAX_STACK_HEIGHT = 12  # Maximum stack height in the game
         for s in range(64):
             for c in [PlayerColor.RED, PlayerColor.BLUE]:
                 for h in range(1, MAX_STACK_HEIGHT + 1):
@@ -76,7 +76,7 @@ class Agent:
                 # Determine piece color from bitboards
                 color = PlayerColor.RED if (bit_state.red_bits >> i) & 1 else PlayerColor.BLUE
                 # Use .get() with fallback of 0 to safely handle stacks exceeding MAX_STACK_HEIGHT
-                h ^= self.zobrist_table.get((i, color, min(height, 10)), 0)
+                h ^= self.zobrist_table.get((i, color, min(height, 12)), 0)
         return h
 
     def action(self, **referee: dict) -> Action:
@@ -115,7 +115,8 @@ class Agent:
         # Clear killer moves and transposition table for the new turn
         # This prevents contamination from previous turns and manages memory usage
         self.killer_moves.clear()
-        if len(self.transposition_table) > 300000:  # Reduced threshold for better memory management
+        if len(self.transposition_table) > 500000:  # Reduced threshold for better memory management
+            # CHECK IF 
             self.transposition_table.clear()
 
         best_action = None
@@ -172,7 +173,7 @@ class Agent:
     
     def _find_best_move(self, bit_state, depth, previous_best, current_hash):
         """
-        Find the best move at the given depth using negamax with alpha-beta pruning.
+        Find the best move at the given depth using PVS with aspiration windows.
         This is the root of the minimax search tree. Move ordering here significantly 
         impacts pruning efficiency.
         
@@ -186,43 +187,217 @@ class Agent:
             Best Action found at this depth
         """
 
-        best_value = float('-inf')
-        best_action = None
-        alpha = float('-inf')
-        beta = float('inf')
         is_red = self._color == PlayerColor.RED
+        # Use aspiration window search - returns both action and value
+        best_action, best_value = self._aspiration_search(bit_state, depth, previous_best, current_hash, is_red)
+        return best_action
 
-        # Generate all legal moves with precomputed zobrist hashes
+    def _aspiration_search(self, bit_state, depth, previous_best, current_hash, is_red):
+        """
+        Root-level search using aspiration windows for better pruning.
+        Starts with a narrow window around an estimated value, then expands if needed.
+        Tracks and returns both the best action and its value.
+        
+        Args:
+            bit_state: Current board state
+            depth: Search depth
+            previous_best: Previous best move for move ordering
+            current_hash: Zobrist hash
+            is_red: Is it red's turn
+            
+        Returns:
+            Tuple of (best_action, best_value)
+        """
+        
         moves = list(bit_state.generate_legal_states(is_red, current_hash, self.zobrist_table, self.zobrist_red_turn))
-
-        # MOVE ORDERING: Principal variation move goes first (critical for alpha-beta efficiency)
+        
         if previous_best:
             moves.sort(key=lambda x: x[0] == previous_best, reverse=True)
-
+        
+        # Initial aspiration window: start narrow, expand if needed
+        aspiration_window = 50
+        
+        for attempt in range(3):  # Try up to 3 times with expanding windows
+            alpha = -aspiration_window
+            beta = aspiration_window
+            
+            best_value = float('-inf')
+            best_action = None
+            found_fail_high = False
+            
+            for action, next_state, next_h in moves:
+                if self._is_time_up():
+                    raise TimeoutError()
+                
+                if next_h is None:
+                    next_h = self._get_zobrist_hash(next_state, not is_red)
+                
+                value = -self._pvs(next_state, depth - 1, -beta, -alpha, not is_red, next_h, False)
+                
+                if value > best_value:
+                    best_value = value
+                    best_action = action
+                
+                if value >= beta:
+                    found_fail_high = True
+                    break
+            
+            # If search succeeded within the window, return both action and value
+            if best_value <= alpha or (best_value < beta and not found_fail_high):
+                return best_action, best_value
+            
+            # Window failed, expand for next attempt
+            aspiration_window *= 2
+        
+        # Final full-window search if aspiration windows failed
+        best_value = float('-inf')
+        best_action = None
         for action, next_state, next_h in moves:
-            # Time check: abort immediately if time limit exceeded
-            if self._is_time_up(): 
+            if self._is_time_up():
                 raise TimeoutError()
             
-            # Ensure hash is computed (most moves have incremental hash pre-computed)
             if next_h is None:
                 next_h = self._get_zobrist_hash(next_state, not is_red)
-
-            # Negamax search in bitboard space: negate because negamax flips perspective
-            value = -self._negamax(next_state, depth - 1, -beta, -alpha, not is_red, next_h)
+            
+            value = -self._pvs(next_state, depth - 1, float('-inf'), float('inf'), not is_red, next_h, False)
             
             if value > best_value:
                 best_value = value
                 best_action = action
-            alpha = max(alpha, value)
-            if alpha >= beta:
-                break
         
-        return best_action
+        return best_action, best_value
     
+    def _pvs(self, bit_state, depth, alpha, beta, is_red_turn, current_hash, is_root=False):
+        """
+        Principal Variation Search (PVS) with Null Window optimization.
+        More efficient than standard alpha-beta pruning by using null windows [alpha, alpha+1]
+        for all moves after the first one.
+        
+        The algorithm:
+        1. Search first move with full window [alpha, beta]
+        2. For remaining moves, search with null window [alpha, alpha+1]
+        3. If null window search fails high (score >= beta), re-search with full window
+        
+        Args:
+            bit_state: Current board state as BitboardState
+            depth: Remaining search depth (0 = leaf node)
+            alpha, beta: Alpha-beta bounds
+            is_red_turn: Whose perspective we're evaluating from
+            current_hash: Zobrist hash of current position
+            is_root: Whether this is a root-level search (affects transposition table)
+            
+        Returns:
+            Evaluation score from the perspective of the current player
+        """
+        
+        alpha_orig = alpha
+        self.nodes_explored += 1
+
+        # 1. TRANSPOSITION TABLE LOOKUP
+        entry = self.transposition_table.get(current_hash)
+        if entry and entry['depth'] >= depth:
+            if entry['flag'] == 'EXACT':
+                return entry['value']
+            elif entry['flag'] == 'LOWERBOUND':
+                alpha = max(alpha, entry['value'])
+            elif entry['flag'] == 'UPPERBOUND':
+                beta = min(beta, entry['value'])
+            
+            if alpha >= beta:
+                return entry['value']
+        
+        # 2. TERMINAL STATE CHECK
+        terminal_result = bit_state.is_terminal(is_red_turn)
+        
+        if terminal_result is not False:
+            current_player_color = PlayerColor.RED if is_red_turn else PlayerColor.BLUE
+            
+            if isinstance(terminal_result, PlayerColor):
+                if terminal_result == current_player_color:
+                    return 10000 + depth
+                else:
+                    return -10000 - depth
+
+            if terminal_result is True:
+                return -10000 - depth
+
+        # 3. DEPTH LIMIT (LEAF NODE EVALUATION)
+        if depth == 0:
+            return self._evaluate_bitboard(bit_state, is_red_turn)
+        
+        # 4. MOVE GENERATION & ORDERING
+        moves = list(bit_state.generate_legal_states(is_red_turn, current_hash, self.zobrist_table, self.zobrist_red_turn))
+
+        # if no legal moves exist at a non-leaf node, return immediately 
+        if not moves:
+            return -10000 - depth 
+
+        if depth not in self.killer_moves:
+            self.killer_moves[depth] = [None, None]
+        
+        # Cache reference
+        killers = self.killer_moves[depth]
+        
+        # KILLER HEURISTIC MOVE ORDERING
+        def move_priority(move_tuple):
+            action = move_tuple[0]
+            if action == killers[0]:
+                return 200
+            elif action == killers[1]:
+                return 100
+            return 0
+
+        moves.sort(key=move_priority, reverse=True)
+
+        best_value = float('-inf')
+        first_move = True
+
+        # PVS SEARCH: First move with full window, others with null window
+        for action, next_state, next_h in moves:
+            if self._is_time_up(): 
+                raise TimeoutError()
+
+            if next_h is None:
+                next_h = self._get_zobrist_hash(next_state, not is_red_turn)
+
+            if first_move:
+                # First move: use full window
+                val = -self._pvs(next_state, depth - 1, -beta, -alpha, not is_red_turn, next_h, False)
+                first_move = False
+            else:
+                # Null window search: [alpha, alpha+1]
+                val = -self._pvs(next_state, depth - 1, -alpha - 1, -alpha, not is_red_turn, next_h, False)
+                
+                # If null window fails high, we need a full re-search
+                if val > alpha and val < beta:
+                    val = -self._pvs(next_state, depth - 1, -beta, -val, not is_red_turn, next_h, False)
+            
+            if val > best_value:
+                best_value = val
+            
+            alpha = max(alpha, val)
+
+            # CUTOFF: Prune remaining moves at this node
+            if alpha >= beta:
+                if action != self.killer_moves[depth][0]:
+                    self.killer_moves[depth][1] = self.killer_moves[depth][0]
+                    self.killer_moves[depth][0] = action
+                break
+
+        # 5. TRANSPOSITION TABLE STORAGE
+        flag = 'EXACT'
+        if best_value <= alpha_orig:
+            flag = 'UPPERBOUND'
+        elif best_value >= beta:
+            flag = 'LOWERBOUND'
+        self.transposition_table[current_hash] = {'value': best_value, 'depth': depth, 'flag': flag}
+
+        return best_value
+
     def _negamax(self, bit_state, depth, alpha, beta, is_red_turn, current_hash):
         """
-        Negamax with alpha-beta pruning, transposition table, and killer heuristic.
+        Standard Negamax with alpha-beta pruning (kept for reference/fallback).
+        Use _pvs() for better performance with Principal Variation Search.
         
         This implements the core minimax search algorithm with optimizations:
         - Transposition table caching to avoid re-evaluating positions
@@ -440,6 +615,16 @@ class Agent:
         moves = self._get_legal_moves_ordered()
         return moves[0] if moves else None
     
+    def _count_legal_moves(self, bit_state: BitboardState, is_red_turn: bool) -> int:
+        """
+        Count legal moves without storing them.
+        """
+        count = 0
+        for _ in bit_state.generate_legal_states(is_red_turn, 0, self.zobrist_table, self.zobrist_red_turn):
+            count += 1
+        return count
+
+    
     def _evaluate_bitboard(self, bit_state: BitboardState, is_red_turn: bool) -> float:
         """
         Static evaluation of a position using the bitboard representation.
@@ -461,10 +646,7 @@ class Agent:
 
         # 1. MOBILITY BONUS
         # Count legal moves: more options = better position for tactical flexibility
-        my_moves = 0
-        for _ in bit_state.generate_legal_states(is_red_turn):
-            my_moves += 1
-        
+        my_moves = self._count_legal_moves(bit_state, is_red_turn)
         score = my_moves * 0.5  # Each legal move worth 0.5 points
         
         # 2. EVALUATE ALL PIECES
@@ -499,7 +681,7 @@ class Agent:
             if height == 1:
                 score -= multiplier * 4  # Penalty for vulnerable pieces
 
-        return score
+        return score 
     
     def __str__(self) -> str:
         return f"NegamaxAgent({self._color.name})"
