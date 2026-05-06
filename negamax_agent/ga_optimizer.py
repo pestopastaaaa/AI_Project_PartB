@@ -4,7 +4,7 @@
 import random
 import copy
 from typing import List, Tuple
-from game_runner import play_game
+from game_runner import play_game, play_single_game
 
 
 class Individual:
@@ -66,7 +66,7 @@ def evaluate_fitness(individual: Individual, num_games: int = 5) -> float:
     
     for _ in range(num_games):
         # Play as RED with optimized weights vs BLUE random agent
-        result = play_game(individual.weights, num_games=num_games)
+        result = play_single_game(individual.weights, red_is_optimized=True)
         
         if result == "RED_WIN":
             wins += 1
