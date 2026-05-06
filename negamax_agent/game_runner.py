@@ -75,10 +75,10 @@ def play_single_game(weights: dict, red_is_optimized: bool = True, max_turns: in
             print(f"Error applying action: {e}")
             return "DRAW"
         
-        # Check win conditions
-        if board._state[board.red_cells][0] == 0:  # All red eaten
+        # Check win conditions using board token counts
+        if board.red_tokens == 0:
             return "BLUE_WIN"
-        if board._state[board.blue_cells][0] == 0:  # All blue eaten
+        if board.blue_tokens == 0:
             return "RED_WIN"
         
         turn += 1
@@ -112,13 +112,12 @@ def play_game(weights: dict, num_games: int = 5, num_workers: int = 4) -> str:
         results = pool.starmap(play_single_game, tasks)
     
     # Return most common result
-    red_wins = results.count("RED_WIN")
-    blue_wins = results.count("BLUE_WIN")
-    draws = results.count("DRAW")
-    
-    # Score: red wins count as wins for optimized agent (regardless of color)
-    # This is simplistic but works for GA evaluation
-    return results[0]  # Return first result (could improve with weighted scoring)
+    counts = {
+        "RED_WIN": results.count("RED_WIN"),
+        "BLUE_WIN": results.count("BLUE_WIN"),
+        "DRAW": results.count("DRAW"),
+    }
+    return max(counts, key=counts.get)
 
 
 def run_benchmark(weights: dict, num_games: int = 10) -> dict:

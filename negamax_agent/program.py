@@ -187,7 +187,6 @@ class Agent:
             previous_best: Best move from previous depth iteration (for move ordering)
             current_hash: Zobrist hash of current position
             
-        Returns:
             Best Action found at this depth
         """
 
