@@ -10,6 +10,7 @@ from referee.game.board import Board, GamePhase
 from referee.game.constants import BOARD_N, PLACEMENT_TURNS, MAX_TURNS, INITIAL_STACK_HEIGHT
 from referee.game.coord import CARDINAL_DIRECTIONS 
 from .bitboard import BitboardState
+from .agent_weights import OPTIMAL_WEIGHTS
 
 class Agent:
     """
@@ -29,6 +30,9 @@ class Agent:
         self.turn_time_limit = 0.0
         self.start_time = None
         self.nodes_explored = 0
+
+        # Load evaluation weights (can be overridden for GA optimization)
+        self._evaluation_weights = OPTIMAL_WEIGHTS
 
         # Transposition Table: stores previously evaluated game states keyed by zobrist hash
         # Format: hash -> {'value': score, 'depth': search_depth, 'flag': 'EXACT'|'LOWERBOUND'|'UPPERBOUND'}
@@ -636,6 +640,8 @@ class Agent:
         3. Position: Central control bonus (center squares have strategic value)
         4. Threat: Small stacks (height=1) are vulnerable to being eaten
         
+        Uses optimized weights from OPTIMAL_WEIGHTS (set via agent_weights.py).
+        
         Args:
             bit_state: Current board state as BitboardState
             is_red_turn: Whose turn it is (for determining friendly vs enemy pieces)
@@ -647,7 +653,7 @@ class Agent:
         # 1. MOBILITY BONUS
         # Count legal moves: more options = better position for tactical flexibility
         my_moves = self._count_legal_moves(bit_state, is_red_turn)
-        score = my_moves * 0.5  # Each legal move worth 0.5 points
+        score = my_moves * self._evaluation_weights['mobility_weight']
         
         # 2. EVALUATE ALL PIECES
         # Iterate through all 64 squares of the board
@@ -668,18 +674,18 @@ class Agent:
             
             # 2a. MATERIAL SCORE: Stack height = piece strength
             # Bigger stacks are much stronger (can eat/merge better)
-            score += multiplier * height * 10
+            score += multiplier * height * self._evaluation_weights['material_weight']
             
             # 2b. POSITION BONUS: Control central squares
             # Convert array index to board coordinates
             r, c = divmod(i, 8)  # BOARD_N = 8
             if 2 <= r <= 5 and 2 <= c <= 5:  # Inner 4x4 center region
-                score += multiplier * 2  # Central bonus
+                score += multiplier * self._evaluation_weights['position_weight']
                 
             # 2c. THREAT EVALUATION: Single stacks are vulnerable
             # Height-1 stacks can be eaten by any opponent stack
             if height == 1:
-                score -= multiplier * 4  # Penalty for vulnerable pieces
+                score -= multiplier * self._evaluation_weights['threat_weight']
 
         return score 
     
