@@ -4,7 +4,7 @@
 import random
 import copy
 from typing import List, Tuple
-from game_runner import play_game, play_single_game
+from game_runner import play_game, play_single_game, evaluate_candidate
 
 
 class Individual:
@@ -51,34 +51,63 @@ def initialize_population(pop_size: int) -> List[Individual]:
     return [Individual() for _ in range(pop_size)]
 
 
-def evaluate_fitness(individual: Individual, num_games: int = 5) -> float:
+def evaluate_fitness(individual: Individual, 
+                     current_best: Individual,
+                     num_matches: int = 5
+) -> float:
     """
-    Evaluate fitness by playing games against random agent.
+    Evaluate an individual against the current best individual 
+
+    Each match consists of 2 games:
+        1. candidate as RED, current_best as BLUE
+        2. candidate as BLUE, current_best as RED 
     
-    Args:
-        individual: Individual to evaluate
-        num_games: Number of games to play
-        
-    Returns:
-        Win rate (0.0 to 1.0): wins / total_games
+    evaluate_candidate() returns a score out of 2.
+    This function returns normalized fitness between 0.0 and 1.0.
+
+    1.0 = candidate beat current best every game
+    0.5 = candidate is roughly equal to current best
+    0.0 = candidate lost every game
     """
-    wins = 0
+    total_score = 0.0
     
-    for _ in range(num_games):
+    for _ in range(num_matches):
         # Play as RED with optimized weights vs BLUE random agent
-        result = play_single_game(individual.weights, red_is_optimized=True)
+        score = evaluate_candidate(
+            candidate_weights=individual.weights,
+            baseline_weights=current_best.weights
+        )
+        total_score += score
         
-        if result == "RED_WIN":
-            wins += 1
-        elif result == "BLUE_WIN":
-            wins += 0
-        else:  # DRAW
-            wins += 0.5
-    
-    fitness = wins / num_games
+    # Max score is 2 per match
+    fitness = total_score / (num_matches * 2)
+
     individual.fitness = fitness
     return fitness
 
+def evaluate_population(
+    population: List[Individual],
+    current_best: Individual,
+    num_matches: int = 3
+) -> Individual:
+    """
+    Evaluate every individual against the current best.
+    Return the strongest individual from this generation.
+    """
+
+    best_this_generation = None
+
+    for individual in population:
+        evaluate_fitness(
+            individual=individual,
+            current_best=current_best,
+            num_matches=num_matches
+        )
+
+        if best_this_generation is None or individual.fitness > best_this_generation.fitness:
+            best_this_generation = individual
+
+    return best_this_generation
 
 def select_top_performers(population: List[Individual], keep_ratio: float = 0.5) -> List[Individual]:
     """

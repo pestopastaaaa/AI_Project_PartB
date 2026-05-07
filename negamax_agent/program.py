@@ -17,7 +17,7 @@ class Agent:
     A game-playing agent that uses Negamax with alpha-beta pruning
     and iterative deepening search (IDS)
     """
-    def __init__(self, color: PlayerColor, **referee: dict):
+    def __init__(self, color: PlayerColor, weights=None, **referee: dict):
         """
         An agent must be initialised with its colour.
         We need to set up the board.
@@ -32,7 +32,7 @@ class Agent:
         self.nodes_explored = 0
 
         # Load evaluation weights (can be overridden for GA optimization)
-        self._evaluation_weights = OPTIMAL_WEIGHTS
+        self._evaluation_weights = weights if weights is not None else OPTIMAL_WEIGHTS
 
         # Transposition Table: stores previously evaluated game states keyed by zobrist hash
         # Format: hash -> {'value': score, 'depth': search_depth, 'flag': 'EXACT'|'LOWERBOUND'|'UPPERBOUND'}
@@ -130,7 +130,10 @@ class Agent:
 
         # DYNAMIC DEPTH MANAGEMENT: Adjust search depth based on game phase
         # Fewer stacks means more straightforward evaluation, so we can search deeper
-        total_stacks = len(self.board._state)
+        total_stacks = sum(
+            1 for cell in self.board._state.values()
+            if not cell.is_empty
+        )
         if total_stacks > 12:
             max_reasonable_depth = 6   # Early-mid-game: stay shallow to avoid timeout
         elif total_stacks > 6:
@@ -196,6 +199,8 @@ class Agent:
         best_action, best_value = self._aspiration_search(bit_state, depth, previous_best, current_hash, is_red)
         return best_action
 
+    # lowkey might have to remove this if it's being sus
+    # and just stick with full-window root search 
     def _aspiration_search(self, bit_state, depth, previous_best, current_hash, is_red):
         """
         Root-level search using aspiration windows for better pruning.
@@ -213,17 +218,31 @@ class Agent:
             Tuple of (best_action, best_value)
         """
         
-        moves = list(bit_state.generate_legal_states(is_red, current_hash, self.zobrist_table, self.zobrist_red_turn))
-        
-        if previous_best:
-            moves.sort(key=lambda x: x[0] == previous_best, reverse=True)
+        moves = list(bit_state.generate_legal_states(
+                is_red,
+                current_hash,
+                self.zobrist_table,
+                self.zobrist_red_turn
+        ))
+
+        moves.sort(
+            key=lambda move: self._score_move_ordering(
+                before_state=bit_state,
+                move_tuple=move,
+                is_red_turn=is_red,
+                previous_best=previous_best
+            ),
+            reverse=True
+        )
         
         # Initial aspiration window: start narrow, expand if needed
         aspiration_window = 50
         
         for attempt in range(3):  # Try up to 3 times with expanding windows
-            alpha = -aspiration_window
-            beta = aspiration_window
+            window_alpha = -aspiration_window
+            window_beta = aspiration_window
+            alpha = window_alpha
+            beta = window_beta
             
             best_value = float('-inf')
             best_action = None
@@ -242,12 +261,14 @@ class Agent:
                     best_value = value
                     best_action = action
                 
-                if value >= beta:
+                alpha = max(alpha, value)
+                
+                if alpha >= beta:
                     found_fail_high = True
                     break
             
             # If search succeeded within the window, return both action and value
-            if best_value <= alpha or (best_value < beta and not found_fail_high):
+            if window_alpha < best_value < window_beta and not found_fail_high:
                 return best_action, best_value
             
             # Window failed, expand for next attempt
@@ -321,37 +342,41 @@ class Agent:
                     return 10000 + depth
                 else:
                     return -10000 - depth
-
+            # stalemate is a draw 
             if terminal_result is True:
-                return -10000 - depth
+                return 0
 
         # 3. DEPTH LIMIT (LEAF NODE EVALUATION)
         if depth == 0:
             return self._evaluate_bitboard(bit_state, is_red_turn)
         
         # 4. MOVE GENERATION & ORDERING
-        moves = list(bit_state.generate_legal_states(is_red_turn, current_hash, self.zobrist_table, self.zobrist_red_turn))
+        moves = list(bit_state.generate_legal_states(
+            is_red_turn, 
+            current_hash, 
+            self.zobrist_table, 
+            self.zobrist_red_turn
+        ))
 
-        # if no legal moves exist at a non-leaf node, return immediately 
+        # if no legal moves exist at a non-leaf node, this is a stalemate, which is a draw 
         if not moves:
-            return -10000 - depth 
+            return 0
 
         if depth not in self.killer_moves:
             self.killer_moves[depth] = [None, None]
         
         # Cache reference
         killers = self.killer_moves[depth]
-        
-        # KILLER HEURISTIC MOVE ORDERING
-        def move_priority(move_tuple):
-            action = move_tuple[0]
-            if action == killers[0]:
-                return 200
-            elif action == killers[1]:
-                return 100
-            return 0
 
-        moves.sort(key=move_priority, reverse=True)
+        moves.sort(
+            key=lambda move: self._score_move_ordering(
+                before_state=bit_state,
+                move_tuple=move,
+                is_red_turn=is_red_turn,
+                killers=killers
+             ),
+            reverse=True
+        )
 
         best_value = float('-inf')
         first_move = True
@@ -397,6 +422,62 @@ class Agent:
         self.transposition_table[current_hash] = {'value': best_value, 'depth': depth, 'flag': flag}
 
         return best_value
+
+    def _token_counts(self, bit_state, is_red_turn):
+        my_bits = bit_state.red_bits if is_red_turn else bit_state.blue_bits
+        opp_bits = bit_state.blue_bits if is_red_turn else bit_state.red_bits
+
+        my_total = 0
+        opp_total = 0
+
+        for i in range(64):
+            h = bit_state.heights[i]
+            if h == 0:
+                continue
+
+            mask = 1 << i
+            if my_bits & mask:
+                my_total += h
+            elif opp_bits & mask:
+                opp_total += h
+
+        return my_total, opp_total
+
+
+    def _score_move_ordering(self, before_state, move_tuple, is_red_turn, killers=None, previous_best=None):
+        action, after_state, _ = move_tuple
+
+        score = 0
+
+        if previous_best is not None and action == previous_best:
+            score += 2_000_000
+
+        if killers is not None:
+            if action == killers[0]:
+                score += 1_000_000
+            elif action == killers[1]:
+                score += 500_000
+
+        before_my, before_opp = self._token_counts(before_state, is_red_turn)
+        after_my, after_opp = self._token_counts(after_state, is_red_turn)
+
+        enemy_removed = before_opp - after_opp
+        my_lost = before_my - after_my
+
+        # Most important tactical signal: material swing
+        score += enemy_removed * 10_000
+        score -= my_lost * 12_000
+
+        if isinstance(action, EatAction):
+            score += 2_000
+
+        if isinstance(action, CascadeAction):
+            score += 500
+
+        if isinstance(action, MoveAction):
+            score += 100
+
+        return score
 
     def _negamax(self, bit_state, depth, alpha, beta, is_red_turn, current_hash):
         """
@@ -454,7 +535,7 @@ class Agent:
             # CASE 2: Current player has no legal moves (trapped)
             if terminal_result is True:
                 # Subtract depth so slower loss is penalized less
-                return -10000 - depth
+                return 0
 
         # 3. DEPTH LIMIT (LEAF NODE EVALUATION)
         if depth == 0:
@@ -621,10 +702,11 @@ class Agent:
     
     def _count_legal_moves(self, bit_state: BitboardState, is_red_turn: bool) -> int:
         """
-        Count legal moves without storing them.
+        Count legal moves without doing Zobrist hash updates.
+        Used inside evaluation, so it must be cheap.
         """
         count = 0
-        for _ in bit_state.generate_legal_states(is_red_turn, 0, self.zobrist_table, self.zobrist_red_turn):
+        for _ in bit_state.generate_legal_states(is_red_turn):
             count += 1
         return count
 

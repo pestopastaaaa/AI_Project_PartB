@@ -126,19 +126,19 @@ class BitboardState:
                         if do_hashing:
                             new_h = base_hash
                             # Remove piece from source square
-                            new_h ^= zobrist_table.get((idx, my_color, min(h_from, 10)), 0)
+                            new_h ^= zobrist_table.get((idx, my_color, min(h_from, 12)), 0)
                             # If eating: remove opponent piece
                             if opp_bits & target_mask:
                                 opp_h = self.heights[n_idx]
-                                new_h ^= zobrist_table.get((n_idx, opp_color, min(opp_h, 10)), 0)
+                                new_h ^= zobrist_table.get((n_idx, opp_color, min(opp_h, 12)), 0)
                             # If merging: remove old piece before adding combined stack
                             elif my_bits & target_mask:
                                 old_h = self.heights[n_idx]
-                                new_h ^= zobrist_table.get((n_idx, my_color, min(old_h, 10)), 0)
+                                new_h ^= zobrist_table.get((n_idx, my_color, min(old_h, 12)), 0)
                             # Add piece to destination (now has combined height)
-                            # Cap height at 10 for zobrist lookup to stay within table bounds
+                            # Cap height at 12 for zobrist lookup to stay within table bounds
                             combined_height = new_state.heights[n_idx]
-                            new_h ^= zobrist_table.get((n_idx, my_color, min(combined_height, 10)), 0)
+                            new_h ^= zobrist_table.get((n_idx, my_color, min(combined_height, 12)), 0)
                             # Add turn indicator for opponent
                             new_h ^= zobrist_red_turn
                     
@@ -169,7 +169,7 @@ class BitboardState:
         Height logic: destination height = source height + old destination height
         - Move to empty: new height = source height
         - Merge with own: new height = source + own (stack grows)
-        - Eat enemy: new height = source + enemy (we absorb their stack)
+        - Eat enemy: height remains the same 
         
         Args:
             src_idx: Source square index (1D: 0-63)
@@ -185,19 +185,34 @@ class BitboardState:
         
         # Update heights: source becomes empty, destination grows
         moving_height = new_h[src_idx]
-        target_height = new_h[dst_idx]
+
+        my_bits = self.red_bits if is_red_turn else self.blue_bits
+        opp_bits = self.blue_bits if is_red_turn else self.red_bits
+
+        moving_to_own = bool(my_bits & dst_mask)
+        eating_enemy = bool(opp_bits & dst_mask)
+
         new_h[src_idx] = 0
-        new_h[dst_idx] = moving_height + target_height
+
+        if eating_enemy:
+            # EAT: attacker height stays the same
+            new_h[dst_idx] = moving_height
+        elif moving_to_own:
+            # MOVE merge: combine friendly stacks
+            new_h[dst_idx] = moving_height + new_h[dst_idx]
+        else:
+            # MOVE to empty
+            new_h[dst_idx] = moving_height
 
         if is_red_turn:
             # Red moves: set destination bit, clear source bit
-            new_red = (self.red_bits ^ src_mask) | dst_mask
+            new_red = (self.red_bits & ~src_mask) | dst_mask
             # If eating blue piece, clear destination from blue_bits
             new_blue = self.blue_bits & ~dst_mask
             return BitboardState(new_red, new_blue, tuple(new_h))
         else:
             # Blue moves: set destination bit, clear source bit
-            new_blue = (self.blue_bits ^ src_mask) | dst_mask
+            new_blue = (self.blue_bits & ~src_mask) | dst_mask
             # If eating red piece, clear destination from red_bits
             new_red = self.red_bits & ~dst_mask
             return BitboardState(new_red, new_blue, tuple(new_h))
@@ -263,7 +278,7 @@ class BitboardState:
         Terminal conditions:
         1. PlayerColor.RED: All blue pieces eaten (red wins)
         2. PlayerColor.BLUE: All red pieces eaten (blue wins)
-        3. True: Current player has no legal moves (trapped/loses)
+        3. True: Current player has no legal moves (draw/stalemate)
         4. False: Game continues
         
         Args:
@@ -284,7 +299,7 @@ class BitboardState:
         for _ in self.generate_legal_states(is_red_turn):
             return False  # Found at least one legal move -> not terminal
             
-        return True  # No moves found -> current player is trapped (loses)
+        return True  # No moves found -> current player is trapped (draw/stalemate)
     
     def _bit_push(self, idx, direction, r_bits, b_bits, h_list):
         """

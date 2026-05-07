@@ -5,6 +5,8 @@ import sys
 import os
 from multiprocessing import Pool
 from typing import Literal
+import referee
+import asyncio
 
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -12,79 +14,58 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from referee.game import PlayerColor
 from referee.game.board import Board
 from negamax_agent.program import Agent as NegamaxAgent
-from random_agent.program import Agent as RandomAgent
+from referee.game.constants import MAX_TURNS, PLACEMENT_TURNS
+from referee.run import run_game
+from ga_player import GAPlayer
 
+async def play_single_game_async(candidate_weights, baseline_weights, candidate_color):
+    red_weights = candidate_weights if candidate_color == PlayerColor.RED else baseline_weights
+    blue_weights = candidate_weights if candidate_color == PlayerColor.BLUE else baseline_weights
 
-def play_single_game(weights: dict, red_is_optimized: bool = True, max_turns: int = 200) -> str:
-    """
-    Play a single game between optimized agent and random agent.
+    red_player = GAPlayer(PlayerColor.RED, red_weights)
+    blue_player = GAPlayer(PlayerColor.BLUE, blue_weights)
+
+    winner = await run_game(
+        players=[red_player, blue_player],
+        event_handlers=[]
+    )
+
+    if winner is None:
+        return "DRAW"
     
-    Args:
-        weights: Weight configuration dict for optimized agent
-        red_is_optimized: If True, RED uses optimized weights, BLUE is random. 
-                         If False, reversed.
-        max_turns: Maximum turns before declaring draw
-        
-    Returns:
-        "RED_WIN", "BLUE_WIN", or "DRAW"
-    """
+    return winner.color
+
+def play_single_game(candidate_weights, baseline_weights, candidate_color):
+    return asyncio.run(
+        play_single_game_async(candidate_weights, baseline_weights, candidate_color)
+    )
+
+def evaluate_candidate(candidate_weights, baseline_weights):
+    score = 0
+
+    result = play_single_game(
+            candidate_weights,
+            baseline_weights,
+            PlayerColor.RED
+    )
+
+    if result == PlayerColor.RED:
+        score += 1
+    elif result == "DRAW":
+        score += 0.5
     
-    # Create board
-    board = Board()
+    result = play_single_game(
+            candidate_weights,
+            baseline_weights,
+            PlayerColor.BLUE
+    )
+
+    if result == PlayerColor.BLUE:
+        score += 1
+    elif result == "DRAW":
+        score += 0.5
     
-    # Create agents
-    if red_is_optimized:
-        red_agent = NegamaxAgent(PlayerColor.RED)
-        blue_agent = RandomAgent(PlayerColor.BLUE)
-        opt_color = PlayerColor.RED
-    else:
-        red_agent = RandomAgent(PlayerColor.RED)
-        blue_agent = NegamaxAgent(PlayerColor.BLUE)
-        opt_color = PlayerColor.BLUE
-    
-    # Inject weights into optimized agent
-    opt_agent = red_agent if red_is_optimized else blue_agent
-    opt_agent._evaluation_weights = weights
-    
-    # Game loop
-    turn = 0
-    while turn < max_turns:
-        # Get current player
-        if board.turn_color == PlayerColor.RED:
-            current_agent = red_agent
-        else:
-            current_agent = blue_agent
-        
-        # Get action
-        try:
-            action = current_agent.action(time_remaining=10.0, space_remaining=100)
-            if action is None:
-                # No legal moves - current player loses
-                winner = PlayerColor.BLUE if board.turn_color == PlayerColor.RED else PlayerColor.RED
-                return "RED_WIN" if winner == PlayerColor.RED else "BLUE_WIN"
-        except Exception as e:
-            print(f"Error getting action: {e}")
-            return "DRAW"
-        
-        # Apply action
-        try:
-            board.apply_action(action)
-            red_agent.update(board.turn_color, action, time_remaining=10.0, space_remaining=100)
-            blue_agent.update(board.turn_color, action, time_remaining=10.0, space_remaining=100)
-        except Exception as e:
-            print(f"Error applying action: {e}")
-            return "DRAW"
-        
-        # Check win conditions using board token counts
-        if board._state[board.red_tokens][0] == 0:  # All red eaten
-            return "BLUE_WIN"
-        if board._state[board.blue_tokens][0] == 0:  # All blue eaten
-            return "RED_WIN"
-        
-        turn += 1
-    
-    # Max turns reached - draw
-    return "DRAW"
+    return score 
 
 
 def play_game(weights: dict, num_games: int = 5, num_workers: int = 4) -> str:
