@@ -31,6 +31,9 @@ class Agent:
         self.start_time = None
         self.nodes_explored = 0
 
+        #simple draw checker
+        self.state_history = {}
+
         # Load evaluation weights (can be overridden for GA optimization)
         self._evaluation_weights = OPTIMAL_WEIGHTS
 
@@ -120,8 +123,10 @@ class Agent:
         # This prevents contamination from previous turns and manages memory usage
         self.killer_moves.clear()
         if len(self.transposition_table) > 500000:  # Reduced threshold for better memory management
-            # CHECK IF 
-            self.transposition_table.clear()
+            oldest_keys = list(self.transposition_table.keys())[:100000]
+            for k in oldest_keys:
+                del self.transposition_table[k]
+
 
         best_action = None
         # track the best move from previous depth 
@@ -167,6 +172,11 @@ class Agent:
         """
 
         self.board.apply_action(action)
+
+        # Track history for Threefold Repetition
+        bit_state = BitboardState.from_referee_board(self.board._state)
+        current_hash = self._get_zobrist_hash(bit_state, self.board.turn_color == PlayerColor.RED)
+        self.state_history[current_hash] = self.state_history.get(current_hash, 0) + 1
 
     def _is_time_up(self) -> bool:
         """
@@ -310,6 +320,14 @@ class Agent:
             if alpha >= beta:
                 return entry['value']
         
+
+
+
+        # 1.5 THREEFOLD REPETITION CHECK
+        if not is_root and self.state_history.get(current_hash, 0) >= 2:
+            return 0
+        
+
         # 2. TERMINAL STATE CHECK
         terminal_result = bit_state.is_terminal(is_red_turn)
         

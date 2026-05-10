@@ -126,20 +126,20 @@ class BitboardState:
                         if do_hashing:
                             new_h = base_hash
                             # Remove piece from source square
-                            new_h ^= zobrist_table.get((idx, my_color, min(h_from, 10)), 0)
+                            new_h ^= zobrist_table.get((idx, my_color, min(h_from, 12)), 0)
                             # If eating: remove opponent piece
                             if opp_bits & target_mask:
                                 opp_h = self.heights[n_idx]
-                                new_h ^= zobrist_table.get((n_idx, opp_color, min(opp_h, 10)), 0)
+                                new_h ^= zobrist_table.get((n_idx, opp_color, min(opp_h, 12)), 0)
                             # If merging: remove old piece before adding combined stack
                             elif my_bits & target_mask:
                                 old_h = self.heights[n_idx]
-                                new_h ^= zobrist_table.get((n_idx, my_color, min(old_h, 10)), 0)
+                                new_h ^= zobrist_table.get((n_idx, my_color, min(old_h, 12)), 0)
                             # Add piece to destination (now has combined height)
                             # Cap height at 10 for zobrist lookup to stay within table bounds
                             combined_height = new_state.heights[n_idx]
-                            new_h ^= zobrist_table.get((n_idx, my_color, min(combined_height, 10)), 0)
-                            # Add turn indicator for opponent
+                            new_h ^= zobrist_table.get((n_idx, my_color, min(combined_height, 12)), 0)
+                            # Add turn indicator for opponent   
                             new_h ^= zobrist_red_turn
                     
                         # Determine action type based on whether we're capturing
