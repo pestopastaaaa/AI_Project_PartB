@@ -96,8 +96,12 @@ class BitboardState:
                     zobrist_red_turn is not None)
         
         if do_hashing:
-            # Start hash update: remove turn indicator, add after next move
-            base_hash = current_hash ^ zobrist_red_turn
+            # Start hash update
+            base_hash = current_hash
+
+            if is_red_turn:
+                base_hash ^= zobrist_red_turn
+
             my_color = PlayerColor.RED if is_red_turn else PlayerColor.BLUE
             opp_color = my_color.opponent
 
@@ -139,8 +143,9 @@ class BitboardState:
                             # Cap height at 12 for zobrist lookup to stay within table bounds
                             combined_height = new_state.heights[n_idx]
                             new_h ^= zobrist_table.get((n_idx, my_color, min(combined_height, 12)), 0)
-                            # Add turn indicator for opponent
-                            new_h ^= zobrist_red_turn
+                            # Add side-to-move marker only if the next side is Red
+                            if not is_red_turn:
+                                new_h ^= zobrist_red_turn
                     
                         # Determine action type based on whether we're capturing
                         action = MoveAction(curr_coord, direction) if not (opp_bits & target_mask) else EatAction(curr_coord, direction)

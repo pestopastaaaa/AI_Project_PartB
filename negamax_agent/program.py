@@ -17,7 +17,7 @@ class Agent:
     A game-playing agent that uses Negamax with alpha-beta pruning
     and iterative deepening search (IDS)
     """
-    def __init__(self, color: PlayerColor, weights=None, **referee: dict):
+    def __init__(self, color: PlayerColor, weights=None, use_aspiration =True, use_pvs=True, **referee: dict):
         """
         An agent must be initialised with its colour.
         We need to set up the board.
@@ -30,6 +30,12 @@ class Agent:
         self.turn_time_limit = 0.0
         self.start_time = None
         self.nodes_explored = 0
+
+        # Test for if the aspiration window actually works better
+        self.use_aspiration = use_aspiration
+
+        # Test to compare standard negamax with negmax with pvs
+        self.use_pvs = use_pvs
 
         # Load evaluation weights (can be overridden for GA optimization)
         self._evaluation_weights = weights if weights is not None else OPTIMAL_WEIGHTS
@@ -53,6 +59,7 @@ class Agent:
             for c in [PlayerColor.RED, PlayerColor.BLUE]:
                 for h in range(1, MAX_STACK_HEIGHT + 1):
                     self.zobrist_table[(s, c, h)] = random.getrandbits(64)
+        # what is this zobrist_red_turn for? 
         self.zobrist_red_turn = random.getrandbits(64)
 
     def _get_zobrist_hash(self, bit_state, is_red_turn):
@@ -195,9 +202,93 @@ class Agent:
         """
 
         is_red = self._color == PlayerColor.RED
-        # Use aspiration window search - returns both action and value
-        best_action, best_value = self._aspiration_search(bit_state, depth, previous_best, current_hash, is_red)
+        # Use aspiration window search
+        # or use full window root search 
+        if self.use_aspiration:
+            best_action, best_value = self._aspiration_search(
+                bit_state,
+                depth,
+                previous_best,
+                current_hash,
+                is_red
+            )
+        else:
+            best_action, best_value = self._full_window_root_search(
+                bit_state,
+                depth,
+                previous_best,
+                current_hash,
+                is_red
+            )
+
         return best_action
+    
+    def _full_window_root_search(self, bit_state, depth, previous_best, current_hash, is_red):
+        """
+        Root-level search without aspiration windows.
+        Used to compare whether aspiration search is actually helping.
+        """
+
+        moves = list(bit_state.generate_legal_states(
+            is_red,
+            current_hash,
+            self.zobrist_table,
+            self.zobrist_red_turn
+        ))
+
+        if not moves:
+            return None, 0
+
+        moves.sort(
+            key=lambda move: self._score_move_ordering(
+                before_state=bit_state,
+                move_tuple=move,
+                is_red_turn=is_red,
+                previous_best=previous_best
+            ),
+            reverse=True
+        )
+
+        best_value = float("-inf")
+        best_action = None
+
+        alpha = float("-inf")
+        beta = float("inf")
+
+        for action, next_state, next_h in moves:
+            if self._is_time_up():
+                raise TimeoutError()
+
+            if next_h is None:
+                next_h = self._get_zobrist_hash(next_state, not is_red)
+
+            if self.use_pvs:
+                value = -self._pvs(
+                    next_state,
+                    depth - 1,
+                    -beta,
+                    -alpha,
+                    not is_red,
+                    next_h,
+                    False
+                )
+            else:
+                value = -self._negamax(
+                    next_state,
+                    depth - 1,
+                    -beta,
+                    -alpha,
+                    not is_red,
+                    next_h
+                )
+
+            if value > best_value:
+                best_value = value
+                best_action = action
+
+            alpha = max(alpha, value)
+
+        return best_action, best_value
 
     # lowkey might have to remove this if it's being sus
     # and just stick with full-window root search 
@@ -236,6 +327,7 @@ class Agent:
         )
         
         # Initial aspiration window: start narrow, expand if needed
+        # why 50? 
         aspiration_window = 50
         
         for attempt in range(3):  # Try up to 3 times with expanding windows
@@ -255,7 +347,25 @@ class Agent:
                 if next_h is None:
                     next_h = self._get_zobrist_hash(next_state, not is_red)
                 
-                value = -self._pvs(next_state, depth - 1, -beta, -alpha, not is_red, next_h, False)
+                if self.use_pvs:
+                    value = -self._pvs(
+                        next_state,
+                        depth - 1,
+                        -beta,
+                        -alpha,
+                        not is_red,
+                        next_h,
+                        False
+                    )
+                else:
+                    value = -self._negamax(
+                        next_state,
+                        depth - 1,
+                        -beta,
+                        -alpha,
+                        not is_red,
+                        next_h
+                    )
                 
                 if value > best_value:
                     best_value = value
@@ -284,7 +394,25 @@ class Agent:
             if next_h is None:
                 next_h = self._get_zobrist_hash(next_state, not is_red)
             
-            value = -self._pvs(next_state, depth - 1, float('-inf'), float('inf'), not is_red, next_h, False)
+            if self.use_pvs:
+                value = -self._pvs(
+                    next_state,
+                    depth - 1,
+                    float('-inf'),
+                    float('inf'),
+                    not is_red,
+                    next_h,
+                    False
+                )
+            else:
+                value = -self._negamax(
+                    next_state,
+                    depth - 1,
+                    float('-inf'),
+                    float('inf'),
+                    not is_red,
+                    next_h
+                )
             
             if value > best_value:
                 best_value = value
@@ -319,6 +447,8 @@ class Agent:
         self.nodes_explored += 1
 
         # 1. TRANSPOSITION TABLE LOOKUP
+        # check if this game state has been searched before and stored in transposition table
+        # so we can quickly cache the evaluation value 
         entry = self.transposition_table.get(current_hash)
         if entry and entry['depth'] >= depth:
             if entry['flag'] == 'EXACT':
@@ -401,9 +531,11 @@ class Agent:
                 if val > alpha and val < beta:
                     val = -self._pvs(next_state, depth - 1, -beta, -val, not is_red_turn, next_h, False)
             
+            # what is this best_value?
             if val > best_value:
                 best_value = val
             
+            # is this because alpha keeps udating to be bigger
             alpha = max(alpha, val)
 
             # CUTOFF: Prune remaining moves at this node
@@ -423,6 +555,7 @@ class Agent:
 
         return best_value
 
+    # what is this function even for?
     def _token_counts(self, bit_state, is_red_turn):
         my_bits = bit_state.red_bits if is_red_turn else bit_state.blue_bits
         opp_bits = bit_state.blue_bits if is_red_turn else bit_state.red_bits
@@ -532,9 +665,8 @@ class Agent:
                 else:
                     return -10000 - depth # Loss: Higher depth = slower loss is better
 
-            # CASE 2: Current player has no legal moves (trapped)
+            # CASE 2: Stalemate is considered a draw 
             if terminal_result is True:
-                # Subtract depth so slower loss is penalized less
                 return 0
 
         # 3. DEPTH LIMIT (LEAF NODE EVALUATION)
@@ -543,28 +675,36 @@ class Agent:
             return self._evaluate_bitboard(bit_state, is_red_turn)
         
         # 4. MOVE GENERATION & ORDERING
-        moves = list(bit_state.generate_legal_states(is_red_turn, current_hash, self.zobrist_table, self.zobrist_red_turn))
+        moves = list(bit_state.generate_legal_states(
+            is_red_turn,
+            current_hash,
+            self.zobrist_table,
+            self.zobrist_red_turn
+        ))
+
+        # no legal moves = stalemate = draw
+        if not moves:
+            return 0 
 
         # Initialize killer moves list for this depth if needed
         if depth not in self.killer_moves:
             self.killer_moves[depth] = [None, None]
         
-        # KILLER HEURISTIC MOVE ORDERING
-        # Moves that caused cutoffs are likely to fail high again, so try them first
-        def move_priority(move_tuple):
-            """Score moves for ordering: killer moves get high priority."""
-            action = move_tuple[0]
-            if action == self.killer_moves[depth][0]:
-                return 100  # Primary killer move: most likely to fail high
-            elif action == self.killer_moves[depth][1]:
-                return 50   # Secondary killer move: second most likely
-            return 0
-
-        moves.sort(key=move_priority, reverse=True)
+        killers = self.killer_moves[depth]
+        
+        moves.sort(
+            key=lambda move: self._score_move_ordering(
+                before_state=bit_state,
+                move_tuple=move,
+                is_red_turn=is_red_turn,
+                killers=killers
+            ),
+            reverse=True
+        )
 
         best_value = float('-inf')
 
-        # ALPHA-BETA PRUNING SEARCH
+        # NEGAMAX + ALPHA-BETA PRUNING SEARCH
         for action, next_state, next_h in moves:
             # Time management: stop searching if time is up
             if self._is_time_up(): 
@@ -575,11 +715,19 @@ class Agent:
                 next_h = self._get_zobrist_hash(next_state, not is_red_turn)
 
             # Recursive negamax call with negated alpha-beta bounds and flipped player
-            val = -self._negamax(next_state, depth - 1, -beta, -alpha, not is_red_turn, next_h)
+            val = -self._negamax(
+                next_state, 
+                depth - 1, 
+                -beta, 
+                -alpha, 
+                not is_red_turn, 
+                next_h
+            )
             
             # Track best value found so far
             if val > best_value:
                 best_value = val
+            
             alpha = max(alpha, val)
 
             # CUTOFF: Prune remaining moves at this node
@@ -597,7 +745,12 @@ class Agent:
             flag = 'UPPERBOUND'  # Upper bound: value is worse than alpha
         elif best_value >= beta:
             flag = 'LOWERBOUND'  # Lower bound: value is better than beta
-        self.transposition_table[current_hash] = {'value': best_value, 'depth': depth, 'flag': flag}
+        
+        self.transposition_table[current_hash] = {
+            'value': best_value, 
+            'depth': depth, 
+            'flag': flag
+        }
 
         return best_value
 
@@ -649,7 +802,7 @@ class Agent:
     
     def _get_placement_moves(self) -> list[Action]:
         """
-        Generate valid placement move during placement phase.
+        Generate valid placement moves during placement phase.
         """
 
         moves = []

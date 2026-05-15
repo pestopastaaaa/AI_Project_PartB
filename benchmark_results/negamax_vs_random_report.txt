@@ -1,0 +1,178 @@
+NEGAMAX VS RANDOM BENCHMARK REPORT
+======================================================================
+
+######################################################################
+PAIR 1/5
+######################################################################
+
+======================================================================
+Game 1
+RED=NEGAMAX, BLUE=RANDOM
+======================================================================
+Winner=NEGAMAX, Negamax=RED, Result=WIN, Duration=29.06s
+Last-turn nodes -> RED: 43462, BLUE: 0
+
+======================================================================
+Game 2
+RED=RANDOM, BLUE=NEGAMAX
+======================================================================
+Winner=NEGAMAX, Negamax=BLUE, Result=WIN, Duration=43.59s
+Last-turn nodes -> RED: 0, BLUE: 40668
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:        2
+Negamax wins:       2
+Negamax losses:     0
+Draws:              0
+Negamax as RED:     1/1 wins
+Negamax as BLUE:    1/1 wins
+Average duration:   36.33s
+CSV saved to:       benchmark_results\negamax_vs_random.csv
+TXT saved to:       benchmark_results\negamax_vs_random_report.txt
+======================================================================
+
+######################################################################
+PAIR 2/5
+######################################################################
+
+======================================================================
+Game 3
+RED=NEGAMAX, BLUE=RANDOM
+======================================================================
+Winner=NEGAMAX, Negamax=RED, Result=WIN, Duration=29.06s
+Last-turn nodes -> RED: 41122, BLUE: 0
+
+======================================================================
+Game 4
+RED=RANDOM, BLUE=NEGAMAX
+======================================================================
+Winner=NEGAMAX, Negamax=BLUE, Result=WIN, Duration=32.01s
+Last-turn nodes -> RED: 0, BLUE: 43762
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:        4
+Negamax wins:       4
+Negamax losses:     0
+Draws:              0
+Negamax as RED:     2/2 wins
+Negamax as BLUE:    2/2 wins
+Average duration:   33.43s
+CSV saved to:       benchmark_results\negamax_vs_random.csv
+TXT saved to:       benchmark_results\negamax_vs_random_report.txt
+======================================================================
+
+######################################################################
+PAIR 3/5
+######################################################################
+
+======================================================================
+Game 5
+RED=NEGAMAX, BLUE=RANDOM
+======================================================================
+Winner=NEGAMAX, Negamax=RED, Result=WIN, Duration=29.06s
+Last-turn nodes -> RED: 47885, BLUE: 0
+
+======================================================================
+Game 6
+RED=RANDOM, BLUE=NEGAMAX
+======================================================================
+Winner=NEGAMAX, Negamax=BLUE, Result=WIN, Duration=40.76s
+Last-turn nodes -> RED: 0, BLUE: 48595
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:        6
+Negamax wins:       6
+Negamax losses:     0
+Draws:              0
+Negamax as RED:     3/3 wins
+Negamax as BLUE:    3/3 wins
+Average duration:   33.92s
+CSV saved to:       benchmark_results\negamax_vs_random.csv
+TXT saved to:       benchmark_results\negamax_vs_random_report.txt
+======================================================================
+
+######################################################################
+PAIR 4/5
+######################################################################
+
+======================================================================
+Game 7
+RED=NEGAMAX, BLUE=RANDOM
+======================================================================
+Winner=NEGAMAX, Negamax=RED, Result=WIN, Duration=31.98s
+Last-turn nodes -> RED: 38025, BLUE: 0
+
+======================================================================
+Game 8
+RED=RANDOM, BLUE=NEGAMAX
+======================================================================
+Winner=NEGAMAX, Negamax=BLUE, Result=WIN, Duration=34.87s
+Last-turn nodes -> RED: 0, BLUE: 36554
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:        8
+Negamax wins:       8
+Negamax losses:     0
+Draws:              0
+Negamax as RED:     4/4 wins
+Negamax as BLUE:    4/4 wins
+Average duration:   33.80s
+CSV saved to:       benchmark_results\negamax_vs_random.csv
+TXT saved to:       benchmark_results\negamax_vs_random_report.txt
+======================================================================
+
+######################################################################
+PAIR 5/5
+######################################################################
+
+======================================================================
+Game 9
+RED=NEGAMAX, BLUE=RANDOM
+======================================================================
+Winner=NEGAMAX, Negamax=RED, Result=WIN, Duration=40.68s
+Last-turn nodes -> RED: 44057, BLUE: 0
+
+======================================================================
+Game 10
+RED=RANDOM, BLUE=NEGAMAX
+======================================================================
+Winner=NEGAMAX, Negamax=BLUE, Result=WIN, Duration=61.04s
+Last-turn nodes -> RED: 0, BLUE: 41893
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:        10
+Negamax wins:       10
+Negamax losses:     0
+Draws:              0
+Negamax as RED:     5/5 wins
+Negamax as BLUE:    5/5 wins
+Average duration:   37.21s
+CSV saved to:       benchmark_results\negamax_vs_random.csv
+TXT saved to:       benchmark_results\negamax_vs_random_report.txt
+======================================================================
+
+FINAL RESULTS
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:        10
+Negamax wins:       10
+Negamax losses:     0
+Draws:              0
+Negamax as RED:     5/5 wins
+Negamax as BLUE:    5/5 wins
+Average duration:   37.21s
+CSV saved to:       benchmark_results\negamax_vs_random.csv
+TXT saved to:       benchmark_results\negamax_vs_random_report.txt
+======================================================================
