@@ -1,0 +1,2898 @@
+AGENT BENCHMARK SUITE REPORT
+================================================================================
+Candidates: agent_negamax, agent_negamax_placement, agent_negamax_placement_aggressive
+Opponents:  weighted_random_capture_agent, weighted_random_tactical_agent, greedy_capture_agent, greedy_material_agent, greedy_eval_agent
+Pairs per matchup: 3
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax vs weighted_random_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 1
+Matchup: agent_negamax vs weighted_random_capture_agent
+Pair: 1
+RED=agent_negamax
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 1
+Matchup:              agent_negamax vs weighted_random_capture_agent
+Pair:                 1
+RED:                  agent_negamax
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             23.25s
+
+RED total nodes:      238414
+BLUE total nodes:     0
+RED turns played:     12
+BLUE turns played:    11
+RED avg nodes/turn:   19867.83
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 2
+Matchup: agent_negamax vs weighted_random_capture_agent
+Pair: 1
+RED=weighted_random_capture_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 2
+Matchup:              agent_negamax vs weighted_random_capture_agent
+Pair:                 1
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             52.35s
+
+RED total nodes:      0
+BLUE total nodes:     382103
+RED turns played:     22
+BLUE turns played:    22
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  17368.32
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 3
+Matchup: agent_negamax vs weighted_random_capture_agent
+Pair: 2
+RED=agent_negamax
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 3
+Matchup:              agent_negamax vs weighted_random_capture_agent
+Pair:                 2
+RED:                  agent_negamax
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             26.16s
+
+RED total nodes:      212227
+BLUE total nodes:     0
+RED turns played:     13
+BLUE turns played:    12
+RED avg nodes/turn:   16325.15
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 4
+Matchup: agent_negamax vs weighted_random_capture_agent
+Pair: 2
+RED=weighted_random_capture_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 4
+Matchup:              agent_negamax vs weighted_random_capture_agent
+Pair:                 2
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             32.01s
+
+RED total nodes:      0
+BLUE total nodes:     265792
+RED turns played:     15
+BLUE turns played:    15
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  17719.47
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 5
+Matchup: agent_negamax vs weighted_random_capture_agent
+Pair: 3
+RED=agent_negamax
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 5
+Matchup:              agent_negamax vs weighted_random_capture_agent
+Pair:                 3
+RED:                  agent_negamax
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             43.56s
+
+RED total nodes:      284180
+BLUE total nodes:     0
+RED turns played:     19
+BLUE turns played:    18
+RED avg nodes/turn:   14956.84
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 6
+Matchup: agent_negamax vs weighted_random_capture_agent
+Pair: 3
+RED=weighted_random_capture_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 6
+Matchup:              agent_negamax vs weighted_random_capture_agent
+Pair:                 3
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             66.86s
+
+RED total nodes:      0
+BLUE total nodes:     601133
+RED turns played:     27
+BLUE turns played:    27
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  22264.19
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax
+Opponent:               weighted_random_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       40.70s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax vs weighted_random_tactical_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 7
+Matchup: agent_negamax vs weighted_random_tactical_agent
+Pair: 1
+RED=agent_negamax
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 7
+Matchup:              agent_negamax vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  agent_negamax
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             37.77s
+
+RED total nodes:      246402
+BLUE total nodes:     0
+RED turns played:     17
+BLUE turns played:    16
+RED avg nodes/turn:   14494.24
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 8
+Matchup: agent_negamax vs weighted_random_tactical_agent
+Pair: 1
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 8
+Matchup:              agent_negamax vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             46.56s
+
+RED total nodes:      0
+BLUE total nodes:     386866
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  19343.30
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 9
+Matchup: agent_negamax vs weighted_random_tactical_agent
+Pair: 2
+RED=agent_negamax
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 9
+Matchup:              agent_negamax vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  agent_negamax
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             29.08s
+
+RED total nodes:      204145
+BLUE total nodes:     0
+RED turns played:     14
+BLUE turns played:    13
+RED avg nodes/turn:   14581.79
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 10
+Matchup: agent_negamax vs weighted_random_tactical_agent
+Pair: 2
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 10
+Matchup:              agent_negamax vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             26.17s
+
+RED total nodes:      0
+BLUE total nodes:     227952
+RED turns played:     13
+BLUE turns played:    13
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  17534.77
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 11
+Matchup: agent_negamax vs weighted_random_tactical_agent
+Pair: 3
+RED=agent_negamax
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 11
+Matchup:              agent_negamax vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  agent_negamax
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             40.69s
+
+RED total nodes:      329110
+BLUE total nodes:     0
+RED turns played:     18
+BLUE turns played:    17
+RED avg nodes/turn:   18283.89
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 12
+Matchup: agent_negamax vs weighted_random_tactical_agent
+Pair: 3
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 12
+Matchup:              agent_negamax vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             34.87s
+
+RED total nodes:      0
+BLUE total nodes:     307545
+RED turns played:     16
+BLUE turns played:    16
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  19221.56
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax
+Opponent:               weighted_random_tactical_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       35.86s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax vs greedy_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 13
+Matchup: agent_negamax vs greedy_capture_agent
+Pair: 1
+RED=agent_negamax
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 13
+Matchup:              agent_negamax vs greedy_capture_agent
+Pair:                 1
+RED:                  agent_negamax
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             40.72s
+
+RED total nodes:      321932
+BLUE total nodes:     0
+RED turns played:     18
+BLUE turns played:    17
+RED avg nodes/turn:   17885.11
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 14
+Matchup: agent_negamax vs greedy_capture_agent
+Pair: 1
+RED=greedy_capture_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 14
+Matchup:              agent_negamax vs greedy_capture_agent
+Pair:                 1
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             26.16s
+
+RED total nodes:      0
+BLUE total nodes:     237917
+RED turns played:     13
+BLUE turns played:    13
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  18301.31
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 15
+Matchup: agent_negamax vs greedy_capture_agent
+Pair: 2
+RED=agent_negamax
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 15
+Matchup:              agent_negamax vs greedy_capture_agent
+Pair:                 2
+RED:                  agent_negamax
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             63.95s
+
+RED total nodes:      463582
+BLUE total nodes:     0
+RED turns played:     26
+BLUE turns played:    25
+RED avg nodes/turn:   17830.08
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 16
+Matchup: agent_negamax vs greedy_capture_agent
+Pair: 2
+RED=greedy_capture_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 16
+Matchup:              agent_negamax vs greedy_capture_agent
+Pair:                 2
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             43.59s
+
+RED total nodes:      0
+BLUE total nodes:     360022
+RED turns played:     19
+BLUE turns played:    19
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  18948.53
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 17
+Matchup: agent_negamax vs greedy_capture_agent
+Pair: 3
+RED=agent_negamax
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 17
+Matchup:              agent_negamax vs greedy_capture_agent
+Pair:                 3
+RED:                  agent_negamax
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             49.40s
+
+RED total nodes:      456356
+BLUE total nodes:     0
+RED turns played:     21
+BLUE turns played:    20
+RED avg nodes/turn:   21731.24
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 18
+Matchup: agent_negamax vs greedy_capture_agent
+Pair: 3
+RED=greedy_capture_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 18
+Matchup:              agent_negamax vs greedy_capture_agent
+Pair:                 3
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             58.11s
+
+RED total nodes:      0
+BLUE total nodes:     583881
+RED turns played:     24
+BLUE turns played:    24
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  24328.38
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax
+Opponent:               greedy_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       46.99s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax vs greedy_material_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 19
+Matchup: agent_negamax vs greedy_material_agent
+Pair: 1
+RED=agent_negamax
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 19
+Matchup:              agent_negamax vs greedy_material_agent
+Pair:                 1
+RED:                  agent_negamax
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             35.48s
+
+RED total nodes:      226848
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    15
+RED avg nodes/turn:   14178.00
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 20
+Matchup: agent_negamax vs greedy_material_agent
+Pair: 1
+RED=greedy_material_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 20
+Matchup:              agent_negamax vs greedy_material_agent
+Pair:                 1
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             29.48s
+
+RED total nodes:      0
+BLUE total nodes:     227890
+RED turns played:     14
+BLUE turns played:    14
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  16277.86
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 21
+Matchup: agent_negamax vs greedy_material_agent
+Pair: 2
+RED=agent_negamax
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 21
+Matchup:              agent_negamax vs greedy_material_agent
+Pair:                 2
+RED:                  agent_negamax
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             35.43s
+
+RED total nodes:      233578
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    15
+RED avg nodes/turn:   14598.62
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 22
+Matchup: agent_negamax vs greedy_material_agent
+Pair: 2
+RED=greedy_material_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 22
+Matchup:              agent_negamax vs greedy_material_agent
+Pair:                 2
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             29.49s
+
+RED total nodes:      0
+BLUE total nodes:     227022
+RED turns played:     14
+BLUE turns played:    14
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  16215.86
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 23
+Matchup: agent_negamax vs greedy_material_agent
+Pair: 3
+RED=agent_negamax
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 23
+Matchup:              agent_negamax vs greedy_material_agent
+Pair:                 3
+RED:                  agent_negamax
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             35.49s
+
+RED total nodes:      235526
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    15
+RED avg nodes/turn:   14720.38
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 24
+Matchup: agent_negamax vs greedy_material_agent
+Pair: 3
+RED=greedy_material_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 24
+Matchup:              agent_negamax vs greedy_material_agent
+Pair:                 3
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             29.57s
+
+RED total nodes:      0
+BLUE total nodes:     233357
+RED turns played:     14
+BLUE turns played:    14
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  16668.36
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax
+Opponent:               greedy_material_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       32.49s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax vs greedy_eval_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 25
+Matchup: agent_negamax vs greedy_eval_agent
+Pair: 1
+RED=agent_negamax
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 25
+Matchup:              agent_negamax vs greedy_eval_agent
+Pair:                 1
+RED:                  agent_negamax
+BLUE:                 greedy_eval_agent
+Winner:               greedy_eval_agent
+Winner colour:        BLUE
+Candidate colour:     RED
+Candidate result:     LOSS
+Duration:             510.42s
+
+RED total nodes:      1600208
+BLUE total nodes:     0
+RED turns played:     154
+BLUE turns played:    154
+RED avg nodes/turn:   10390.96
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 26
+Matchup: agent_negamax vs greedy_eval_agent
+Pair: 1
+RED=greedy_eval_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 26
+Matchup:              agent_negamax vs greedy_eval_agent
+Pair:                 1
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             15.07s
+
+RED total nodes:      0
+BLUE total nodes:     92815
+RED turns played:     9
+BLUE turns played:    9
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10312.78
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 27
+Matchup: agent_negamax vs greedy_eval_agent
+Pair: 2
+RED=agent_negamax
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 27
+Matchup:              agent_negamax vs greedy_eval_agent
+Pair:                 2
+RED:                  agent_negamax
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             268.88s
+
+RED total nodes:      896984
+BLUE total nodes:     0
+RED turns played:     88
+BLUE turns played:    87
+RED avg nodes/turn:   10193.00
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 28
+Matchup: agent_negamax vs greedy_eval_agent
+Pair: 2
+RED=greedy_eval_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 28
+Matchup:              agent_negamax vs greedy_eval_agent
+Pair:                 2
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             15.30s
+
+RED total nodes:      0
+BLUE total nodes:     94430
+RED turns played:     9
+BLUE turns played:    9
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10492.22
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 29
+Matchup: agent_negamax vs greedy_eval_agent
+Pair: 3
+RED=agent_negamax
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 29
+Matchup:              agent_negamax vs greedy_eval_agent
+Pair:                 3
+RED:                  agent_negamax
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             82.15s
+
+RED total nodes:      285887
+BLUE total nodes:     0
+RED turns played:     31
+BLUE turns played:    30
+RED avg nodes/turn:   9222.16
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 30
+Matchup: agent_negamax vs greedy_eval_agent
+Pair: 3
+RED=greedy_eval_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 30
+Matchup:              agent_negamax vs greedy_eval_agent
+Pair:                 3
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             15.21s
+
+RED total nodes:      0
+BLUE total nodes:     90361
+RED turns played:     9
+BLUE turns played:    9
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10040.11
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax
+Opponent:               greedy_eval_agent
+Games:                  6
+Wins:                   3
+Losses:                 1
+Draws:                  2
+Errors:                 0
+Candidate RED wins:     0/3
+Candidate BLUE wins:    3/3
+Average duration:       151.17s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs weighted_random_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 31
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 31
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             17.44s
+
+RED total nodes:      159019
+BLUE total nodes:     0
+RED turns played:     10
+BLUE turns played:    9
+RED avg nodes/turn:   15901.90
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 32
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 1
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 32
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 1
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             29.08s
+
+RED total nodes:      0
+BLUE total nodes:     262807
+RED turns played:     14
+BLUE turns played:    14
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  18771.93
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 33
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 33
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             46.50s
+
+RED total nodes:      392320
+BLUE total nodes:     0
+RED turns played:     20
+BLUE turns played:    19
+RED avg nodes/turn:   19616.00
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 34
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 2
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 34
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 2
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             23.26s
+
+RED total nodes:      0
+BLUE total nodes:     243875
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  20322.92
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 35
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 35
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             49.42s
+
+RED total nodes:      331521
+BLUE total nodes:     0
+RED turns played:     21
+BLUE turns played:    20
+RED avg nodes/turn:   15786.71
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 36
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 3
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 36
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 3
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             17.46s
+
+RED total nodes:      0
+BLUE total nodes:     168826
+RED turns played:     10
+BLUE turns played:    10
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  16882.60
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               weighted_random_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       30.53s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs weighted_random_tactical_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 37
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 37
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             61.17s
+
+RED total nodes:      469523
+BLUE total nodes:     0
+RED turns played:     25
+BLUE turns played:    24
+RED avg nodes/turn:   18780.92
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 38
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 1
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 38
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             55.24s
+
+RED total nodes:      0
+BLUE total nodes:     413933
+RED turns played:     23
+BLUE turns played:    23
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  17997.09
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 39
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 39
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             40.73s
+
+RED total nodes:      279604
+BLUE total nodes:     0
+RED turns played:     18
+BLUE turns played:    17
+RED avg nodes/turn:   15533.56
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 40
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 2
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 40
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             26.26s
+
+RED total nodes:      0
+BLUE total nodes:     234726
+RED turns played:     13
+BLUE turns played:    13
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  18055.85
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 41
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 41
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             20.35s
+
+RED total nodes:      157447
+BLUE total nodes:     0
+RED turns played:     11
+BLUE turns played:    10
+RED avg nodes/turn:   14313.36
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 42
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 3
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 42
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             23.27s
+
+RED total nodes:      0
+BLUE total nodes:     202815
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  16901.25
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               weighted_random_tactical_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       37.84s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs greedy_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 43
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 43
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             61.06s
+
+RED total nodes:      491255
+BLUE total nodes:     0
+RED turns played:     25
+BLUE turns played:    24
+RED avg nodes/turn:   19650.20
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 44
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 1
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 44
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 1
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             93.05s
+
+RED total nodes:      0
+BLUE total nodes:     686273
+RED turns played:     36
+BLUE turns played:    36
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  19063.14
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 45
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 45
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             93.04s
+
+RED total nodes:      617145
+BLUE total nodes:     0
+RED turns played:     36
+BLUE turns played:    35
+RED avg nodes/turn:   17142.92
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 46
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 2
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 46
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 2
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             34.92s
+
+RED total nodes:      0
+BLUE total nodes:     245482
+RED turns played:     16
+BLUE turns played:    16
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  15342.62
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 47
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 47
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             29.11s
+
+RED total nodes:      178716
+BLUE total nodes:     0
+RED turns played:     14
+BLUE turns played:    13
+RED avg nodes/turn:   12765.43
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 48
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 3
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 48
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 3
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.36s
+
+RED total nodes:      0
+BLUE total nodes:     109436
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  9948.73
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               greedy_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       55.26s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs greedy_material_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 49
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 49
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             38.57s
+
+RED total nodes:      256663
+BLUE total nodes:     0
+RED turns played:     17
+BLUE turns played:    16
+RED avg nodes/turn:   15097.82
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 50
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 1
+RED=greedy_material_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 50
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 1
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             68.36s
+
+RED total nodes:      0
+BLUE total nodes:     430209
+RED turns played:     27
+BLUE turns played:    27
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  15933.67
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 51
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 51
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             38.49s
+
+RED total nodes:      250551
+BLUE total nodes:     0
+RED turns played:     17
+BLUE turns played:    16
+RED avg nodes/turn:   14738.29
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 52
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 2
+RED=greedy_material_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 52
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 2
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             68.46s
+
+RED total nodes:      0
+BLUE total nodes:     436520
+RED turns played:     27
+BLUE turns played:    27
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  16167.41
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 53
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 53
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             38.58s
+
+RED total nodes:      246598
+BLUE total nodes:     0
+RED turns played:     17
+BLUE turns played:    16
+RED avg nodes/turn:   14505.76
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 54
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 3
+RED=greedy_material_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 54
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 3
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             68.60s
+
+RED total nodes:      0
+BLUE total nodes:     440108
+RED turns played:     27
+BLUE turns played:    27
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  16300.30
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               greedy_material_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       53.51s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs greedy_eval_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 55
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 55
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             39.62s
+
+RED total nodes:      130650
+BLUE total nodes:     0
+RED turns played:     17
+BLUE turns played:    16
+RED avg nodes/turn:   7685.29
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 56
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 1
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 56
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 1
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.94s
+
+RED total nodes:      0
+BLUE total nodes:     131638
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  11967.09
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 57
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 57
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             24.23s
+
+RED total nodes:      78790
+BLUE total nodes:     0
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   6565.83
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 58
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 2
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 58
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 2
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.97s
+
+RED total nodes:      0
+BLUE total nodes:     124051
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  11277.36
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 59
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 59
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             39.48s
+
+RED total nodes:      129009
+BLUE total nodes:     0
+RED turns played:     17
+BLUE turns played:    16
+RED avg nodes/turn:   7588.76
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 60
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 3
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 60
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 3
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.98s
+
+RED total nodes:      0
+BLUE total nodes:     131750
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  11977.27
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               greedy_eval_agent
+Games:                  6
+Wins:                   3
+Losses:                 0
+Draws:                  3
+Errors:                 0
+Candidate RED wins:     0/3
+Candidate BLUE wins:    3/3
+Average duration:       27.70s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 61
+Matchup: agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair: 1
+RED=agent_negamax_placement_aggressive
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 61
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair:                 1
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             55.26s
+
+RED total nodes:      227520
+BLUE total nodes:     0
+RED turns played:     23
+BLUE turns played:    22
+RED avg nodes/turn:   9892.17
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 62
+Matchup: agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair: 1
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 62
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair:                 1
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             34.90s
+
+RED total nodes:      0
+BLUE total nodes:     112794
+RED turns played:     16
+BLUE turns played:    16
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  7049.62
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 63
+Matchup: agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair: 2
+RED=agent_negamax_placement_aggressive
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 63
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair:                 2
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             101.79s
+
+RED total nodes:      480039
+BLUE total nodes:     0
+RED turns played:     39
+BLUE turns played:    38
+RED avg nodes/turn:   12308.69
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 64
+Matchup: agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair: 2
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 64
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair:                 2
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             26.19s
+
+RED total nodes:      0
+BLUE total nodes:     111036
+RED turns played:     13
+BLUE turns played:    13
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  8541.23
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 65
+Matchup: agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair: 3
+RED=agent_negamax_placement_aggressive
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 65
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair:                 3
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             46.55s
+
+RED total nodes:      163121
+BLUE total nodes:     0
+RED turns played:     20
+BLUE turns played:    19
+RED avg nodes/turn:   8156.05
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 66
+Matchup: agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair: 3
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 66
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_capture_agent
+Pair:                 3
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             75.59s
+
+RED total nodes:      0
+BLUE total nodes:     377855
+RED turns played:     30
+BLUE turns played:    30
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  12595.17
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement_aggressive
+Opponent:               weighted_random_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       56.71s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 67
+Matchup: agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair: 1
+RED=agent_negamax_placement_aggressive
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 67
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             43.66s
+
+RED total nodes:      184560
+BLUE total nodes:     0
+RED turns played:     19
+BLUE turns played:    18
+RED avg nodes/turn:   9713.68
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 68
+Matchup: agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair: 1
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 68
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             43.64s
+
+RED total nodes:      0
+BLUE total nodes:     141657
+RED turns played:     19
+BLUE turns played:    19
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  7455.63
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 69
+Matchup: agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair: 2
+RED=agent_negamax_placement_aggressive
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 69
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             66.85s
+
+RED total nodes:      343938
+BLUE total nodes:     0
+RED turns played:     27
+BLUE turns played:    26
+RED avg nodes/turn:   12738.44
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 70
+Matchup: agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair: 2
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 70
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             90.15s
+
+RED total nodes:      0
+BLUE total nodes:     435134
+RED turns played:     35
+BLUE turns played:    35
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  12432.40
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 71
+Matchup: agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair: 3
+RED=agent_negamax_placement_aggressive
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 71
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             55.23s
+
+RED total nodes:      198862
+BLUE total nodes:     0
+RED turns played:     23
+BLUE turns played:    23
+RED avg nodes/turn:   8646.17
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 72
+Matchup: agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair: 3
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 72
+Matchup:              agent_negamax_placement_aggressive vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             46.53s
+
+RED total nodes:      0
+BLUE total nodes:     178279
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  8913.95
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement_aggressive
+Opponent:               weighted_random_tactical_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       57.68s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement_aggressive vs greedy_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 73
+Matchup: agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair: 1
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 73
+Matchup:              agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair:                 1
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             63.95s
+
+RED total nodes:      286981
+BLUE total nodes:     0
+RED turns played:     26
+BLUE turns played:    25
+RED avg nodes/turn:   11037.73
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 74
+Matchup: agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair: 1
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 74
+Matchup:              agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair:                 1
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             26.17s
+
+RED total nodes:      0
+BLUE total nodes:     101352
+RED turns played:     13
+BLUE turns played:    13
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  7796.31
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 75
+Matchup: agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair: 2
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 75
+Matchup:              agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair:                 2
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             43.59s
+
+RED total nodes:      173250
+BLUE total nodes:     0
+RED turns played:     19
+BLUE turns played:    18
+RED avg nodes/turn:   9118.42
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 76
+Matchup: agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair: 2
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 76
+Matchup:              agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair:                 2
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             49.44s
+
+RED total nodes:      0
+BLUE total nodes:     247669
+RED turns played:     21
+BLUE turns played:    21
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  11793.76
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 77
+Matchup: agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair: 3
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 77
+Matchup:              agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair:                 3
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             49.44s
+
+RED total nodes:      174654
+BLUE total nodes:     0
+RED turns played:     21
+BLUE turns played:    20
+RED avg nodes/turn:   8316.86
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 78
+Matchup: agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair: 3
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 78
+Matchup:              agent_negamax_placement_aggressive vs greedy_capture_agent
+Pair:                 3
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             37.79s
+
+RED total nodes:      0
+BLUE total nodes:     154240
+RED turns played:     17
+BLUE turns played:    17
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  9072.94
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement_aggressive
+Opponent:               greedy_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       45.06s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement_aggressive vs greedy_material_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 79
+Matchup: agent_negamax_placement_aggressive vs greedy_material_agent
+Pair: 1
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 79
+Matchup:              agent_negamax_placement_aggressive vs greedy_material_agent
+Pair:                 1
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             59.47s
+
+RED total nodes:      204642
+BLUE total nodes:     0
+RED turns played:     24
+BLUE turns played:    23
+RED avg nodes/turn:   8526.75
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 80
+Matchup: agent_negamax_placement_aggressive vs greedy_material_agent
+Pair: 1
+RED=greedy_material_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 80
+Matchup:              agent_negamax_placement_aggressive vs greedy_material_agent
+Pair:                 1
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     BLUE
+Candidate result:     DRAW
+Duration:             33.26s
+
+RED total nodes:      0
+BLUE total nodes:     103736
+RED turns played:     15
+BLUE turns played:    15
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  6915.73
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 81
+Matchup: agent_negamax_placement_aggressive vs greedy_material_agent
+Pair: 2
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 81
+Matchup:              agent_negamax_placement_aggressive vs greedy_material_agent
+Pair:                 2
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             53.55s
+
+RED total nodes:      184590
+BLUE total nodes:     0
+RED turns played:     22
+BLUE turns played:    21
+RED avg nodes/turn:   8390.45
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 82
+Matchup: agent_negamax_placement_aggressive vs greedy_material_agent
+Pair: 2
+RED=greedy_material_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 82
+Matchup:              agent_negamax_placement_aggressive vs greedy_material_agent
+Pair:                 2
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             89.33s
+
+RED total nodes:      0
+BLUE total nodes:     675429
+RED turns played:     34
+BLUE turns played:    34
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  19865.56
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 83
+Matchup: agent_negamax_placement_aggressive vs greedy_material_agent
+Pair: 3
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 83
+Matchup:              agent_negamax_placement_aggressive vs greedy_material_agent
+Pair:                 3
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             53.41s
+
+RED total nodes:      180489
+BLUE total nodes:     0
+RED turns played:     22
+BLUE turns played:    21
+RED avg nodes/turn:   8204.05
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 84
+Matchup: agent_negamax_placement_aggressive vs greedy_material_agent
+Pair: 3
+RED=greedy_material_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 84
+Matchup:              agent_negamax_placement_aggressive vs greedy_material_agent
+Pair:                 3
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             95.33s
+
+RED total nodes:      0
+BLUE total nodes:     854982
+RED turns played:     36
+BLUE turns played:    36
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  23749.50
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement_aggressive
+Opponent:               greedy_material_agent
+Games:                  6
+Wins:                   5
+Losses:                 0
+Draws:                  1
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    2/3
+Average duration:       64.06s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement_aggressive vs greedy_eval_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 85
+Matchup: agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair: 1
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 85
+Matchup:              agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair:                 1
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_eval_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             20.93s
+
+RED total nodes:      74187
+BLUE total nodes:     0
+RED turns played:     11
+BLUE turns played:    10
+RED avg nodes/turn:   6744.27
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 86
+Matchup: agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair: 1
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 86
+Matchup:              agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair:                 1
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             44.81s
+
+RED total nodes:      0
+BLUE total nodes:     185428
+RED turns played:     19
+BLUE turns played:    19
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  9759.37
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 87
+Matchup: agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair: 2
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 87
+Matchup:              agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair:                 2
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_eval_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             36.12s
+
+RED total nodes:      144274
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    15
+RED avg nodes/turn:   9017.12
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 88
+Matchup: agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair: 2
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 88
+Matchup:              agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair:                 2
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             38.90s
+
+RED total nodes:      0
+BLUE total nodes:     180898
+RED turns played:     17
+BLUE turns played:    17
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10641.06
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 89
+Matchup: agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair: 3
+RED=agent_negamax_placement_aggressive
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 89
+Matchup:              agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair:                 3
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 greedy_eval_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             36.30s
+
+RED total nodes:      145416
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    15
+RED avg nodes/turn:   9088.50
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 90
+Matchup: agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair: 3
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 90
+Matchup:              agent_negamax_placement_aggressive vs greedy_eval_agent
+Pair:                 3
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             44.89s
+
+RED total nodes:      0
+BLUE total nodes:     194968
+RED turns played:     19
+BLUE turns played:    19
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10261.47
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement_aggressive
+Opponent:               greedy_eval_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       36.99s
+================================================================================
+
+
+################################################################################
+FINAL OVERALL SUMMARY
+################################################################################
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax
+Total games:            30
+Wins:                   27
+Losses:                 1
+Draws:                  2
+Errors:                 0
+Win rate:               0.900
+Non-draw win rate:      0.964
+--------------------------------------------------------------------------------
+  vs weighted_random_capture_agent    W=6   L=0   D=0   E=0  
+  vs weighted_random_tactical_agent   W=6   L=0   D=0   E=0  
+  vs greedy_capture_agent             W=6   L=0   D=0   E=0  
+  vs greedy_material_agent            W=6   L=0   D=0   E=0  
+  vs greedy_eval_agent                W=3   L=1   D=2   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax_placement
+Total games:            30
+Wins:                   27
+Losses:                 0
+Draws:                  3
+Errors:                 0
+Win rate:               0.900
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs weighted_random_capture_agent    W=6   L=0   D=0   E=0  
+  vs weighted_random_tactical_agent   W=6   L=0   D=0   E=0  
+  vs greedy_capture_agent             W=6   L=0   D=0   E=0  
+  vs greedy_material_agent            W=6   L=0   D=0   E=0  
+  vs greedy_eval_agent                W=3   L=0   D=3   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax_placement_aggressive
+Total games:            30
+Wins:                   29
+Losses:                 0
+Draws:                  1
+Errors:                 0
+Win rate:               0.967
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs weighted_random_capture_agent    W=6   L=0   D=0   E=0  
+  vs weighted_random_tactical_agent   W=6   L=0   D=0   E=0  
+  vs greedy_capture_agent             W=6   L=0   D=0   E=0  
+  vs greedy_material_agent            W=5   L=0   D=1   E=0  
+  vs greedy_eval_agent                W=6   L=0   D=0   E=0  
+
+CSV saved to: benchmark_results\agent_benchmark_suite.csv
+TXT saved to: benchmark_results\agent_benchmark_suite_report.txt
+################################################################################

@@ -1,0 +1,618 @@
+MINIMAX BENCHMARK SUITE REPORT
+================================================================================
+Candidates: agent_negamax, agent_negamax_placement, agent_negamax_placement_aggressive
+Minimax opponents: minimax_agent
+Pairs per matchup: 3
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax vs minimax_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 1
+Matchup: agent_negamax vs minimax_agent
+Pair: 1
+RED=agent_negamax
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 1
+Matchup:              agent_negamax vs minimax_agent
+Pair:                 1
+RED:                  agent_negamax
+BLUE:                 minimax_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             101.63s
+
+RED total nodes:      402123
+BLUE total nodes:     0
+RED turns played:     22
+BLUE turns played:    21
+RED avg nodes/turn:   18278.32
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 2
+Matchup: agent_negamax vs minimax_agent
+Pair: 1
+RED=minimax_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 2
+Matchup:              agent_negamax vs minimax_agent
+Pair:                 1
+RED:                  minimax_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             81.35s
+
+RED total nodes:      0
+BLUE total nodes:     464880
+RED turns played:     18
+BLUE turns played:    18
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  25826.67
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 3
+Matchup: agent_negamax vs minimax_agent
+Pair: 2
+RED=agent_negamax
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 3
+Matchup:              agent_negamax vs minimax_agent
+Pair:                 2
+RED:                  agent_negamax
+BLUE:                 minimax_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             95.96s
+
+RED total nodes:      619246
+BLUE total nodes:     0
+RED turns played:     21
+BLUE turns played:    20
+RED avg nodes/turn:   29487.90
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 4
+Matchup: agent_negamax vs minimax_agent
+Pair: 2
+RED=minimax_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 4
+Matchup:              agent_negamax vs minimax_agent
+Pair:                 2
+RED:                  minimax_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             81.36s
+
+RED total nodes:      0
+BLUE total nodes:     455986
+RED turns played:     18
+BLUE turns played:    18
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  25332.56
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 5
+Matchup: agent_negamax vs minimax_agent
+Pair: 3
+RED=agent_negamax
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 5
+Matchup:              agent_negamax vs minimax_agent
+Pair:                 3
+RED:                  agent_negamax
+BLUE:                 minimax_agent
+Winner:               agent_negamax
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             95.84s
+
+RED total nodes:      613659
+BLUE total nodes:     0
+RED turns played:     21
+BLUE turns played:    20
+RED avg nodes/turn:   29221.86
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 6
+Matchup: agent_negamax vs minimax_agent
+Pair: 3
+RED=minimax_agent
+BLUE=agent_negamax
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 6
+Matchup:              agent_negamax vs minimax_agent
+Pair:                 3
+RED:                  minimax_agent
+BLUE:                 agent_negamax
+Winner:               agent_negamax
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             81.38s
+
+RED total nodes:      0
+BLUE total nodes:     467428
+RED turns played:     18
+BLUE turns played:    18
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  25968.22
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax
+Opponent:               minimax_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       89.59s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs minimax_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 7
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 7
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 minimax_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             165.59s
+
+RED total nodes:      858811
+BLUE total nodes:     0
+RED turns played:     33
+BLUE turns played:    32
+RED avg nodes/turn:   26024.58
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 8
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 1
+RED=minimax_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 8
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 1
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             156.93s
+
+RED total nodes:      0
+BLUE total nodes:     937678
+RED turns played:     31
+BLUE turns played:    31
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  30247.68
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 9
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 9
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 minimax_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             165.70s
+
+RED total nodes:      870883
+BLUE total nodes:     0
+RED turns played:     33
+BLUE turns played:    32
+RED avg nodes/turn:   26390.39
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 10
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 2
+RED=minimax_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 10
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 2
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             156.91s
+
+RED total nodes:      0
+BLUE total nodes:     945161
+RED turns played:     31
+BLUE turns played:    31
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  30489.06
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 11
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 11
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 minimax_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             267.32s
+
+RED total nodes:      1889330
+BLUE total nodes:     0
+RED turns played:     50
+BLUE turns played:    50
+RED avg nodes/turn:   37786.60
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 12
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 3
+RED=minimax_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 12
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 3
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             156.87s
+
+RED total nodes:      0
+BLUE total nodes:     946561
+RED turns played:     31
+BLUE turns played:    31
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  30534.23
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               minimax_agent
+Games:                  6
+Wins:                   5
+Losses:                 0
+Draws:                  1
+Errors:                 0
+Candidate RED wins:     2/3
+Candidate BLUE wins:    3/3
+Average duration:       178.22s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement_aggressive vs minimax_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 13
+Matchup: agent_negamax_placement_aggressive vs minimax_agent
+Pair: 1
+RED=agent_negamax_placement_aggressive
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 13
+Matchup:              agent_negamax_placement_aggressive vs minimax_agent
+Pair:                 1
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 minimax_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             258.60s
+
+RED total nodes:      1106728
+BLUE total nodes:     0
+RED turns played:     49
+BLUE turns played:    48
+RED avg nodes/turn:   22586.29
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 14
+Matchup: agent_negamax_placement_aggressive vs minimax_agent
+Pair: 1
+RED=minimax_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 14
+Matchup:              agent_negamax_placement_aggressive vs minimax_agent
+Pair:                 1
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     BLUE
+Candidate result:     DRAW
+Duration:             124.91s
+
+RED total nodes:      0
+BLUE total nodes:     183638
+RED turns played:     26
+BLUE turns played:    25
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  7345.52
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 15
+Matchup: agent_negamax_placement_aggressive vs minimax_agent
+Pair: 2
+RED=agent_negamax_placement_aggressive
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 15
+Matchup:              agent_negamax_placement_aggressive vs minimax_agent
+Pair:                 2
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 minimax_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             183.03s
+
+RED total nodes:      504210
+BLUE total nodes:     0
+RED turns played:     36
+BLUE turns played:    35
+RED avg nodes/turn:   14005.83
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 16
+Matchup: agent_negamax_placement_aggressive vs minimax_agent
+Pair: 2
+RED=minimax_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 16
+Matchup:              agent_negamax_placement_aggressive vs minimax_agent
+Pair:                 2
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     BLUE
+Candidate result:     DRAW
+Duration:             107.48s
+
+RED total nodes:      0
+BLUE total nodes:     216835
+RED turns played:     23
+BLUE turns played:    22
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  9856.14
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 17
+Matchup: agent_negamax_placement_aggressive vs minimax_agent
+Pair: 3
+RED=agent_negamax_placement_aggressive
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 17
+Matchup:              agent_negamax_placement_aggressive vs minimax_agent
+Pair:                 3
+RED:                  agent_negamax_placement_aggressive
+BLUE:                 minimax_agent
+Winner:               agent_negamax_placement_aggressive
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             136.55s
+
+RED total nodes:      559526
+BLUE total nodes:     0
+RED turns played:     28
+BLUE turns played:    27
+RED avg nodes/turn:   19983.07
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 18
+Matchup: agent_negamax_placement_aggressive vs minimax_agent
+Pair: 3
+RED=minimax_agent
+BLUE=agent_negamax_placement_aggressive
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 18
+Matchup:              agent_negamax_placement_aggressive vs minimax_agent
+Pair:                 3
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement_aggressive
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     BLUE
+Candidate result:     DRAW
+Duration:             107.52s
+
+RED total nodes:      0
+BLUE total nodes:     215922
+RED turns played:     23
+BLUE turns played:    22
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  9814.64
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement_aggressive
+Opponent:               minimax_agent
+Games:                  6
+Wins:                   3
+Losses:                 0
+Draws:                  3
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    0/3
+Average duration:       153.01s
+================================================================================
+
+
+################################################################################
+FINAL MINIMAX BENCHMARK SUMMARY
+################################################################################
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax
+Total games:            6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Win rate:               1.000
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs minimax_agent                    W=6   L=0   D=0   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax_placement
+Total games:            6
+Wins:                   5
+Losses:                 0
+Draws:                  1
+Errors:                 0
+Win rate:               0.833
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs minimax_agent                    W=5   L=0   D=1   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax_placement_aggressive
+Total games:            6
+Wins:                   3
+Losses:                 0
+Draws:                  3
+Errors:                 0
+Win rate:               0.500
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs minimax_agent                    W=3   L=0   D=3   E=0  
+
+CSV saved to: benchmark_results\minimax_benchmark_suite.csv
+TXT saved to: benchmark_results\minimax_benchmark_suite_report.txt
+################################################################################

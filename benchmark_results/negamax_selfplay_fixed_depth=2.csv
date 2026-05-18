@@ -1,0 +1,6 @@
+game_num,winner_colour,winner_label,duration_seconds,red_last_nodes,blue_last_nodes,red_total_nodes,blue_total_nodes,red_turns_played,blue_turns_played,red_avg_nodes_per_turn,blue_avg_nodes_per_turn
+1,DRAW,DRAW,0.550,32,24,1313,1606,14,14,93.786,114.714
+2,DRAW,DRAW,0.722,32,24,1313,1606,14,14,93.786,114.714
+3,DRAW,DRAW,0.592,32,24,1313,1606,14,14,93.786,114.714
+4,DRAW,DRAW,0.635,32,24,1313,1606,14,14,93.786,114.714
+5,DRAW,DRAW,0.576,32,24,1313,1606,14,14,93.786,114.714

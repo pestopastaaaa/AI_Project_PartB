@@ -1,0 +1,6 @@
+game_num,winner_colour,winner_label,duration_seconds,red_last_nodes,blue_last_nodes,red_total_nodes,blue_total_nodes,red_turns_played,blue_turns_played,red_avg_nodes_per_turn,blue_avg_nodes_per_turn
+1,RED,NEGAMAX_RED,4.012,402,49,12072,4085,17,16,710.118,255.312
+2,RED,NEGAMAX_RED,4.540,402,49,12072,4085,17,16,710.118,255.312
+3,RED,NEGAMAX_RED,4.942,402,49,12072,4085,17,16,710.118,255.312
+4,RED,NEGAMAX_RED,4.330,402,49,12072,4085,17,16,710.118,255.312
+5,RED,NEGAMAX_RED,4.071,402,49,12072,4085,17,16,710.118,255.312

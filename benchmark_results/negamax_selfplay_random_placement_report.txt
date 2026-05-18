@@ -1,0 +1,676 @@
+NEGAMAX SELF-PLAY RANDOM-PLACEMENT REPORT
+======================================================================
+
+======================================================================
+Random-placement self-play Game 1
+Seed: 10001
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              BLUE
+Winner label:               NEGAMAX_BLUE_RANDOM_PLACEMENT
+Duration:                   871.84s
+
+RED total nodes:            2724926
+BLUE total nodes:           2898555
+
+RED turns played:           150
+BLUE turns played:          150
+
+RED avg nodes/turn:         18166.17
+BLUE avg nodes/turn:        19323.70
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              1
+RED wins:                 0
+BLUE wins:                1
+Draws:                    0
+Average duration:         871.84s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 2
+Seed: 10002
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              RED
+Winner label:               NEGAMAX_RED_RANDOM_PLACEMENT
+Duration:                   694.64s
+
+RED total nodes:            4259942
+BLUE total nodes:           3906523
+
+RED turns played:           120
+BLUE turns played:          119
+
+RED avg nodes/turn:         35499.52
+BLUE avg nodes/turn:        32827.92
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              2
+RED wins:                 1
+BLUE wins:                1
+Draws:                    0
+Average duration:         783.24s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 3
+Seed: 10003
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   476.83s
+
+RED total nodes:            1587453
+BLUE total nodes:           1618833
+
+RED turns played:           82
+BLUE turns played:          82
+
+RED avg nodes/turn:         19359.18
+BLUE avg nodes/turn:        19741.87
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              3
+RED wins:                 1
+BLUE wins:                1
+Draws:                    1
+Average duration:         681.10s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 4
+Seed: 10004
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   87.24s
+
+RED total nodes:            234819
+BLUE total nodes:           233605
+
+RED turns played:           15
+BLUE turns played:          15
+
+RED avg nodes/turn:         15654.60
+BLUE avg nodes/turn:        15573.67
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              4
+RED wins:                 1
+BLUE wins:                1
+Draws:                    2
+Average duration:         532.64s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 5
+Seed: 10005
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   395.43s
+
+RED total nodes:            1461678
+BLUE total nodes:           1527821
+
+RED turns played:           68
+BLUE turns played:          68
+
+RED avg nodes/turn:         21495.26
+BLUE avg nodes/turn:        22467.96
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              5
+RED wins:                 1
+BLUE wins:                1
+Draws:                    3
+Average duration:         505.19s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 6
+Seed: 10006
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   104.75s
+
+RED total nodes:            308485
+BLUE total nodes:           314384
+
+RED turns played:           18
+BLUE turns played:          18
+
+RED avg nodes/turn:         17138.06
+BLUE avg nodes/turn:        17465.78
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              6
+RED wins:                 1
+BLUE wins:                1
+Draws:                    4
+Average duration:         438.45s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 7
+Seed: 10007
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              RED
+Winner label:               NEGAMAX_RED_RANDOM_PLACEMENT
+Duration:                   872.19s
+
+RED total nodes:            3347711
+BLUE total nodes:           3341568
+
+RED turns played:           150
+BLUE turns played:          150
+
+RED avg nodes/turn:         22318.07
+BLUE avg nodes/turn:        22277.12
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              7
+RED wins:                 2
+BLUE wins:                1
+Draws:                    4
+Average duration:         500.42s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 8
+Seed: 10008
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              BLUE
+Winner label:               NEGAMAX_BLUE_RANDOM_PLACEMENT
+Duration:                   854.91s
+
+RED total nodes:            4037826
+BLUE total nodes:           4308957
+
+RED turns played:           147
+BLUE turns played:          147
+
+RED avg nodes/turn:         27468.20
+BLUE avg nodes/turn:        29312.63
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              8
+RED wins:                 2
+BLUE wins:                2
+Draws:                    4
+Average duration:         544.73s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 9
+Seed: 10009
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   488.45s
+
+RED total nodes:            2007087
+BLUE total nodes:           1939285
+
+RED turns played:           84
+BLUE turns played:          84
+
+RED avg nodes/turn:         23893.89
+BLUE avg nodes/turn:        23086.73
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              9
+RED wins:                 2
+BLUE wins:                2
+Draws:                    5
+Average duration:         538.47s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 10
+Seed: 10010
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   78.50s
+
+RED total nodes:            199803
+BLUE total nodes:           187046
+
+RED turns played:           14
+BLUE turns played:          13
+
+RED avg nodes/turn:         14271.64
+BLUE avg nodes/turn:        14388.15
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              10
+RED wins:                 2
+BLUE wins:                2
+Draws:                    6
+Average duration:         492.48s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 11
+Seed: 10011
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   212.33s
+
+RED total nodes:            775143
+BLUE total nodes:           805530
+
+RED turns played:           37
+BLUE turns played:          36
+
+RED avg nodes/turn:         20949.81
+BLUE avg nodes/turn:        22375.83
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              11
+RED wins:                 2
+BLUE wins:                2
+Draws:                    7
+Average duration:         467.01s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 12
+Seed: 10012
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   441.92s
+
+RED total nodes:            2296141
+BLUE total nodes:           2100859
+
+RED turns played:           76
+BLUE turns played:          76
+
+RED avg nodes/turn:         30212.38
+BLUE avg nodes/turn:        27642.88
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              12
+RED wins:                 2
+BLUE wins:                2
+Draws:                    8
+Average duration:         464.92s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 13
+Seed: 10013
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              RED
+Winner label:               NEGAMAX_RED_RANDOM_PLACEMENT
+Duration:                   340.27s
+
+RED total nodes:            1701425
+BLUE total nodes:           1637560
+
+RED turns played:           59
+BLUE turns played:          58
+
+RED avg nodes/turn:         28837.71
+BLUE avg nodes/turn:        28233.79
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              13
+RED wins:                 3
+BLUE wins:                2
+Draws:                    8
+Average duration:         455.33s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 14
+Seed: 10014
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   61.09s
+
+RED total nodes:            165862
+BLUE total nodes:           149868
+
+RED turns played:           11
+BLUE turns played:          10
+
+RED avg nodes/turn:         15078.36
+BLUE avg nodes/turn:        14986.80
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              14
+RED wins:                 3
+BLUE wins:                2
+Draws:                    9
+Average duration:         427.17s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 15
+Seed: 10015
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   430.39s
+
+RED total nodes:            1536799
+BLUE total nodes:           1520084
+
+RED turns played:           74
+BLUE turns played:          74
+
+RED avg nodes/turn:         20767.55
+BLUE avg nodes/turn:        20541.68
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              15
+RED wins:                 3
+BLUE wins:                2
+Draws:                    10
+Average duration:         427.38s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 16
+Seed: 10016
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   418.72s
+
+RED total nodes:            1302913
+BLUE total nodes:           1266767
+
+RED turns played:           72
+BLUE turns played:          72
+
+RED avg nodes/turn:         18096.01
+BLUE avg nodes/turn:        17593.99
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              16
+RED wins:                 3
+BLUE wins:                2
+Draws:                    11
+Average duration:         426.84s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 17
+Seed: 10017
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   831.76s
+
+RED total nodes:            4348286
+BLUE total nodes:           4544216
+
+RED turns played:           143
+BLUE turns played:          143
+
+RED avg nodes/turn:         30407.59
+BLUE avg nodes/turn:        31777.73
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              17
+RED wins:                 3
+BLUE wins:                2
+Draws:                    12
+Average duration:         450.66s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 18
+Seed: 10018
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   593.26s
+
+RED total nodes:            1994983
+BLUE total nodes:           2002721
+
+RED turns played:           102
+BLUE turns played:          102
+
+RED avg nodes/turn:         19558.66
+BLUE avg nodes/turn:        19634.52
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              18
+RED wins:                 3
+BLUE wins:                2
+Draws:                    13
+Average duration:         458.58s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 19
+Seed: 10019
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   285.00s
+
+RED total nodes:            1223166
+BLUE total nodes:           1207014
+
+RED turns played:           49
+BLUE turns played:          49
+
+RED avg nodes/turn:         24962.57
+BLUE avg nodes/turn:        24632.94
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              19
+RED wins:                 3
+BLUE wins:                2
+Draws:                    14
+Average duration:         449.45s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+======================================================================
+Random-placement self-play Game 20
+Seed: 10020
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:              DRAW
+Winner label:               DRAW
+Duration:                   78.56s
+
+RED total nodes:            199819
+BLUE total nodes:           185283
+
+RED turns played:           14
+BLUE turns played:          13
+
+RED avg nodes/turn:         14272.79
+BLUE avg nodes/turn:        14252.54
+
+RED random placements:      4
+BLUE random placements:     4
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              20
+RED wins:                 3
+BLUE wins:                2
+Draws:                    15
+Average duration:         430.90s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================
+
+FINAL RESULTS
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              20
+RED wins:                 3
+BLUE wins:                2
+Draws:                    15
+Average duration:         430.90s
+CSV saved to:             benchmark_results\negamax_selfplay_random_placement.csv
+TXT saved to:             benchmark_results\negamax_selfplay_random_placement_report.txt
+======================================================================

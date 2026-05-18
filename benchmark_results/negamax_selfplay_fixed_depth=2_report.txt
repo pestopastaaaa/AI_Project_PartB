@@ -1,0 +1,188 @@
+NEGAMAX SELF-PLAY FIXED-DEPTH = 2 DETERMINISM REPORT
+======================================================================
+
+======================================================================
+Self-play Game 1
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:          DRAW
+Winner label:           DRAW
+Duration:               0.55s
+
+RED last-turn nodes:    32
+BLUE last-turn nodes:   24
+
+RED total nodes:        1313
+BLUE total nodes:       1606
+
+RED turns played:       14
+BLUE turns played:      14
+
+RED avg nodes/turn:     93.79
+BLUE avg nodes/turn:    114.71
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              1
+RED wins:                 0
+BLUE wins:                0
+Draws:                    1
+Average duration:         0.55s
+Avg RED nodes/turn:       93.79
+Avg BLUE nodes/turn:      114.71
+CSV saved to:             benchmark_results\negamax_selfplay_fixed_depth=2.csv
+TXT saved to:             benchmark_results\negamax_selfplay_fixed_depth=2_report.txt
+======================================================================
+
+======================================================================
+Self-play Game 2
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:          DRAW
+Winner label:           DRAW
+Duration:               0.72s
+
+RED last-turn nodes:    32
+BLUE last-turn nodes:   24
+
+RED total nodes:        1313
+BLUE total nodes:       1606
+
+RED turns played:       14
+BLUE turns played:      14
+
+RED avg nodes/turn:     93.79
+BLUE avg nodes/turn:    114.71
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              2
+RED wins:                 0
+BLUE wins:                0
+Draws:                    2
+Average duration:         0.64s
+Avg RED nodes/turn:       93.79
+Avg BLUE nodes/turn:      114.71
+CSV saved to:             benchmark_results\negamax_selfplay_fixed_depth=2.csv
+TXT saved to:             benchmark_results\negamax_selfplay_fixed_depth=2_report.txt
+======================================================================
+
+======================================================================
+Self-play Game 3
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:          DRAW
+Winner label:           DRAW
+Duration:               0.59s
+
+RED last-turn nodes:    32
+BLUE last-turn nodes:   24
+
+RED total nodes:        1313
+BLUE total nodes:       1606
+
+RED turns played:       14
+BLUE turns played:      14
+
+RED avg nodes/turn:     93.79
+BLUE avg nodes/turn:    114.71
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              3
+RED wins:                 0
+BLUE wins:                0
+Draws:                    3
+Average duration:         0.62s
+Avg RED nodes/turn:       93.79
+Avg BLUE nodes/turn:      114.71
+CSV saved to:             benchmark_results\negamax_selfplay_fixed_depth=2.csv
+TXT saved to:             benchmark_results\negamax_selfplay_fixed_depth=2_report.txt
+======================================================================
+
+======================================================================
+Self-play Game 4
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:          DRAW
+Winner label:           DRAW
+Duration:               0.63s
+
+RED last-turn nodes:    32
+BLUE last-turn nodes:   24
+
+RED total nodes:        1313
+BLUE total nodes:       1606
+
+RED turns played:       14
+BLUE turns played:      14
+
+RED avg nodes/turn:     93.79
+BLUE avg nodes/turn:    114.71
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              4
+RED wins:                 0
+BLUE wins:                0
+Draws:                    4
+Average duration:         0.62s
+Avg RED nodes/turn:       93.79
+Avg BLUE nodes/turn:      114.71
+CSV saved to:             benchmark_results\negamax_selfplay_fixed_depth=2.csv
+TXT saved to:             benchmark_results\negamax_selfplay_fixed_depth=2_report.txt
+======================================================================
+
+======================================================================
+Self-play Game 5
+RED=NEGAMAX, BLUE=NEGAMAX
+======================================================================
+Winner colour:          DRAW
+Winner label:           DRAW
+Duration:               0.58s
+
+RED last-turn nodes:    32
+BLUE last-turn nodes:   24
+
+RED total nodes:        1313
+BLUE total nodes:       1606
+
+RED turns played:       14
+BLUE turns played:      14
+
+RED avg nodes/turn:     93.79
+BLUE avg nodes/turn:    114.71
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              5
+RED wins:                 0
+BLUE wins:                0
+Draws:                    5
+Average duration:         0.61s
+Avg RED nodes/turn:       93.79
+Avg BLUE nodes/turn:      114.71
+CSV saved to:             benchmark_results\negamax_selfplay_fixed_depth=2.csv
+TXT saved to:             benchmark_results\negamax_selfplay_fixed_depth=2_report.txt
+======================================================================
+
+FINAL RESULTS
+
+======================================================================
+CURRENT SUMMARY
+======================================================================
+Total games:              5
+RED wins:                 0
+BLUE wins:                0
+Draws:                    5
+Average duration:         0.61s
+Avg RED nodes/turn:       93.79
+Avg BLUE nodes/turn:      114.71
+CSV saved to:             benchmark_results\negamax_selfplay_fixed_depth=2.csv
+TXT saved to:             benchmark_results\negamax_selfplay_fixed_depth=2_report.txt
+======================================================================

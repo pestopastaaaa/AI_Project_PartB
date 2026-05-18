@@ -3,6 +3,7 @@
 
 import time 
 import copy
+import random
 
 from referee.game import PlayerColor, Coord, Direction, \
     Action, PlaceAction, MoveAction, EatAction, CascadeAction
@@ -22,15 +23,17 @@ class Agent:
         Any setup and/or precomputation should be done here.
         """
 
+        self.rng = random.Random(1337)
+
         # instantiate the board object to keep track of the game state
         self.board = Board()
         self._color = color
         self._turn_count = 0
-        match color:
-            case PlayerColor.RED:
-                print("Testing: I am playing as RED (first player)")
-            case PlayerColor.BLUE:
-                print("Testing: I am playing as BLUE")
+        #match color:
+            #case PlayerColor.RED:
+                #print("Testing: I am playing as RED (first player)")
+            #case PlayerColor.BLUE:
+                #print("Testing: I am playing as BLUE")
         
 
 
@@ -46,9 +49,10 @@ class Agent:
 
         # PLACEMENT BYPASS 
         if self.board.phase.name == "PLACEMENT":
-            return self._get_smart_placement_move()
+            legal_actions = self._get_placement_moves()
+            return self.rng.choice(legal_actions)
 
-        legal_actions = self.get_legal_actions(self.board, self._color)
+        legal_actions = self.get_legal_actions(self.board, self.board.turn_color)
         if not legal_actions:
             return None
         
@@ -276,29 +280,6 @@ class Agent:
                     
         return moves
     
-    def _get_smart_placement_move(self) -> Action:
-        """
-        O(N) static evaluation for placement phase to entirely avoid Negamax overhead.
-        Prioritizes central control.
-        """
-        best_score = float('-inf')
-        best_move = None
-        center = BOARD_N // 2
-
-        for move in self._get_placement_moves():
-            r, c = move.coord.r, move.coord.c
-            
-            # Simple heuristic: Manhatten distance to the center of the board.
-            # Negative because lower distance is better.
-            dist_to_center = abs(r - center) + abs(c - center)
-            score = -dist_to_center
-            
-            if score > best_score:
-                best_score = score
-                best_move = move
-                
-        return best_move if best_move else self.get_legal_actions(self.board, self._color)[0] # fallback to any legal move if something goes wrong
-    
     def get_legal_actions(self, board: Board, color: PlayerColor) -> list[Action]:
         """
         Generate and return a list of all legal actions for the given board state
@@ -373,6 +354,7 @@ class Agent:
         # Below we check which type of action was played and print out the
         # details of the action for demonstration purposes. You should replace
         # this with your own logic to update your agent's internal game state.
+        """
         match action:
             case PlaceAction(coord):
                 print(f"Testing: {color} played PLACE action at {coord}")
@@ -390,3 +372,4 @@ class Agent:
                 print(f"  Direction: {direction}")
             case _:
                 raise ValueError(f"Unknown action type: {action}")
+        """

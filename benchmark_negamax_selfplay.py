@@ -11,8 +11,8 @@ from agent_negamax import Agent as NegamaxAgent
 
 
 RESULTS_DIR = Path("benchmark_results")
-CSV_PATH = RESULTS_DIR / "negamax_selfplay.csv"
-TXT_PATH = RESULTS_DIR / "negamax_selfplay_report.txt"
+CSV_PATH = RESULTS_DIR / "negamax_selfplay_fixed_depth=3.csv"
+TXT_PATH = RESULTS_DIR / "negamax_selfplay_fixed_depth=3_report.txt"
 
 
 class TestPlayer(Player):
@@ -260,7 +260,7 @@ async def run_benchmark(num_games: int = 5):
 async def main():
     RESULTS_DIR.mkdir(exist_ok=True)
 
-    TXT_PATH.write_text("NEGAMAX SELF-PLAY BENCHMARK REPORT\n")
+    TXT_PATH.write_text("NEGAMAX SELF-PLAY FIXED-DEPTH = 3 DETERMINISM REPORT\n")
     log("=" * 70)
 
     # Start with 3 or 5 because self-play may take longer than vs random.
