@@ -1,0 +1,2898 @@
+PVS VS GREEDY/RANDOM BENCHMARK REPORT
+================================================================================
+Candidates: agent_negamax_placement, agent_pvs_full_window, agent_pvs_aspiration
+Opponents:  weighted_random_capture_agent, weighted_random_tactical_agent, greedy_capture_agent, greedy_material_agent, greedy_eval_agent
+Pairs per matchup: 3
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs weighted_random_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 1
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 1
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             29.05s
+
+RED total nodes:      341471
+BLUE total nodes:     0
+RED turns played:     14
+BLUE turns played:    13
+RED avg nodes/turn:   24390.79
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 2
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 1
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 2
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 1
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             49.41s
+
+RED total nodes:      0
+BLUE total nodes:     530808
+RED turns played:     21
+BLUE turns played:    21
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  25276.57
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 3
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 3
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             29.04s
+
+RED total nodes:      322831
+BLUE total nodes:     0
+RED turns played:     14
+BLUE turns played:    13
+RED avg nodes/turn:   23059.36
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 4
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 2
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 4
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 2
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             23.25s
+
+RED total nodes:      0
+BLUE total nodes:     297155
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  24762.92
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 5
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 5
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             26.15s
+
+RED total nodes:      340881
+BLUE total nodes:     0
+RED turns played:     13
+BLUE turns played:    12
+RED avg nodes/turn:   26221.62
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 6
+Matchup: agent_negamax_placement vs weighted_random_capture_agent
+Pair: 3
+RED=weighted_random_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 6
+Matchup:              agent_negamax_placement vs weighted_random_capture_agent
+Pair:                 3
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             61.11s
+
+RED total nodes:      0
+BLUE total nodes:     901359
+RED turns played:     25
+BLUE turns played:    25
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  36054.36
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               weighted_random_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       36.33s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs weighted_random_tactical_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 7
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 7
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.01s
+
+RED total nodes:      484281
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   32285.40
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 8
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 1
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 8
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             46.53s
+
+RED total nodes:      0
+BLUE total nodes:     549233
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  27461.65
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 9
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 9
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             20.37s
+
+RED total nodes:      229798
+BLUE total nodes:     0
+RED turns played:     11
+BLUE turns played:    10
+RED avg nodes/turn:   20890.73
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 10
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 2
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 10
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.37s
+
+RED total nodes:      0
+BLUE total nodes:     221906
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  20173.27
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 11
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 11
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             17.45s
+
+RED total nodes:      216307
+BLUE total nodes:     0
+RED turns played:     10
+BLUE turns played:    9
+RED avg nodes/turn:   21630.70
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 12
+Matchup: agent_negamax_placement vs weighted_random_tactical_agent
+Pair: 3
+RED=weighted_random_tactical_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 12
+Matchup:              agent_negamax_placement vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.36s
+
+RED total nodes:      0
+BLUE total nodes:     280407
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  25491.55
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               weighted_random_tactical_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       26.18s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs greedy_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 13
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 13
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             66.84s
+
+RED total nodes:      685665
+BLUE total nodes:     0
+RED turns played:     27
+BLUE turns played:    26
+RED avg nodes/turn:   25395.00
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 14
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 1
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 14
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 1
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             32.00s
+
+RED total nodes:      0
+BLUE total nodes:     407843
+RED turns played:     15
+BLUE turns played:    15
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  27189.53
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 15
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 15
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             75.59s
+
+RED total nodes:      892882
+BLUE total nodes:     0
+RED turns played:     30
+BLUE turns played:    29
+RED avg nodes/turn:   29762.73
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 16
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 2
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 16
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 2
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             43.65s
+
+RED total nodes:      0
+BLUE total nodes:     383527
+RED turns played:     19
+BLUE turns played:    19
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  20185.63
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 17
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 17
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 greedy_capture_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             55.26s
+
+RED total nodes:      655981
+BLUE total nodes:     0
+RED turns played:     23
+BLUE turns played:    22
+RED avg nodes/turn:   28520.91
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 18
+Matchup: agent_negamax_placement vs greedy_capture_agent
+Pair: 3
+RED=greedy_capture_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 18
+Matchup:              agent_negamax_placement vs greedy_capture_agent
+Pair:                 3
+RED:                  greedy_capture_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             37.80s
+
+RED total nodes:      0
+BLUE total nodes:     422759
+RED turns played:     17
+BLUE turns played:    17
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  24868.18
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               greedy_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       51.86s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs greedy_material_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 19
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 19
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.21s
+
+RED total nodes:      352488
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   23499.20
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 20
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 1
+RED=greedy_material_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 20
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 1
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             47.14s
+
+RED total nodes:      0
+BLUE total nodes:     529093
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  26454.65
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 21
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 21
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.29s
+
+RED total nodes:      356877
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   23791.80
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 22
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 2
+RED=greedy_material_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 22
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 2
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             47.18s
+
+RED total nodes:      0
+BLUE total nodes:     457965
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  22898.25
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 23
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 23
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 greedy_material_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.26s
+
+RED total nodes:      356665
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   23777.67
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 24
+Matchup: agent_negamax_placement vs greedy_material_agent
+Pair: 3
+RED=greedy_material_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 24
+Matchup:              agent_negamax_placement vs greedy_material_agent
+Pair:                 3
+RED:                  greedy_material_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             47.13s
+
+RED total nodes:      0
+BLUE total nodes:     520129
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  26006.45
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               greedy_material_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       39.70s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs greedy_eval_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 25
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 25
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 greedy_eval_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             226.97s
+
+RED total nodes:      1392356
+BLUE total nodes:     0
+RED turns played:     78
+BLUE turns played:    77
+RED avg nodes/turn:   17850.72
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 26
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 1
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 26
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 1
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.69s
+
+RED total nodes:      0
+BLUE total nodes:     198373
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  18033.91
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 27
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 27
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 greedy_eval_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             145.03s
+
+RED total nodes:      869599
+BLUE total nodes:     0
+RED turns played:     52
+BLUE turns played:    51
+RED avg nodes/turn:   16723.06
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 28
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 2
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 28
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 2
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.69s
+
+RED total nodes:      0
+BLUE total nodes:     200404
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  18218.55
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 29
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 3
+RED=agent_negamax_placement
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 29
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 3
+RED:                  agent_negamax_placement
+BLUE:                 greedy_eval_agent
+Winner:               greedy_eval_agent
+Winner colour:        BLUE
+Candidate colour:     RED
+Candidate result:     LOSS
+Duration:             488.99s
+
+RED total nodes:      2534174
+BLUE total nodes:     0
+RED turns played:     154
+BLUE turns played:    154
+RED avg nodes/turn:   16455.68
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 30
+Matchup: agent_negamax_placement vs greedy_eval_agent
+Pair: 3
+RED=greedy_eval_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 30
+Matchup:              agent_negamax_placement vs greedy_eval_agent
+Pair:                 3
+RED:                  greedy_eval_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.69s
+
+RED total nodes:      0
+BLUE total nodes:     200126
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  18193.27
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               greedy_eval_agent
+Games:                  6
+Wins:                   5
+Losses:                 1
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     2/3
+Candidate BLUE wins:    3/3
+Average duration:       153.84s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_full_window vs weighted_random_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 31
+Matchup: agent_pvs_full_window vs weighted_random_capture_agent
+Pair: 1
+RED=agent_pvs_full_window
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 31
+Matchup:              agent_pvs_full_window vs weighted_random_capture_agent
+Pair:                 1
+RED:                  agent_pvs_full_window
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             34.88s
+
+RED total nodes:      486958
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    15
+RED avg nodes/turn:   30434.88
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 32
+Matchup: agent_pvs_full_window vs weighted_random_capture_agent
+Pair: 1
+RED=weighted_random_capture_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 32
+Matchup:              agent_pvs_full_window vs weighted_random_capture_agent
+Pair:                 1
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             46.50s
+
+RED total nodes:      0
+BLUE total nodes:     556227
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  27811.35
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 33
+Matchup: agent_pvs_full_window vs weighted_random_capture_agent
+Pair: 2
+RED=agent_pvs_full_window
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 33
+Matchup:              agent_pvs_full_window vs weighted_random_capture_agent
+Pair:                 2
+RED:                  agent_pvs_full_window
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             43.59s
+
+RED total nodes:      684944
+BLUE total nodes:     0
+RED turns played:     19
+BLUE turns played:    18
+RED avg nodes/turn:   36049.68
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 34
+Matchup: agent_pvs_full_window vs weighted_random_capture_agent
+Pair: 2
+RED=weighted_random_capture_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 34
+Matchup:              agent_pvs_full_window vs weighted_random_capture_agent
+Pair:                 2
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             23.24s
+
+RED total nodes:      0
+BLUE total nodes:     322132
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  26844.33
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 35
+Matchup: agent_pvs_full_window vs weighted_random_capture_agent
+Pair: 3
+RED=agent_pvs_full_window
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 35
+Matchup:              agent_pvs_full_window vs weighted_random_capture_agent
+Pair:                 3
+RED:                  agent_pvs_full_window
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             34.87s
+
+RED total nodes:      445818
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    15
+RED avg nodes/turn:   27863.62
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 36
+Matchup: agent_pvs_full_window vs weighted_random_capture_agent
+Pair: 3
+RED=weighted_random_capture_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 36
+Matchup:              agent_pvs_full_window vs weighted_random_capture_agent
+Pair:                 3
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             49.38s
+
+RED total nodes:      0
+BLUE total nodes:     698375
+RED turns played:     21
+BLUE turns played:    21
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  33255.95
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_full_window
+Opponent:               weighted_random_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       38.74s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_full_window vs weighted_random_tactical_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 37
+Matchup: agent_pvs_full_window vs weighted_random_tactical_agent
+Pair: 1
+RED=agent_pvs_full_window
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 37
+Matchup:              agent_pvs_full_window vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  agent_pvs_full_window
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             20.36s
+
+RED total nodes:      181907
+BLUE total nodes:     0
+RED turns played:     11
+BLUE turns played:    10
+RED avg nodes/turn:   16537.00
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 38
+Matchup: agent_pvs_full_window vs weighted_random_tactical_agent
+Pair: 1
+RED=weighted_random_tactical_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 38
+Matchup:              agent_pvs_full_window vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             40.72s
+
+RED total nodes:      0
+BLUE total nodes:     504301
+RED turns played:     18
+BLUE turns played:    18
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  28016.72
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 39
+Matchup: agent_pvs_full_window vs weighted_random_tactical_agent
+Pair: 2
+RED=agent_pvs_full_window
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 39
+Matchup:              agent_pvs_full_window vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  agent_pvs_full_window
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             43.58s
+
+RED total nodes:      575395
+BLUE total nodes:     0
+RED turns played:     19
+BLUE turns played:    18
+RED avg nodes/turn:   30283.95
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 40
+Matchup: agent_pvs_full_window vs weighted_random_tactical_agent
+Pair: 2
+RED=weighted_random_tactical_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 40
+Matchup:              agent_pvs_full_window vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             43.62s
+
+RED total nodes:      0
+BLUE total nodes:     506776
+RED turns played:     19
+BLUE turns played:    19
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  26672.42
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 41
+Matchup: agent_pvs_full_window vs weighted_random_tactical_agent
+Pair: 3
+RED=agent_pvs_full_window
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 41
+Matchup:              agent_pvs_full_window vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  agent_pvs_full_window
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             49.41s
+
+RED total nodes:      616517
+BLUE total nodes:     0
+RED turns played:     21
+BLUE turns played:    20
+RED avg nodes/turn:   29357.95
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 42
+Matchup: agent_pvs_full_window vs weighted_random_tactical_agent
+Pair: 3
+RED=weighted_random_tactical_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 42
+Matchup:              agent_pvs_full_window vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.33s
+
+RED total nodes:      0
+BLUE total nodes:     197234
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  17930.36
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_full_window
+Opponent:               weighted_random_tactical_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       36.34s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_full_window vs greedy_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 43
+Matchup: agent_pvs_full_window vs greedy_capture_agent
+Pair: 1
+RED=agent_pvs_full_window
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 43
+Matchup:              agent_pvs_full_window vs greedy_capture_agent
+Pair:                 1
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_capture_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             31.96s
+
+RED total nodes:      272435
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   18162.33
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 44
+Matchup: agent_pvs_full_window vs greedy_capture_agent
+Pair: 1
+RED=greedy_capture_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 44
+Matchup:              agent_pvs_full_window vs greedy_capture_agent
+Pair:                 1
+RED:                  greedy_capture_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             46.52s
+
+RED total nodes:      0
+BLUE total nodes:     584395
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  29219.75
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 45
+Matchup: agent_pvs_full_window vs greedy_capture_agent
+Pair: 2
+RED=agent_pvs_full_window
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 45
+Matchup:              agent_pvs_full_window vs greedy_capture_agent
+Pair:                 2
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_capture_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             61.06s
+
+RED total nodes:      659838
+BLUE total nodes:     0
+RED turns played:     25
+BLUE turns played:    24
+RED avg nodes/turn:   26393.52
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 46
+Matchup: agent_pvs_full_window vs greedy_capture_agent
+Pair: 2
+RED=greedy_capture_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 46
+Matchup:              agent_pvs_full_window vs greedy_capture_agent
+Pair:                 2
+RED:                  greedy_capture_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             43.63s
+
+RED total nodes:      0
+BLUE total nodes:     464129
+RED turns played:     19
+BLUE turns played:    19
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  24427.84
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 47
+Matchup: agent_pvs_full_window vs greedy_capture_agent
+Pair: 3
+RED=agent_pvs_full_window
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 47
+Matchup:              agent_pvs_full_window vs greedy_capture_agent
+Pair:                 3
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_capture_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             49.40s
+
+RED total nodes:      546491
+BLUE total nodes:     0
+RED turns played:     21
+BLUE turns played:    20
+RED avg nodes/turn:   26023.38
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 48
+Matchup: agent_pvs_full_window vs greedy_capture_agent
+Pair: 3
+RED=greedy_capture_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 48
+Matchup:              agent_pvs_full_window vs greedy_capture_agent
+Pair:                 3
+RED:                  greedy_capture_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             37.78s
+
+RED total nodes:      0
+BLUE total nodes:     688938
+RED turns played:     17
+BLUE turns played:    17
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  40525.76
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_full_window
+Opponent:               greedy_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       45.06s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_full_window vs greedy_material_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 49
+Matchup: agent_pvs_full_window vs greedy_material_agent
+Pair: 1
+RED=agent_pvs_full_window
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 49
+Matchup:              agent_pvs_full_window vs greedy_material_agent
+Pair:                 1
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_material_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.35s
+
+RED total nodes:      354040
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   23602.67
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 50
+Matchup: agent_pvs_full_window vs greedy_material_agent
+Pair: 1
+RED=greedy_material_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 50
+Matchup:              agent_pvs_full_window vs greedy_material_agent
+Pair:                 1
+RED:                  greedy_material_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             47.10s
+
+RED total nodes:      0
+BLUE total nodes:     531481
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  26574.05
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 51
+Matchup: agent_pvs_full_window vs greedy_material_agent
+Pair: 2
+RED=agent_pvs_full_window
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 51
+Matchup:              agent_pvs_full_window vs greedy_material_agent
+Pair:                 2
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_material_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.26s
+
+RED total nodes:      354628
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   23641.87
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 52
+Matchup: agent_pvs_full_window vs greedy_material_agent
+Pair: 2
+RED=greedy_material_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 52
+Matchup:              agent_pvs_full_window vs greedy_material_agent
+Pair:                 2
+RED:                  greedy_material_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             47.13s
+
+RED total nodes:      0
+BLUE total nodes:     527722
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  26386.10
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 53
+Matchup: agent_pvs_full_window vs greedy_material_agent
+Pair: 3
+RED=agent_pvs_full_window
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 53
+Matchup:              agent_pvs_full_window vs greedy_material_agent
+Pair:                 3
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_material_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.21s
+
+RED total nodes:      363395
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   24226.33
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 54
+Matchup: agent_pvs_full_window vs greedy_material_agent
+Pair: 3
+RED=greedy_material_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 54
+Matchup:              agent_pvs_full_window vs greedy_material_agent
+Pair:                 3
+RED:                  greedy_material_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             47.01s
+
+RED total nodes:      0
+BLUE total nodes:     533674
+RED turns played:     20
+BLUE turns played:    20
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  26683.70
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_full_window
+Opponent:               greedy_material_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       39.68s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_full_window vs greedy_eval_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 55
+Matchup: agent_pvs_full_window vs greedy_eval_agent
+Pair: 1
+RED=agent_pvs_full_window
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 55
+Matchup:              agent_pvs_full_window vs greedy_eval_agent
+Pair:                 1
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             109.07s
+
+RED total nodes:      541297
+BLUE total nodes:     0
+RED turns played:     40
+BLUE turns played:    39
+RED avg nodes/turn:   13532.42
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 56
+Matchup: agent_pvs_full_window vs greedy_eval_agent
+Pair: 1
+RED=greedy_eval_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 56
+Matchup:              agent_pvs_full_window vs greedy_eval_agent
+Pair:                 1
+RED:                  greedy_eval_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             21.01s
+
+RED total nodes:      0
+BLUE total nodes:     115873
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10533.91
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 57
+Matchup: agent_pvs_full_window vs greedy_eval_agent
+Pair: 2
+RED=agent_pvs_full_window
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 57
+Matchup:              agent_pvs_full_window vs greedy_eval_agent
+Pair:                 2
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             24.31s
+
+RED total nodes:      68732
+BLUE total nodes:     0
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   5727.67
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 58
+Matchup: agent_pvs_full_window vs greedy_eval_agent
+Pair: 2
+RED=greedy_eval_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 58
+Matchup:              agent_pvs_full_window vs greedy_eval_agent
+Pair:                 2
+RED:                  greedy_eval_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             21.01s
+
+RED total nodes:      0
+BLUE total nodes:     115789
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10526.27
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 59
+Matchup: agent_pvs_full_window vs greedy_eval_agent
+Pair: 3
+RED=agent_pvs_full_window
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 59
+Matchup:              agent_pvs_full_window vs greedy_eval_agent
+Pair:                 3
+RED:                  agent_pvs_full_window
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             24.35s
+
+RED total nodes:      71107
+BLUE total nodes:     0
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   5925.58
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 60
+Matchup: agent_pvs_full_window vs greedy_eval_agent
+Pair: 3
+RED=greedy_eval_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 60
+Matchup:              agent_pvs_full_window vs greedy_eval_agent
+Pair:                 3
+RED:                  greedy_eval_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.99s
+
+RED total nodes:      0
+BLUE total nodes:     116262
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10569.27
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_full_window
+Opponent:               greedy_eval_agent
+Games:                  6
+Wins:                   3
+Losses:                 0
+Draws:                  3
+Errors:                 0
+Candidate RED wins:     0/3
+Candidate BLUE wins:    3/3
+Average duration:       36.79s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_aspiration vs weighted_random_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 61
+Matchup: agent_pvs_aspiration vs weighted_random_capture_agent
+Pair: 1
+RED=agent_pvs_aspiration
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 61
+Matchup:              agent_pvs_aspiration vs weighted_random_capture_agent
+Pair:                 1
+RED:                  agent_pvs_aspiration
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             66.81s
+
+RED total nodes:      631095
+BLUE total nodes:     0
+RED turns played:     27
+BLUE turns played:    26
+RED avg nodes/turn:   23373.89
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 62
+Matchup: agent_pvs_aspiration vs weighted_random_capture_agent
+Pair: 1
+RED=weighted_random_capture_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 62
+Matchup:              agent_pvs_aspiration vs weighted_random_capture_agent
+Pair:                 1
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             14.55s
+
+RED total nodes:      0
+BLUE total nodes:     121125
+RED turns played:     9
+BLUE turns played:    9
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  13458.33
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 63
+Matchup: agent_pvs_aspiration vs weighted_random_capture_agent
+Pair: 2
+RED=agent_pvs_aspiration
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 63
+Matchup:              agent_pvs_aspiration vs weighted_random_capture_agent
+Pair:                 2
+RED:                  agent_pvs_aspiration
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             34.89s
+
+RED total nodes:      179596
+BLUE total nodes:     0
+RED turns played:     16
+BLUE turns played:    16
+RED avg nodes/turn:   11224.75
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 64
+Matchup: agent_pvs_aspiration vs weighted_random_capture_agent
+Pair: 2
+RED=weighted_random_capture_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 64
+Matchup:              agent_pvs_aspiration vs weighted_random_capture_agent
+Pair:                 2
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             23.31s
+
+RED total nodes:      0
+BLUE total nodes:     172467
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  14372.25
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 65
+Matchup: agent_pvs_aspiration vs weighted_random_capture_agent
+Pair: 3
+RED=agent_pvs_aspiration
+BLUE=weighted_random_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 65
+Matchup:              agent_pvs_aspiration vs weighted_random_capture_agent
+Pair:                 3
+RED:                  agent_pvs_aspiration
+BLUE:                 weighted_random_capture_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             43.56s
+
+RED total nodes:      399628
+BLUE total nodes:     0
+RED turns played:     19
+BLUE turns played:    18
+RED avg nodes/turn:   21033.05
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 66
+Matchup: agent_pvs_aspiration vs weighted_random_capture_agent
+Pair: 3
+RED=weighted_random_capture_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 66
+Matchup:              agent_pvs_aspiration vs weighted_random_capture_agent
+Pair:                 3
+RED:                  weighted_random_capture_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             31.96s
+
+RED total nodes:      0
+BLUE total nodes:     226356
+RED turns played:     15
+BLUE turns played:    15
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  15090.40
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_aspiration
+Opponent:               weighted_random_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       35.85s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_aspiration vs weighted_random_tactical_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 67
+Matchup: agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair: 1
+RED=agent_pvs_aspiration
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 67
+Matchup:              agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  agent_pvs_aspiration
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             20.34s
+
+RED total nodes:      136962
+BLUE total nodes:     0
+RED turns played:     11
+BLUE turns played:    10
+RED avg nodes/turn:   12451.09
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 68
+Matchup: agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair: 1
+RED=weighted_random_tactical_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 68
+Matchup:              agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair:                 1
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.36s
+
+RED total nodes:      0
+BLUE total nodes:     135875
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  12352.27
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 69
+Matchup: agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair: 2
+RED=agent_pvs_aspiration
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 69
+Matchup:              agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  agent_pvs_aspiration
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             66.83s
+
+RED total nodes:      427192
+BLUE total nodes:     0
+RED turns played:     27
+BLUE turns played:    26
+RED avg nodes/turn:   15821.93
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 70
+Matchup: agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair: 2
+RED=weighted_random_tactical_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 70
+Matchup:              agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair:                 2
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             17.44s
+
+RED total nodes:      0
+BLUE total nodes:     129251
+RED turns played:     10
+BLUE turns played:    10
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  12925.10
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 71
+Matchup: agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair: 3
+RED=agent_pvs_aspiration
+BLUE=weighted_random_tactical_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 71
+Matchup:              agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  agent_pvs_aspiration
+BLUE:                 weighted_random_tactical_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             11.63s
+
+RED total nodes:      85585
+BLUE total nodes:     0
+RED turns played:     8
+BLUE turns played:    7
+RED avg nodes/turn:   10698.12
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 72
+Matchup: agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair: 3
+RED=weighted_random_tactical_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 72
+Matchup:              agent_pvs_aspiration vs weighted_random_tactical_agent
+Pair:                 3
+RED:                  weighted_random_tactical_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             29.07s
+
+RED total nodes:      0
+BLUE total nodes:     206242
+RED turns played:     14
+BLUE turns played:    14
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  14731.57
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_aspiration
+Opponent:               weighted_random_tactical_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       27.61s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_aspiration vs greedy_capture_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 73
+Matchup: agent_pvs_aspiration vs greedy_capture_agent
+Pair: 1
+RED=agent_pvs_aspiration
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 73
+Matchup:              agent_pvs_aspiration vs greedy_capture_agent
+Pair:                 1
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_capture_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             61.05s
+
+RED total nodes:      473531
+BLUE total nodes:     0
+RED turns played:     25
+BLUE turns played:    24
+RED avg nodes/turn:   18941.24
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 74
+Matchup: agent_pvs_aspiration vs greedy_capture_agent
+Pair: 1
+RED=greedy_capture_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 74
+Matchup:              agent_pvs_aspiration vs greedy_capture_agent
+Pair:                 1
+RED:                  greedy_capture_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             34.86s
+
+RED total nodes:      0
+BLUE total nodes:     253869
+RED turns played:     16
+BLUE turns played:    16
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  15866.81
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 75
+Matchup: agent_pvs_aspiration vs greedy_capture_agent
+Pair: 2
+RED=agent_pvs_aspiration
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 75
+Matchup:              agent_pvs_aspiration vs greedy_capture_agent
+Pair:                 2
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_capture_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             29.07s
+
+RED total nodes:      133095
+BLUE total nodes:     0
+RED turns played:     14
+BLUE turns played:    13
+RED avg nodes/turn:   9506.79
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 76
+Matchup: agent_pvs_aspiration vs greedy_capture_agent
+Pair: 2
+RED=greedy_capture_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 76
+Matchup:              agent_pvs_aspiration vs greedy_capture_agent
+Pair:                 2
+RED:                  greedy_capture_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             26.16s
+
+RED total nodes:      0
+BLUE total nodes:     178108
+RED turns played:     13
+BLUE turns played:    13
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  13700.62
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 77
+Matchup: agent_pvs_aspiration vs greedy_capture_agent
+Pair: 3
+RED=agent_pvs_aspiration
+BLUE=greedy_capture_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 77
+Matchup:              agent_pvs_aspiration vs greedy_capture_agent
+Pair:                 3
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_capture_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             31.97s
+
+RED total nodes:      154661
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   10310.73
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 78
+Matchup: agent_pvs_aspiration vs greedy_capture_agent
+Pair: 3
+RED=greedy_capture_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 78
+Matchup:              agent_pvs_aspiration vs greedy_capture_agent
+Pair:                 3
+RED:                  greedy_capture_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             34.89s
+
+RED total nodes:      0
+BLUE total nodes:     203693
+RED turns played:     16
+BLUE turns played:    16
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  12730.81
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_aspiration
+Opponent:               greedy_capture_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       36.33s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_aspiration vs greedy_material_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 79
+Matchup: agent_pvs_aspiration vs greedy_material_agent
+Pair: 1
+RED=agent_pvs_aspiration
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 79
+Matchup:              agent_pvs_aspiration vs greedy_material_agent
+Pair:                 1
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_material_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             47.31s
+
+RED total nodes:      299220
+BLUE total nodes:     0
+RED turns played:     20
+BLUE turns played:    19
+RED avg nodes/turn:   14961.00
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 80
+Matchup: agent_pvs_aspiration vs greedy_material_agent
+Pair: 1
+RED=greedy_material_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 80
+Matchup:              agent_pvs_aspiration vs greedy_material_agent
+Pair:                 1
+RED:                  greedy_material_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             68.57s
+
+RED total nodes:      0
+BLUE total nodes:     376283
+RED turns played:     27
+BLUE turns played:    27
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  13936.41
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 81
+Matchup: agent_pvs_aspiration vs greedy_material_agent
+Pair: 2
+RED=agent_pvs_aspiration
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 81
+Matchup:              agent_pvs_aspiration vs greedy_material_agent
+Pair:                 2
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_material_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             47.24s
+
+RED total nodes:      288510
+BLUE total nodes:     0
+RED turns played:     20
+BLUE turns played:    19
+RED avg nodes/turn:   14425.50
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 82
+Matchup: agent_pvs_aspiration vs greedy_material_agent
+Pair: 2
+RED=greedy_material_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 82
+Matchup:              agent_pvs_aspiration vs greedy_material_agent
+Pair:                 2
+RED:                  greedy_material_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             68.51s
+
+RED total nodes:      0
+BLUE total nodes:     381784
+RED turns played:     27
+BLUE turns played:    27
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  14140.15
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 83
+Matchup: agent_pvs_aspiration vs greedy_material_agent
+Pair: 3
+RED=agent_pvs_aspiration
+BLUE=greedy_material_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 83
+Matchup:              agent_pvs_aspiration vs greedy_material_agent
+Pair:                 3
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_material_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             32.48s
+
+RED total nodes:      175475
+BLUE total nodes:     0
+RED turns played:     15
+BLUE turns played:    14
+RED avg nodes/turn:   11698.33
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 84
+Matchup: agent_pvs_aspiration vs greedy_material_agent
+Pair: 3
+RED=greedy_material_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 84
+Matchup:              agent_pvs_aspiration vs greedy_material_agent
+Pair:                 3
+RED:                  greedy_material_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             68.54s
+
+RED total nodes:      0
+BLUE total nodes:     365133
+RED turns played:     27
+BLUE turns played:    27
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  13523.44
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_aspiration
+Opponent:               greedy_material_agent
+Games:                  6
+Wins:                   6
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     3/3
+Candidate BLUE wins:    3/3
+Average duration:       55.44s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_aspiration vs greedy_eval_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 85
+Matchup: agent_pvs_aspiration vs greedy_eval_agent
+Pair: 1
+RED=agent_pvs_aspiration
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 85
+Matchup:              agent_pvs_aspiration vs greedy_eval_agent
+Pair:                 1
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             24.32s
+
+RED total nodes:      69081
+BLUE total nodes:     0
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   5756.75
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 86
+Matchup: agent_pvs_aspiration vs greedy_eval_agent
+Pair: 1
+RED=greedy_eval_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 86
+Matchup:              agent_pvs_aspiration vs greedy_eval_agent
+Pair:                 1
+RED:                  greedy_eval_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             21.03s
+
+RED total nodes:      0
+BLUE total nodes:     117596
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  10690.55
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 87
+Matchup: agent_pvs_aspiration vs greedy_eval_agent
+Pair: 2
+RED=agent_pvs_aspiration
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 87
+Matchup:              agent_pvs_aspiration vs greedy_eval_agent
+Pair:                 2
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_eval_agent
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     RED
+Candidate result:     DRAW
+Duration:             24.42s
+
+RED total nodes:      73840
+BLUE total nodes:     0
+RED turns played:     12
+BLUE turns played:    12
+RED avg nodes/turn:   6153.33
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 88
+Matchup: agent_pvs_aspiration vs greedy_eval_agent
+Pair: 2
+RED=greedy_eval_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 88
+Matchup:              agent_pvs_aspiration vs greedy_eval_agent
+Pair:                 2
+RED:                  greedy_eval_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.94s
+
+RED total nodes:      0
+BLUE total nodes:     109800
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  9981.82
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 89
+Matchup: agent_pvs_aspiration vs greedy_eval_agent
+Pair: 3
+RED=agent_pvs_aspiration
+BLUE=greedy_eval_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 89
+Matchup:              agent_pvs_aspiration vs greedy_eval_agent
+Pair:                 3
+RED:                  agent_pvs_aspiration
+BLUE:                 greedy_eval_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             102.05s
+
+RED total nodes:      620207
+BLUE total nodes:     0
+RED turns played:     38
+BLUE turns played:    37
+RED avg nodes/turn:   16321.24
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 90
+Matchup: agent_pvs_aspiration vs greedy_eval_agent
+Pair: 3
+RED=greedy_eval_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 90
+Matchup:              agent_pvs_aspiration vs greedy_eval_agent
+Pair:                 3
+RED:                  greedy_eval_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             20.79s
+
+RED total nodes:      0
+BLUE total nodes:     162565
+RED turns played:     11
+BLUE turns played:    11
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  14778.64
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_aspiration
+Opponent:               greedy_eval_agent
+Games:                  6
+Wins:                   4
+Losses:                 0
+Draws:                  2
+Errors:                 0
+Candidate RED wins:     1/3
+Candidate BLUE wins:    3/3
+Average duration:       35.59s
+================================================================================
+
+
+################################################################################
+FINAL PVS VS GREEDY/RANDOM SUMMARY
+################################################################################
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax_placement
+Total games:            30
+Wins:                   29
+Losses:                 1
+Draws:                  0
+Errors:                 0
+Win rate:               0.967
+Non-draw win rate:      0.967
+--------------------------------------------------------------------------------
+  vs weighted_random_capture_agent    W=6   L=0   D=0   E=0  
+  vs weighted_random_tactical_agent   W=6   L=0   D=0   E=0  
+  vs greedy_capture_agent             W=6   L=0   D=0   E=0  
+  vs greedy_material_agent            W=6   L=0   D=0   E=0  
+  vs greedy_eval_agent                W=5   L=1   D=0   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_pvs_full_window
+Total games:            30
+Wins:                   27
+Losses:                 0
+Draws:                  3
+Errors:                 0
+Win rate:               0.900
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs weighted_random_capture_agent    W=6   L=0   D=0   E=0  
+  vs weighted_random_tactical_agent   W=6   L=0   D=0   E=0  
+  vs greedy_capture_agent             W=6   L=0   D=0   E=0  
+  vs greedy_material_agent            W=6   L=0   D=0   E=0  
+  vs greedy_eval_agent                W=3   L=0   D=3   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_pvs_aspiration
+Total games:            30
+Wins:                   28
+Losses:                 0
+Draws:                  2
+Errors:                 0
+Win rate:               0.933
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs weighted_random_capture_agent    W=6   L=0   D=0   E=0  
+  vs weighted_random_tactical_agent   W=6   L=0   D=0   E=0  
+  vs greedy_capture_agent             W=6   L=0   D=0   E=0  
+  vs greedy_material_agent            W=6   L=0   D=0   E=0  
+  vs greedy_eval_agent                W=4   L=0   D=2   E=0  
+
+CSV saved to: benchmark_results\pvs_vs_greedy_random_benchmark.csv
+TXT saved to: benchmark_results\pvs_vs_greedy_random_benchmark_report.txt
+################################################################################

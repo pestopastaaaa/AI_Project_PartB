@@ -1,0 +1,3 @@
+game_num,matchup,pair_num,candidate_module,opponent_module,red_label,blue_label,winner_label,winner_colour,candidate_colour,candidate_result,duration_seconds,red_total_nodes,blue_total_nodes,red_turns_played,blue_turns_played,red_avg_nodes_per_turn,blue_avg_nodes_per_turn,error
+1,agent_pvs_full_window vs minimax_depth1_agent,1,agent_pvs_full_window,minimax_depth1_agent,agent_pvs_full_window,minimax_depth1_agent,agent_pvs_full_window,RED,RED,WIN,23.340,72772,0,12,11,6064.333,0.000,
+2,agent_pvs_full_window vs minimax_depth1_agent,1,agent_pvs_full_window,minimax_depth1_agent,minimax_depth1_agent,agent_pvs_full_window,agent_pvs_full_window,BLUE,BLUE,WIN,26.370,0,58636,13,13,0.000,4510.462,

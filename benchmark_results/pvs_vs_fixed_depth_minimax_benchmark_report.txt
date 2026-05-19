@@ -1,0 +1,76 @@
+PVS VS FIXED-DEPTH MINIMAX BENCHMARK SUITE REPORT
+================================================================================
+Candidates: agent_pvs_full_window, agent_pvs_aspiration, agent_negamax_placement
+Fixed-depth minimax opponents: minimax_depth1_agent, minimax_depth2_agent, minimax_depth3_agent
+Pairs per matchup: 3
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_full_window vs minimax_depth1_agent
+Pairs: 3
+################################################################################
+
+================================================================================
+STARTING GAME 1
+Matchup: agent_pvs_full_window vs minimax_depth1_agent
+Pair: 1
+RED=agent_pvs_full_window
+BLUE=minimax_depth1_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 1
+Matchup:              agent_pvs_full_window vs minimax_depth1_agent
+Pair:                 1
+RED:                  agent_pvs_full_window
+BLUE:                 minimax_depth1_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             23.34s
+
+RED total nodes:      72772
+BLUE total nodes:     0
+RED turns played:     12
+BLUE turns played:    11
+RED avg nodes/turn:   6064.33
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 2
+Matchup: agent_pvs_full_window vs minimax_depth1_agent
+Pair: 1
+RED=minimax_depth1_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 2
+Matchup:              agent_pvs_full_window vs minimax_depth1_agent
+Pair:                 1
+RED:                  minimax_depth1_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             26.37s
+
+RED total nodes:      0
+BLUE total nodes:     58636
+RED turns played:     13
+BLUE turns played:    13
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  4510.46
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 3
+Matchup: agent_pvs_full_window vs minimax_depth1_agent
+Pair: 2
+RED=agent_pvs_full_window
+BLUE=minimax_depth1_agent
+================================================================================

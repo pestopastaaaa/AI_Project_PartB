@@ -1,0 +1,595 @@
+MINIMAX BENCHMARK SUITE REPORT
+================================================================================
+Candidates: agent_negamax_placement, agent_pvs_full_window, agent_pvs_aspiration, agent_pvs_aspiration_timed
+Minimax opponents: minimax_agent
+Pairs per matchup: 2
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_negamax_placement vs minimax_agent
+Pairs: 2
+################################################################################
+
+================================================================================
+STARTING GAME 1
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 1
+RED=agent_negamax_placement
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 1
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 1
+RED:                  agent_negamax_placement
+BLUE:                 minimax_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             119.06s
+
+RED total nodes:      442824
+BLUE total nodes:     0
+RED turns played:     25
+BLUE turns played:    24
+RED avg nodes/turn:   17712.96
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 2
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 1
+RED=minimax_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 2
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 1
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement
+Winner:               DRAW
+Winner colour:        DRAW
+Candidate colour:     BLUE
+Candidate result:     DRAW
+Duration:             104.61s
+
+RED total nodes:      0
+BLUE total nodes:     374877
+RED turns played:     22
+BLUE turns played:    22
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  17039.86
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 3
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 2
+RED=agent_negamax_placement
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 3
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 2
+RED:                  agent_negamax_placement
+BLUE:                 minimax_agent
+Winner:               agent_negamax_placement
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             124.95s
+
+RED total nodes:      461212
+BLUE total nodes:     0
+RED turns played:     26
+BLUE turns played:    25
+RED avg nodes/turn:   17738.92
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 4
+Matchup: agent_negamax_placement vs minimax_agent
+Pair: 2
+RED=minimax_agent
+BLUE=agent_negamax_placement
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 4
+Matchup:              agent_negamax_placement vs minimax_agent
+Pair:                 2
+RED:                  minimax_agent
+BLUE:                 agent_negamax_placement
+Winner:               agent_negamax_placement
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             162.81s
+
+RED total nodes:      0
+BLUE total nodes:     662141
+RED turns played:     32
+BLUE turns played:    32
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  20691.91
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_negamax_placement
+Opponent:               minimax_agent
+Games:                  4
+Wins:                   3
+Losses:                 0
+Draws:                  1
+Errors:                 0
+Candidate RED wins:     2/2
+Candidate BLUE wins:    1/2
+Average duration:       127.85s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_full_window vs minimax_agent
+Pairs: 2
+################################################################################
+
+================================================================================
+STARTING GAME 5
+Matchup: agent_pvs_full_window vs minimax_agent
+Pair: 1
+RED=agent_pvs_full_window
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 5
+Matchup:              agent_pvs_full_window vs minimax_agent
+Pair:                 1
+RED:                  agent_pvs_full_window
+BLUE:                 minimax_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             113.36s
+
+RED total nodes:      158060
+BLUE total nodes:     0
+RED turns played:     24
+BLUE turns played:    23
+RED avg nodes/turn:   6585.83
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 6
+Matchup: agent_pvs_full_window vs minimax_agent
+Pair: 1
+RED=minimax_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 6
+Matchup:              agent_pvs_full_window vs minimax_agent
+Pair:                 1
+RED:                  minimax_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             145.41s
+
+RED total nodes:      0
+BLUE total nodes:     219548
+RED turns played:     29
+BLUE turns played:    29
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  7570.62
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 7
+Matchup: agent_pvs_full_window vs minimax_agent
+Pair: 2
+RED=agent_pvs_full_window
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 7
+Matchup:              agent_pvs_full_window vs minimax_agent
+Pair:                 2
+RED:                  agent_pvs_full_window
+BLUE:                 minimax_agent
+Winner:               agent_pvs_full_window
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             113.49s
+
+RED total nodes:      160045
+BLUE total nodes:     0
+RED turns played:     24
+BLUE turns played:    23
+RED avg nodes/turn:   6668.54
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 8
+Matchup: agent_pvs_full_window vs minimax_agent
+Pair: 2
+RED=minimax_agent
+BLUE=agent_pvs_full_window
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 8
+Matchup:              agent_pvs_full_window vs minimax_agent
+Pair:                 2
+RED:                  minimax_agent
+BLUE:                 agent_pvs_full_window
+Winner:               agent_pvs_full_window
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             151.08s
+
+RED total nodes:      0
+BLUE total nodes:     470691
+RED turns played:     30
+BLUE turns played:    30
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  15689.70
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_full_window
+Opponent:               minimax_agent
+Games:                  4
+Wins:                   4
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     2/2
+Candidate BLUE wins:    2/2
+Average duration:       130.83s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_aspiration vs minimax_agent
+Pairs: 2
+################################################################################
+
+================================================================================
+STARTING GAME 9
+Matchup: agent_pvs_aspiration vs minimax_agent
+Pair: 1
+RED=agent_pvs_aspiration
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 9
+Matchup:              agent_pvs_aspiration vs minimax_agent
+Pair:                 1
+RED:                  agent_pvs_aspiration
+BLUE:                 minimax_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             136.54s
+
+RED total nodes:      444530
+BLUE total nodes:     0
+RED turns played:     28
+BLUE turns played:    27
+RED avg nodes/turn:   15876.07
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 10
+Matchup: agent_pvs_aspiration vs minimax_agent
+Pair: 1
+RED=minimax_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 10
+Matchup:              agent_pvs_aspiration vs minimax_agent
+Pair:                 1
+RED:                  minimax_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             185.95s
+
+RED total nodes:      0
+BLUE total nodes:     815489
+RED turns played:     36
+BLUE turns played:    36
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  22652.47
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 11
+Matchup: agent_pvs_aspiration vs minimax_agent
+Pair: 2
+RED=agent_pvs_aspiration
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 11
+Matchup:              agent_pvs_aspiration vs minimax_agent
+Pair:                 2
+RED:                  agent_pvs_aspiration
+BLUE:                 minimax_agent
+Winner:               agent_pvs_aspiration
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             136.61s
+
+RED total nodes:      444484
+BLUE total nodes:     0
+RED turns played:     28
+BLUE turns played:    27
+RED avg nodes/turn:   15874.43
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 12
+Matchup: agent_pvs_aspiration vs minimax_agent
+Pair: 2
+RED=minimax_agent
+BLUE=agent_pvs_aspiration
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 12
+Matchup:              agent_pvs_aspiration vs minimax_agent
+Pair:                 2
+RED:                  minimax_agent
+BLUE:                 agent_pvs_aspiration
+Winner:               agent_pvs_aspiration
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             185.97s
+
+RED total nodes:      0
+BLUE total nodes:     808150
+RED turns played:     36
+BLUE turns played:    36
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  22448.61
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_aspiration
+Opponent:               minimax_agent
+Games:                  4
+Wins:                   4
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     2/2
+Candidate BLUE wins:    2/2
+Average duration:       161.27s
+================================================================================
+
+
+################################################################################
+NEW MATCHUP: agent_pvs_aspiration_timed vs minimax_agent
+Pairs: 2
+################################################################################
+
+================================================================================
+STARTING GAME 13
+Matchup: agent_pvs_aspiration_timed vs minimax_agent
+Pair: 1
+RED=agent_pvs_aspiration_timed
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 13
+Matchup:              agent_pvs_aspiration_timed vs minimax_agent
+Pair:                 1
+RED:                  agent_pvs_aspiration_timed
+BLUE:                 minimax_agent
+Winner:               agent_pvs_aspiration_timed
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             136.91s
+
+RED total nodes:      459102
+BLUE total nodes:     0
+RED turns played:     28
+BLUE turns played:    27
+RED avg nodes/turn:   16396.50
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 14
+Matchup: agent_pvs_aspiration_timed vs minimax_agent
+Pair: 1
+RED=minimax_agent
+BLUE=agent_pvs_aspiration_timed
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 14
+Matchup:              agent_pvs_aspiration_timed vs minimax_agent
+Pair:                 1
+RED:                  minimax_agent
+BLUE:                 agent_pvs_aspiration_timed
+Winner:               agent_pvs_aspiration_timed
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             127.90s
+
+RED total nodes:      0
+BLUE total nodes:     505956
+RED turns played:     26
+BLUE turns played:    26
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  19459.85
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 15
+Matchup: agent_pvs_aspiration_timed vs minimax_agent
+Pair: 2
+RED=agent_pvs_aspiration_timed
+BLUE=minimax_agent
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 15
+Matchup:              agent_pvs_aspiration_timed vs minimax_agent
+Pair:                 2
+RED:                  agent_pvs_aspiration_timed
+BLUE:                 minimax_agent
+Winner:               agent_pvs_aspiration_timed
+Winner colour:        RED
+Candidate colour:     RED
+Candidate result:     WIN
+Duration:             136.96s
+
+RED total nodes:      448741
+BLUE total nodes:     0
+RED turns played:     28
+BLUE turns played:    27
+RED avg nodes/turn:   16026.46
+BLUE avg nodes/turn:  0.00
+--------------------------------------------------------------------------------
+
+================================================================================
+STARTING GAME 16
+Matchup: agent_pvs_aspiration_timed vs minimax_agent
+Pair: 2
+RED=minimax_agent
+BLUE=agent_pvs_aspiration_timed
+================================================================================
+
+--------------------------------------------------------------------------------
+Game 16
+Matchup:              agent_pvs_aspiration_timed vs minimax_agent
+Pair:                 2
+RED:                  minimax_agent
+BLUE:                 agent_pvs_aspiration_timed
+Winner:               agent_pvs_aspiration_timed
+Winner colour:        BLUE
+Candidate colour:     BLUE
+Candidate result:     WIN
+Duration:             128.07s
+
+RED total nodes:      0
+BLUE total nodes:     513631
+RED turns played:     26
+BLUE turns played:    26
+RED avg nodes/turn:   0.00
+BLUE avg nodes/turn:  19755.04
+--------------------------------------------------------------------------------
+
+================================================================================
+MATCHUP SUMMARY
+================================================================================
+Candidate:              agent_pvs_aspiration_timed
+Opponent:               minimax_agent
+Games:                  4
+Wins:                   4
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Candidate RED wins:     2/2
+Candidate BLUE wins:    2/2
+Average duration:       132.46s
+================================================================================
+
+
+################################################################################
+FINAL MINIMAX BENCHMARK SUMMARY
+################################################################################
+
+--------------------------------------------------------------------------------
+Candidate:              agent_negamax_placement
+Total games:            4
+Wins:                   3
+Losses:                 0
+Draws:                  1
+Errors:                 0
+Win rate:               0.750
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs minimax_agent                    W=3   L=0   D=1   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_pvs_full_window
+Total games:            4
+Wins:                   4
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Win rate:               1.000
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs minimax_agent                    W=4   L=0   D=0   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_pvs_aspiration
+Total games:            4
+Wins:                   4
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Win rate:               1.000
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs minimax_agent                    W=4   L=0   D=0   E=0  
+
+--------------------------------------------------------------------------------
+Candidate:              agent_pvs_aspiration_timed
+Total games:            4
+Wins:                   4
+Losses:                 0
+Draws:                  0
+Errors:                 0
+Win rate:               1.000
+Non-draw win rate:      1.000
+--------------------------------------------------------------------------------
+  vs minimax_agent                    W=4   L=0   D=0   E=0  
+
+CSV saved to: benchmark_results\pvs_minimax_benchmark_suite.csv
+TXT saved to: benchmark_results\pvs_minimax_benchmark_suite_report.txt
+################################################################################
