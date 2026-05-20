@@ -4,6 +4,8 @@
 # PVS aspiration-window agent
 # PVS enabled
 # Aspiration windows enabled
+# soft and hard time limits
+# three fold repeition tracker
 
 import time
 import random
