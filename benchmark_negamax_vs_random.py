@@ -4,8 +4,8 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from referee.game import Player, PlayerColor, Action
-from referee.run import run_game
+from referee_modified.game import Player, PlayerColor, Action
+from referee_modified.run import run_game
 
 from agent_negamax import Agent as NegamaxAgent
 from random_agent import Agent as RandomAgent

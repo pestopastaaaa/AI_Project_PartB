@@ -3,7 +3,7 @@
 
 import random
 
-from referee.game import (
+from referee_modified.game import (
     PlayerColor,
     Action,
     Board,
@@ -14,8 +14,8 @@ from referee.game import (
     CascadeAction,
 )
 
-from referee.game.constants import BOARD_N
-from referee.game.coord import CARDINAL_DIRECTIONS
+from referee_modified.game.constants import BOARD_N
+from referee_modified.game.coord import CARDINAL_DIRECTIONS
 
 
 class Agent:

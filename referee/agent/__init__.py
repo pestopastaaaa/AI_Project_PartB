@@ -64,9 +64,6 @@ class AgentProxyPlayer(Player):
         self._pkg, self._cls = agent_loc
         
         self._name = name
-        # Allow stdin for human_agent to enable keyboard input
-        allow_stdin = self._pkg == "human_agent"
-        
         self._agent: RemoteProcessClassClient = RemoteProcessClassClient(
             self._pkg, self._cls, 
             time_limit = time_limit, 
@@ -74,7 +71,6 @@ class AgentProxyPlayer(Player):
             res_limit_tolerance = res_limit_tolerance,
             recv_timeout = RECV_TIMEOUT, 
             subproc_output = subproc_output,
-            allow_stdin = allow_stdin,
             log = log,
             # Class constructor arguments (passed to agent)
             color = color

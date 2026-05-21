@@ -2,11 +2,11 @@
 # Project Part B: Human Agent
 
 import sys
-from referee.game import PlayerColor, Coord, Direction, \
+from referee_modified.game import PlayerColor, Coord, Direction, \
     Action, PlaceAction, MoveAction, EatAction, CascadeAction, Board
 
 import sys
-from referee.game import PlayerColor, Action, PlaceAction, Coord, Board
+from referee_modified.game import PlayerColor, Action, PlaceAction, Coord, Board
 
 class Agent:
     def __init__(self, color: PlayerColor, **kwargs):

@@ -2,7 +2,7 @@
 # Project Part B: Random Agent
 
 import random
-from referee.game import PlayerColor, Action, Board
+from referee_modified.game import PlayerColor, Action, Board
 
 class Agent:
     def __init__(self, color: PlayerColor, **referee: dict):
@@ -30,8 +30,8 @@ class Agent:
         # Note: Board internally handles phase transitions
         if self.board.phase.value == 0: # Placement
             moves = []
-            from referee.game.constants import BOARD_N
-            from referee.game import Coord, PlaceAction
+            from referee_modified.game.constants import BOARD_N
+            from referee_modified.game import Coord, PlaceAction
             for r in range(BOARD_N):
                 for c in range(BOARD_N):
                     coord = Coord(r, c)
@@ -42,8 +42,8 @@ class Agent:
         
         # In Play Phase, board.get_legal_actions() is usually available 
         # but we can use your logic:
-        from referee.game.coord import CARDINAL_DIRECTIONS
-        from referee.game import EatAction, MoveAction, CascadeAction
+        from referee_modified.game.coord import CARDINAL_DIRECTIONS
+        from referee_modified.game import EatAction, MoveAction, CascadeAction
         
         all_moves = []
         current_player = self.board.turn_color

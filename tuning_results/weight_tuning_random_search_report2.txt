@@ -1,0 +1,602 @@
+WEIGHT TUNING RANDOM SEARCH / HILL CLIMBING REPORT
+Target agent: agent_pvs_aspiration_timed_drawaware_tuned
+Opponents: ['greedy_eval_agent', 'minimax_depth2_agent', 'minimax_depth3_agent', 'minimax_agent']
+Use random-opening selfplay: False
+Max candidates: 30
+Time budget minutes: 240
+================================================================================
+
+================================================================================
+EVALUATING CANDIDATE 0
+{
+  "mobility_weight": 0.9161671791682355,
+  "material_weight": 11.925241555130457,
+  "position_weight": 1.9782186193202045,
+  "threat_weight": 5.823321089650749,
+  "stack_count_weight": 1.7409432907296907,
+  "opp_elimination_weight": 19.36416955133935,
+  "endgame_pursuit_weight": 5.738760598793771,
+  "material_diff_weight": 2.210452892480853
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  WIN   winner=candidate_0          dur=22.0s time_left=159.3s
+Game 02 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=22.3s time_left=159.0s
+Game 03 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=10.0s time_left=171.2s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_0          dur=10.7s time_left=170.2s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=10.2s time_left=173.6s
+Game 06 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=60.8s time_left=126.1s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=10.3s time_left=173.6s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=74.5s time_left=113.1s
+Game 09 vs minimax_depth3_agent     RED  WIN   winner=candidate_0          dur=97.9s time_left=92.7s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_0          dur=66.4s time_left=132.0s
+Game 11 vs minimax_depth3_agent     RED  WIN   winner=candidate_0          dur=40.4s time_left=146.2s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_0          dur=72.7s time_left=121.5s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_0          dur=73.1s time_left=162.2s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_0          dur=75.9s time_left=162.3s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_0          dur=73.1s time_left=162.2s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_0          dur=76.0s time_left=162.1s
+--------------------------------------------------------------------------------
+Candidate 0 summary: fitness=26.602, W=10, L=0, D=6, E=0, duration=796.1s
+--------------------------------------------------------------------------------
+
+Initial best: candidate 0 fitness=26.602
+
+Generating candidate 1 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 1
+{
+  "mobility_weight": 1.0262336344416958,
+  "material_weight": 10.833505955560348,
+  "position_weight": 2.1829065573427457,
+  "threat_weight": 6.120496810439886,
+  "stack_count_weight": 1.7789596167934245,
+  "opp_elimination_weight": 20.935608488721012,
+  "endgame_pursuit_weight": 5.68086277163691,
+  "material_diff_weight": 2.0612653237793976
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=22.7s time_left=158.3s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_1          dur=11.7s time_left=168.8s
+Game 03 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=24.1s time_left=157.0s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_1          dur=11.6s time_left=169.0s
+Game 05 vs minimax_depth2_agent     RED  WIN   winner=candidate_1          dur=32.1s time_left=150.3s
+Game 06 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=28.9s time_left=153.6s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=27.4s time_left=155.5s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=22.9s time_left=159.5s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=101.8s time_left=88.5s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_1          dur=77.0s time_left=111.0s
+Game 11 vs minimax_depth3_agent     RED  WIN   winner=candidate_1          dur=113.9s time_left=76.7s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_1          dur=49.5s time_left=136.7s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_1          dur=75.8s time_left=162.3s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_1          dur=67.8s time_left=164.5s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_1          dur=115.3s time_left=151.9s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_1          dur=76.0s time_left=162.1s
+--------------------------------------------------------------------------------
+Candidate 1 summary: fitness=26.571, W=10, L=0, D=6, E=0, duration=858.4s
+--------------------------------------------------------------------------------
+
+Generating candidate 2 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 2
+{
+  "mobility_weight": 0.9416864986298555,
+  "material_weight": 12.67038098149421,
+  "position_weight": 2.1881031245435705,
+  "threat_weight": 4.505939282990682,
+  "stack_count_weight": 1.6367292383166472,
+  "opp_elimination_weight": 20.666043348988275,
+  "endgame_pursuit_weight": 5.655758532622891,
+  "material_diff_weight": 2.44052915349915
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=9.3s time_left=171.8s
+Game 02 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=14.3s time_left=167.4s
+Game 03 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=9.2s time_left=171.8s
+Game 04 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=14.6s time_left=167.3s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=8.1s time_left=175.2s
+Game 06 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=53.4s time_left=133.1s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=21.3s time_left=163.8s
+Game 08 vs minimax_depth2_agent     BLUE WIN   winner=candidate_2          dur=65.2s time_left=120.8s
+Game 09 vs minimax_depth3_agent     RED  LOSS  winner=minimax_depth3_agent dur=144.2s time_left=88.7s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_2          dur=90.8s time_left=106.4s
+Game 11 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=101.8s time_left=111.7s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_2          dur=64.5s time_left=129.5s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_2          dur=186.4s time_left=132.6s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_2          dur=71.0s time_left=164.2s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_2          dur=191.3s time_left=131.4s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_2          dur=68.5s time_left=163.8s
+--------------------------------------------------------------------------------
+Candidate 2 summary: fitness=12.443, W=7, L=1, D=8, E=0, duration=1113.9s
+--------------------------------------------------------------------------------
+
+Generating candidate 3 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 3
+{
+  "mobility_weight": 1.0045649267860117,
+  "material_weight": 12.702379073967261,
+  "position_weight": 1.7816768667736997,
+  "threat_weight": 6.101135868581696,
+  "stack_count_weight": 1.7249348627630852,
+  "opp_elimination_weight": 19.794611310159503,
+  "endgame_pursuit_weight": 5.799605475360444,
+  "material_diff_weight": 1.9536402907441448
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  WIN   winner=candidate_3          dur=24.9s time_left=156.5s
+Game 02 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=20.1s time_left=161.1s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_3          dur=22.8s time_left=158.8s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_3          dur=9.8s time_left=170.9s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=33.2s time_left=156.3s
+Game 06 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=69.8s time_left=118.7s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=48.4s time_left=139.9s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=84.6s time_left=104.4s
+Game 09 vs minimax_depth3_agent     RED  WIN   winner=candidate_3          dur=42.7s time_left=145.6s
+Game 10 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=62.0s time_left=128.9s
+Game 11 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=49.6s time_left=139.9s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_3          dur=70.2s time_left=120.7s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_3          dur=139.0s time_left=145.6s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_3          dur=60.8s time_left=165.7s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_3          dur=115.3s time_left=151.8s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_3          dur=75.8s time_left=162.3s
+--------------------------------------------------------------------------------
+Candidate 3 summary: fitness=23.035, W=9, L=0, D=7, E=0, duration=929.3s
+--------------------------------------------------------------------------------
+
+Generating candidate 4 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 4
+{
+  "mobility_weight": 0.8957040673948685,
+  "material_weight": 13.2,
+  "position_weight": 2.070871087712567,
+  "threat_weight": 5.677854000158391,
+  "stack_count_weight": 1.645893995179472,
+  "opp_elimination_weight": 18.34269727254019,
+  "endgame_pursuit_weight": 5.45897794889328,
+  "material_diff_weight": 2.3191585490238156
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  WIN   winner=candidate_4          dur=6.8s time_left=173.9s
+Game 02 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=53.8s time_left=129.7s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_4          dur=6.8s time_left=173.9s
+Game 04 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=50.0s time_left=133.2s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=7.5s time_left=175.2s
+Game 06 vs minimax_depth2_agent     BLUE WIN   winner=candidate_4          dur=24.6s time_left=159.7s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=21.0s time_left=165.5s
+Game 08 vs minimax_depth2_agent     BLUE WIN   winner=candidate_4          dur=56.5s time_left=129.7s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=35.1s time_left=153.1s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_4          dur=34.7s time_left=154.1s
+Game 11 vs minimax_depth3_agent     RED  WIN   winner=candidate_4          dur=77.6s time_left=112.8s
+Game 12 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=41.8s time_left=147.6s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_4          dur=200.0s time_left=127.9s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_4          dur=78.4s time_left=162.6s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_4          dur=126.8s time_left=149.0s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_4          dur=94.3s time_left=158.3s
+--------------------------------------------------------------------------------
+Candidate 4 summary: fitness=26.542, W=10, L=0, D=6, E=0, duration=915.6s
+--------------------------------------------------------------------------------
+
+Generating candidate 5 using random_sample
+
+================================================================================
+EVALUATING CANDIDATE 5
+{
+  "mobility_weight": 0.916409791853094,
+  "material_weight": 11.039613723973368,
+  "position_weight": 2.281699024826171,
+  "threat_weight": 4.6386236125713864,
+  "stack_count_weight": 2.2202368003892143,
+  "opp_elimination_weight": 22.200741315768223,
+  "endgame_pursuit_weight": 6.541358326155053,
+  "material_diff_weight": 2.3596128476311993
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  WIN   winner=candidate_5          dur=21.3s time_left=160.4s
+Game 02 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=23.0s time_left=159.2s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_5          dur=13.0s time_left=168.2s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_5          dur=37.3s time_left=145.1s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=8.1s time_left=175.2s
+Game 06 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=37.6s time_left=151.8s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=7.5s time_left=175.2s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=50.5s time_left=138.6s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=42.3s time_left=146.4s
+Game 10 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=32.1s time_left=161.5s
+Game 11 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=49.6s time_left=139.1s
+Game 12 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=32.1s time_left=161.6s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_5          dur=95.0s time_left=157.6s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_5          dur=56.4s time_left=167.1s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_5          dur=197.0s time_left=129.2s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_5          dur=64.0s time_left=165.4s
+--------------------------------------------------------------------------------
+Candidate 5 summary: fitness=16.117, W=7, L=0, D=9, E=0, duration=766.7s
+--------------------------------------------------------------------------------
+
+Generating candidate 6 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 6
+{
+  "mobility_weight": 0.8711549139288628,
+  "material_weight": 11.542441317440403,
+  "position_weight": 1.741451109846121,
+  "threat_weight": 5.641134307426539,
+  "stack_count_weight": 1.6071228874479615,
+  "opp_elimination_weight": 21.48284104555753,
+  "endgame_pursuit_weight": 5.643276453388465,
+  "material_diff_weight": 2.116610816379238
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  WIN   winner=candidate_6          dur=18.3s time_left=162.4s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_6          dur=21.8s time_left=159.1s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_6          dur=18.4s time_left=162.4s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_6          dur=25.9s time_left=155.2s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=53.9s time_left=129.2s
+Game 06 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=52.8s time_left=131.7s
+Game 07 vs minimax_depth2_agent     RED  WIN   winner=candidate_6          dur=72.2s time_left=110.2s
+Game 08 vs minimax_depth2_agent     BLUE WIN   winner=candidate_6          dur=107.0s time_left=79.4s
+Game 09 vs minimax_depth3_agent     RED  WIN   winner=candidate_6          dur=53.1s time_left=133.8s
+Game 10 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=15.7s time_left=173.6s
+Game 11 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=54.7s time_left=133.0s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_6          dur=69.0s time_left=123.0s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_6          dur=77.1s time_left=161.0s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_6          dur=75.9s time_left=162.2s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_6          dur=73.1s time_left=162.2s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_6          dur=75.9s time_left=162.2s
+--------------------------------------------------------------------------------
+Candidate 6 summary: fitness=33.568, W=12, L=0, D=4, E=0, duration=864.7s
+--------------------------------------------------------------------------------
+
+NEW BEST FOUND
+candidate=6, fitness=33.568
+{
+  "mobility_weight": 0.8711549139288628,
+  "material_weight": 11.542441317440403,
+  "position_weight": 1.741451109846121,
+  "threat_weight": 5.641134307426539,
+  "stack_count_weight": 1.6071228874479615,
+  "opp_elimination_weight": 21.48284104555753,
+  "endgame_pursuit_weight": 5.643276453388465,
+  "material_diff_weight": 2.116610816379238
+}
+
+Generating candidate 7 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 7
+{
+  "mobility_weight": 0.7861621689838728,
+  "material_weight": 10.8,
+  "position_weight": 1.7954537861330808,
+  "threat_weight": 5.8629701542627055,
+  "stack_count_weight": 1.6949434109803927,
+  "opp_elimination_weight": 20.035097362867376,
+  "endgame_pursuit_weight": 6.087020853491384,
+  "material_diff_weight": 1.8915260450854778
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=37.9s time_left=144.0s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_7          dur=11.7s time_left=168.8s
+Game 03 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=37.5s time_left=144.0s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_7          dur=11.7s time_left=168.8s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=11.6s time_left=170.3s
+Game 06 vs minimax_depth2_agent     BLUE WIN   winner=candidate_7          dur=38.4s time_left=145.4s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=11.9s time_left=170.2s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=33.5s time_left=149.5s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=12.2s time_left=172.0s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_7          dur=26.2s time_left=162.5s
+Game 11 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=12.3s time_left=172.0s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_7          dur=48.4s time_left=143.4s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_7          dur=259.2s time_left=92.7s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_7          dur=87.5s time_left=159.3s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_7          dur=167.2s time_left=137.5s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_7          dur=72.1s time_left=163.1s
+--------------------------------------------------------------------------------
+Candidate 7 summary: fitness=23.060, W=9, L=0, D=7, E=0, duration=879.3s
+--------------------------------------------------------------------------------
+
+Generating candidate 8 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 8
+{
+  "mobility_weight": 0.8200463235713066,
+  "material_weight": 11.705611131416418,
+  "position_weight": 1.69490627284345,
+  "threat_weight": 5.054995903101893,
+  "stack_count_weight": 1.440859298461652,
+  "opp_elimination_weight": 20.876050126758507,
+  "endgame_pursuit_weight": 5.021513560092575,
+  "material_diff_weight": 2.1130494989893727
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  WIN   winner=candidate_8          dur=18.9s time_left=162.0s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_8          dur=11.8s time_left=168.9s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_8          dur=18.4s time_left=162.3s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_8          dur=11.6s time_left=169.0s
+Game 05 vs minimax_depth2_agent     RED  WIN   winner=candidate_8          dur=97.2s time_left=88.4s
+Game 06 vs minimax_depth2_agent     BLUE WIN   winner=candidate_8          dur=63.6s time_left=122.3s
+Game 07 vs minimax_depth2_agent     RED  WIN   winner=candidate_8          dur=80.1s time_left=105.8s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=68.8s time_left=119.5s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=65.8s time_left=123.6s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_8          dur=42.3s time_left=148.2s
+Game 11 vs minimax_depth3_agent     RED  WIN   winner=candidate_8          dur=77.1s time_left=112.7s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_8          dur=42.0s time_left=148.8s
+Game 13 vs minimax_agent            RED  DRAW  winner=DRAW                 dur=123.6s time_left=149.4s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_8          dur=78.6s time_left=162.4s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_8          dur=221.0s time_left=118.1s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_8          dur=78.6s time_left=162.4s
+--------------------------------------------------------------------------------
+Candidate 8 summary: fitness=36.950, W=13, L=0, D=3, E=0, duration=1099.4s
+--------------------------------------------------------------------------------
+
+NEW BEST FOUND
+candidate=8, fitness=36.950
+{
+  "mobility_weight": 0.8200463235713066,
+  "material_weight": 11.705611131416418,
+  "position_weight": 1.69490627284345,
+  "threat_weight": 5.054995903101893,
+  "stack_count_weight": 1.440859298461652,
+  "opp_elimination_weight": 20.876050126758507,
+  "endgame_pursuit_weight": 5.021513560092575,
+  "material_diff_weight": 2.1130494989893727
+}
+
+Generating candidate 9 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 9
+{
+  "mobility_weight": 0.7894189309552168,
+  "material_weight": 11.916999333823057,
+  "position_weight": 1.6257405724438296,
+  "threat_weight": 5.568788670155189,
+  "stack_count_weight": 1.323926718697944,
+  "opp_elimination_weight": 15.386700891278004,
+  "endgame_pursuit_weight": 4.5794992426441,
+  "material_diff_weight": 1.8670220746526565
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=29.7s time_left=152.2s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_9          dur=7.0s time_left=173.7s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_9          dur=20.9s time_left=160.9s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_9          dur=7.0s time_left=173.7s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=63.5s time_left=125.4s
+Game 06 vs minimax_depth2_agent     BLUE WIN   winner=candidate_9          dur=103.4s time_left=83.4s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=61.0s time_left=127.3s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=37.8s time_left=147.6s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=23.7s time_left=163.9s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_9          dur=35.2s time_left=156.1s
+Game 11 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=83.6s time_left=114.1s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_9          dur=27.6s time_left=162.9s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_9          dur=81.3s time_left=159.8s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_9          dur=67.8s time_left=164.5s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_9          dur=115.2s time_left=152.0s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_9          dur=79.7s time_left=161.3s
+--------------------------------------------------------------------------------
+Candidate 9 summary: fitness=26.578, W=10, L=0, D=6, E=0, duration=844.4s
+--------------------------------------------------------------------------------
+
+Generating candidate 10 using random_sample
+
+================================================================================
+EVALUATING CANDIDATE 10
+{
+  "mobility_weight": 1.0247562674342197,
+  "material_weight": 11.437895086989238,
+  "position_weight": 1.5852478616142718,
+  "threat_weight": 6.762816454250078,
+  "stack_count_weight": 1.0458193528044017,
+  "opp_elimination_weight": 16.86362029492854,
+  "endgame_pursuit_weight": 6.919466010196019,
+  "material_diff_weight": 2.1011359293466536
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=83.1s time_left=129.7s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_10         dur=6.9s time_left=173.7s
+Game 03 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=9.9s time_left=171.9s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_10         dur=7.9s time_left=173.8s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=239.9s time_left=73.1s
+Game 06 vs minimax_depth2_agent     BLUE LOSS  winner=minimax_depth2_agent dur=322.8s time_left=11.5s
+Game 07 vs minimax_depth2_agent     RED  WIN   winner=candidate_10         dur=81.4s time_left=140.9s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=164.5s time_left=99.5s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=63.1s time_left=150.1s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_10         dur=96.0s time_left=124.0s
+Game 11 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=62.7s time_left=150.2s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_10         dur=135.8s time_left=84.0s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_10         dur=113.5s time_left=153.6s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_10         dur=106.9s time_left=154.4s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_10         dur=199.4s time_left=128.4s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_10         dur=83.5s time_left=160.4s
+--------------------------------------------------------------------------------
+Candidate 10 summary: fitness=19.111, W=9, L=1, D=6, E=0, duration=1777.5s
+--------------------------------------------------------------------------------
+
+Generating candidate 11 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 11
+{
+  "mobility_weight": 0.7934095032446801,
+  "material_weight": 11.803177184722387,
+  "position_weight": 1.8677130262677057,
+  "threat_weight": 4.766528192411098,
+  "stack_count_weight": 2.2130849655581937,
+  "opp_elimination_weight": 19.785494529897907,
+  "endgame_pursuit_weight": 7.172839997986207,
+  "material_diff_weight": 2.006271265321876
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  WIN   winner=candidate_11         dur=15.9s time_left=165.4s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_11         dur=14.0s time_left=167.1s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_11         dur=22.8s time_left=163.1s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_11         dur=43.8s time_left=139.8s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=8.0s time_left=175.1s
+Game 06 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=18.7s time_left=165.5s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=7.7s time_left=175.2s
+Game 08 vs minimax_depth2_agent     BLUE DRAW  winner=DRAW                 dur=45.9s time_left=140.6s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=122.2s time_left=88.7s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_11         dur=33.6s time_left=161.9s
+Game 11 vs minimax_depth3_agent     RED  WIN   winner=candidate_11         dur=55.2s time_left=138.7s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_11         dur=33.5s time_left=162.3s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_11         dur=115.5s time_left=151.7s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_11         dur=68.5s time_left=163.8s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_11         dur=80.2s time_left=160.8s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_11         dur=68.6s time_left=163.7s
+--------------------------------------------------------------------------------
+Candidate 11 summary: fitness=30.123, W=11, L=0, D=5, E=0, duration=754.1s
+--------------------------------------------------------------------------------
+
+Generating candidate 12 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 12
+{
+  "mobility_weight": 0.9089520029046702,
+  "material_weight": 11.93687085002665,
+  "position_weight": 1.8003576440894207,
+  "threat_weight": 4.892391067041545,
+  "stack_count_weight": 1.3354774921550572,
+  "opp_elimination_weight": 21.137692484570323,
+  "endgame_pursuit_weight": 5.231970783727959,
+  "material_diff_weight": 2.2345486696071473
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=12.5s time_left=169.0s
+Game 02 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=20.0s time_left=161.2s
+Game 03 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=9.3s time_left=171.8s
+Game 04 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=20.0s time_left=161.2s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=22.6s time_left=164.6s
+Game 06 vs minimax_depth2_agent     BLUE WIN   winner=candidate_12         dur=42.1s time_left=142.5s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=23.3s time_left=164.7s
+Game 08 vs minimax_depth2_agent     BLUE WIN   winner=candidate_12         dur=29.8s time_left=156.1s
+Game 09 vs minimax_depth3_agent     RED  WIN   winner=candidate_12         dur=54.9s time_left=137.2s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_12         dur=43.9s time_left=151.2s
+Game 11 vs minimax_depth3_agent     RED  WIN   winner=candidate_12         dur=44.3s time_left=144.1s
+Game 12 vs minimax_depth3_agent     BLUE WIN   winner=candidate_12         dur=34.3s time_left=159.6s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_12         dur=240.7s time_left=106.0s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_12         dur=74.9s time_left=163.3s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_12         dur=84.4s time_left=159.5s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_12         dur=74.8s time_left=163.4s
+--------------------------------------------------------------------------------
+Candidate 12 summary: fitness=26.584, W=10, L=0, D=6, E=0, duration=831.8s
+--------------------------------------------------------------------------------
+
+Generating candidate 13 using mutate_best
+
+================================================================================
+EVALUATING CANDIDATE 13
+{
+  "mobility_weight": 0.8984265967611642,
+  "material_weight": 12.919677698180744,
+  "position_weight": 1.7365575287029336,
+  "threat_weight": 4.66871720504408,
+  "stack_count_weight": 1.49875079907219,
+  "opp_elimination_weight": 18.829980152364495,
+  "endgame_pursuit_weight": 5.4059314051568705,
+  "material_diff_weight": 2.107903738439017
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=12.6s time_left=168.8s
+Game 02 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=21.2s time_left=160.1s
+Game 03 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=44.6s time_left=141.5s
+Game 04 vs greedy_eval_agent        BLUE DRAW  winner=DRAW                 dur=21.1s time_left=160.1s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=95.0s time_left=99.5s
+Game 06 vs minimax_depth2_agent     BLUE WIN   winner=candidate_13         dur=26.0s time_left=158.3s
+Game 07 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=105.5s time_left=90.5s
+Game 08 vs minimax_depth2_agent     BLUE WIN   winner=candidate_13         dur=26.9s time_left=157.4s
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=56.4s time_left=138.0s
+Game 10 vs minimax_depth3_agent     BLUE WIN   winner=candidate_13         dur=35.5s time_left=153.4s
+Game 11 vs minimax_depth3_agent     RED  WIN   winner=candidate_13         dur=72.2s time_left=124.6s
+Game 12 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=43.6s time_left=146.5s
+Game 13 vs minimax_agent            RED  WIN   winner=candidate_13         dur=65.1s time_left=164.4s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_13         dur=74.6s time_left=163.5s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_13         dur=92.2s time_left=157.5s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_13         dur=71.3s time_left=164.0s
+--------------------------------------------------------------------------------
+Candidate 13 summary: fitness=19.568, W=8, L=0, D=8, E=0, duration=863.8s
+--------------------------------------------------------------------------------
+
+Generating candidate 14 using random_sample
+
+================================================================================
+EVALUATING CANDIDATE 14
+{
+  "mobility_weight": 1.0391554960981975,
+  "material_weight": 11.004570579192292,
+  "position_weight": 1.9275091762931833,
+  "threat_weight": 6.3426800531068634,
+  "stack_count_weight": 1.3449720105270222,
+  "opp_elimination_weight": 15.112231544876506,
+  "endgame_pursuit_weight": 5.225929417634077,
+  "material_diff_weight": 2.4186455905867135
+}
+================================================================================
+Game 01 vs greedy_eval_agent        RED  DRAW  winner=DRAW                 dur=8.8s time_left=172.1s
+Game 02 vs greedy_eval_agent        BLUE WIN   winner=candidate_14         dur=7.0s time_left=173.7s
+Game 03 vs greedy_eval_agent        RED  WIN   winner=candidate_14         dur=5.9s time_left=174.7s
+Game 04 vs greedy_eval_agent        BLUE WIN   winner=candidate_14         dur=7.0s time_left=173.7s
+Game 05 vs minimax_depth2_agent     RED  DRAW  winner=DRAW                 dur=10.5s time_left=173.6s
+Game 06 vs minimax_depth2_agent     BLUE WIN   winner=candidate_14         dur=35.7s time_left=149.4s
+Game 07 vs minimax_depth2_agent     RED  WIN   winner=candidate_14         dur=101.0s time_left=109.8s
+Game 08 vs minimax_depth2_agent     BLUE ERROR winner=ERROR                dur=247.2s time_left=83.4s
+ERROR:
+Traceback (most recent call last):
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\tune_weights_random_search.py", line 354, in play_game
+    winner = await run_game(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\referee\run.py", line 41, in run_game
+    async for update in game(*players):
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\referee\game\__init__.py", line 137, in game
+    raise e
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\referee\game\__init__.py", line 107, in game
+    action: Action = await player.action()
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\tune_weights_random_search.py", line 139, in action
+    action = self.agent.action(time_remaining=self.time_remaining)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\minimax_depth2_agent\program.py", line 72, in action
+    score = self.minimax(
+            ^^^^^^^^^^^^^
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\minimax_depth2_agent\program.py", line 133, in minimax
+    score = self.minimax(depth - 1, alpha, beta)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jessi\AI_Project_PartB\AI_Project_PartB\minimax_depth2_agent\program.py", line 88, in minimax
+    raise TimeoutError()
+TimeoutError
+
+Game 09 vs minimax_depth3_agent     RED  DRAW  winner=DRAW                 dur=127.7s time_left=139.0s
+Game 10 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=45.5s time_left=164.3s
+Game 11 vs minimax_depth3_agent     RED  LOSS  winner=minimax_depth3_agent dur=170.4s time_left=109.8s
+Game 12 vs minimax_depth3_agent     BLUE DRAW  winner=DRAW                 dur=45.6s time_left=164.2s
+Game 13 vs minimax_agent            RED  DRAW  winner=DRAW                 dur=82.8s time_left=161.1s
+Game 14 vs minimax_agent            BLUE WIN   winner=candidate_14         dur=115.5s time_left=151.7s
+Game 15 vs minimax_agent            RED  WIN   winner=candidate_14         dur=122.3s time_left=150.8s
+Game 16 vs minimax_agent            BLUE WIN   winner=candidate_14         dur=122.0s time_left=151.0s
+--------------------------------------------------------------------------------
+Candidate 14 summary: fitness=-3.627, W=8, L=1, D=6, E=1, duration=1255.0s
+--------------------------------------------------------------------------------
+
+################################################################################
+FINAL BEST WEIGHTS
+################################################################################
+Best candidate: 8
+Fitness: 36.950
+W=13, L=0, D=3, E=0
+{
+  "mobility_weight": 0.8200463235713066,
+  "material_weight": 11.705611131416418,
+  "position_weight": 1.69490627284345,
+  "threat_weight": 5.054995903101893,
+  "stack_count_weight": 1.440859298461652,
+  "opp_elimination_weight": 20.876050126758507,
+  "endgame_pursuit_weight": 5.021513560092575,
+  "material_diff_weight": 2.1130494989893727
+}
+Saved JSON: tuning_results\best_weights2.json
+Saved Python snippet: tuning_results\best_weights_snippet2.py

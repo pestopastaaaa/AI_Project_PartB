@@ -11,7 +11,7 @@ This file demonstrates how to use the GA optimization system in different ways.
 # The agent automatically uses OPTIMAL_WEIGHTS from agent_weights.py:
 
 from negamax_agent.program import Agent
-from referee.game import PlayerColor
+from referee_modified.game import PlayerColor
 
 # Create agent - it automatically loads optimized weights
 agent = Agent(PlayerColor.RED)

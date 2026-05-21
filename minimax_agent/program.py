@@ -5,10 +5,10 @@ import time
 import copy
 import random
 
-from referee.game import PlayerColor, Coord, Direction, \
+from referee_modified.game import PlayerColor, Coord, Direction, \
     Action, PlaceAction, MoveAction, EatAction, CascadeAction
-from referee.game.board import Board
-from referee.game.constants import BOARD_N 
+from referee_modified.game.board import Board
+from referee_modified.game.constants import BOARD_N 
 
 
 class Agent:

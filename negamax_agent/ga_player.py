@@ -1,4 +1,4 @@
-from referee.game import Player, PlayerColor, Action
+from referee_modified.game import Player, PlayerColor, Action
 from program import Agent
 
 class GAPlayer(Player):

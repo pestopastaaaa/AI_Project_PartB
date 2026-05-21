@@ -4,11 +4,11 @@
 import time
 import random
 
-from referee.game import PlayerColor, Coord, Direction, \
+from referee_modified.game import PlayerColor, Coord, Direction, \
     Action, PlaceAction, MoveAction, EatAction, CascadeAction
-from referee.game.board import Board, GamePhase
-from referee.game.constants import BOARD_N, PLACEMENT_TURNS, MAX_TURNS, INITIAL_STACK_HEIGHT
-from referee.game.coord import CARDINAL_DIRECTIONS 
+from referee_modified.game.board import Board, GamePhase
+from referee_modified.game.constants import BOARD_N, PLACEMENT_TURNS, MAX_TURNS, INITIAL_STACK_HEIGHT
+from referee_modified.game.coord import CARDINAL_DIRECTIONS 
 from .bitboard import BitboardState
 from .agent_weights import OPTIMAL_WEIGHTS
 

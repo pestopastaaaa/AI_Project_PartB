@@ -16,7 +16,7 @@ from argparse import Namespace
 from pathlib import Path
 from traceback import format_tb
 
-from referee.server.game import RemoteGame
+from referee_modified.server.game import RemoteGame
 
 from .game import Player, PlayerColor
 from .log import LogStream, LogColor, LogLevel

@@ -1,7 +1,7 @@
-from referee.game import PlayerColor, Coord, Direction, \
+from referee_modified.game import PlayerColor, Coord, Direction, \
     Action, PlaceAction, MoveAction, EatAction, CascadeAction
-from referee.game.constants import BOARD_N, PLACEMENT_TURNS, MAX_TURNS, INITIAL_STACK_HEIGHT
-from referee.game.coord import CARDINAL_DIRECTIONS 
+from referee_modified.game.constants import BOARD_N, PLACEMENT_TURNS, MAX_TURNS, INITIAL_STACK_HEIGHT
+from referee_modified.game.coord import CARDINAL_DIRECTIONS 
 
 class BitboardState:
     """

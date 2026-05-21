@@ -13,7 +13,7 @@ import time
 import random
 from collections import OrderedDict
 
-from referee.game import (
+from referee_modified.game import (
     PlayerColor, 
     Coord,
     Action, 
@@ -22,9 +22,9 @@ from referee.game import (
     EatAction, 
     CascadeAction
 )
-from referee.game.board import Board
-from referee.game.constants import BOARD_N
-from referee.game.coord import CARDINAL_DIRECTIONS 
+from referee_modified.game.board import Board
+from referee_modified.game.constants import BOARD_N
+from referee_modified.game.coord import CARDINAL_DIRECTIONS 
 from .bitboard import BitboardState
 
 
@@ -81,6 +81,10 @@ class Agent:
             "material_weight": 13.0,
             "position_weight": 1.8,
             "threat_weight": 7.8,
+            "stack_count_weight": 2.0,
+            "opp_elimination_weight": 15.0,
+            "endgame_pursuit_weight": 6.0,
+            "material_diff_weight": 2.0,
         }
 
         # Transposition Table: stores previously evaluated game states keyed by zobrist hash
@@ -139,15 +143,44 @@ class Agent:
         current_hash = self._get_zobrist_hash(bit_state, is_red)
 
         # 3. TIME MANAGEMENT SETUP
-        # read the actual time remaining from the referee and default to 180 if not found
+        # each player has 180 seconds total
+        # the game has at most 300 play turns total, not counting 8 placement turns
         total_time_left = referee.get("time_remaining", 180.0)
 
-        # Allocate a safe fraction for this turn.
+        # turn count doesn't include placement turns, so play turns start after 8 placements
+        play_turns_so_far = max(0, self.board.turn_count - 8)
+
+        # maximum play turns remaining in the whole game
+        remaining_play_turns = max(1, 300 - play_turns_so_far)
+
+        # roughly hald of the remaining play turns will be ours
+        estimated_my_remaining_moves = max(8, remaining_play_turns // 2)
+
+        # average safe budget per future move
+        averadge_budget = total_time_left / estimated_my_remaining_moves
+
+        # spend less than the average so we keep a reserve
+        allocated = averadge_budget * 0.70
+
+        # absolute cap so we don't burn too much in long games
+        allocated = min(allocated, 1.35)
+
+        # in very late sparse endgames, allow slightly more time, but still keep it bounded
+        total_stacks_for_time = sum(
+            1 for cell in self.board._state.values()
+            if not cell.is_empty
+        )
+
+        if total_stacks_for_time <= 6:
+            allocated = min(averadge_budget * 0.85, 1.60)
+        
+        # emergency lower bound
+        allocated = max(0.04, allocated)
+
         # Soft limit: stop starting new iterative-deepening depths.
         # Hard limit: emergency cutoff inside the search.
-        allocated = max(0.05, min(3.0, total_time_left * 0.05))
-        self.soft_time_limit = max(0.03, allocated * 0.85)
-        self.hard_time_limit = max(0.04, allocated * 0.97)
+        self.soft_time_limit = max(0.03, allocated * 0.80)
+        self.hard_time_limit = max(0.04, allocated * 0.93)
 
         # Compatibility for older helpers: treat turn_time_limit as hard limit.
         self.turn_time_limit = self.hard_time_limit
@@ -181,8 +214,9 @@ class Agent:
         elif total_stacks > 6:
             max_reasonable_depth = 10
         # endgame: search exhaustively for the win/loss
+        # decreased a bit, because end game can also be searching too much if its a sparse board
         else:
-            max_reasonable_depth = 24
+            max_reasonable_depth = 14
 
         try:
             # iterative deepening: keep searching deeper until timeout
@@ -269,12 +303,12 @@ class Agent:
         static = self._evaluate_bitboard(bit_state, is_red_turn)
 
         if static > 80:
-            return -120.0
+            return -180.0
 
         if static < -80:
             return 80.0
 
-        return -5.0
+        return -15.0
 
     def _tt_lookup(self, current_hash, depth, alpha, beta):
         """
@@ -395,7 +429,7 @@ class Agent:
         # If this position has appeared twice in real play history, reaching it
         # in search would make the third occurrence and immediately draw.
         if self._is_repetition_draw(current_hash):
-            return 0
+            return self._draw_value(bit_state, is_red_turn)
 
         # 2. TRANSPOSITION TABLE LOOKUP
         # Must happen after repetition check because repetition depends on
@@ -406,7 +440,7 @@ class Agent:
 
         # 2.5 OTHER DRAW TERMINALS, e.g. stalemate if reported here.
         if terminal_result is True:
-            return 0
+            return self._draw_value(bit_state, is_red_turn)
 
         # 3. DEPTH LIMIT (LEAF NODE EVALUATION)
         if depth == 0:
@@ -423,7 +457,7 @@ class Agent:
 
         # no legal moves = stalemate = draw
         if not moves:
-            return 0 
+            return self._draw_value(bit_state, is_red_turn)
 
         # Initialize killer moves list for this depth if needed
         if depth not in self.killer_moves:
@@ -860,6 +894,11 @@ class Agent:
         2. Material: Stack height = power (bigger stacks are stronger)
         3. Position: Central control bonus (center squares have strategic value)
         4. Threat: Small stacks (height=1) are vulnerable to being eaten
+
+        Added small endgame conversion features:
+        - if ahead in sparse positions, chase enemy stacks
+        - reward reducing opponent stack count
+        - avoid being too draw-passive in endgames
         
         Uses optimized weights from OPTIMAL_WEIGHTS (set via agent_weights.py).
         
@@ -875,6 +914,15 @@ class Agent:
         # Count legal moves: more options = better position for tactical flexibility
         my_moves = self._count_legal_moves(bit_state, is_red_turn)
         score = my_moves * self._evaluation_weights['mobility_weight']
+
+        my_material = 0
+        opp_material = 0
+
+        my_stacks = 0
+        opp_stacks = 0
+
+        my_coords = []
+        opp_coords = []
         
         # 2. EVALUATE ALL PIECES
         # Iterate through all 64 squares of the board
@@ -907,6 +955,51 @@ class Agent:
             # Height-1 stacks can be eaten by any opponent stack
             if height == 1:
                 score -= multiplier * self._evaluation_weights['threat_weight']
+
+            # 2d. ENDGAME CONVERSION: In sparse positions, material reduction can be good
+            if is_my_piece:
+                my_material += height
+                my_stacks += 1
+                my_coords.append((r, c))
+            else:
+                opp_material += height
+                opp_stacks += 1
+                opp_coords.append((r, c))
+        
+        material_diff = my_material - opp_material
+        stack_diff = my_stacks - opp_stacks
+        total_stacks = my_stacks + opp_stacks
+
+        # mild stack count pressure
+        # this helps convert games without making the agent over-fragment
+        score += stack_diff * self._evaluation_weights['stack_count_weight']
+
+        # opponent elimination pressure
+        # smaller opponent stack count should feel increasingly good
+        if opp_stacks > 0:
+            score += self._evaluation_weights['opp_elimination_weight'] / opp_stacks
+        
+        # endgame conversion/pursuit
+        # if we are ahead in a sparse position, chase enemy stacks more aggressively
+        # actively close distance to enemy stacks
+        if total_stacks <= 8 and material_diff > 0 and my_coords and opp_coords:
+            min_dist = min(
+                abs(mr - or_) + abs(mc - oc)
+                for mr, mc in my_coords
+                for or_, oc in opp_coords
+            )
+
+            # closer is better when we are ahead
+            score += max(0, 8 - min_dist) * self._evaluation_weights['endgame_pursuit_weight'] * 5
+            
+            # if opponent is down to 1-2 stacks, push harder
+            if opp_stacks <= 2:
+                score += (3 - opp_stacks) * self._evaluation_weights['endgame_pursuit_weight'] * 5
+                score += max(0, 8 - min_dist) * self._evaluation_weights['endgame_pursuit_weight'] * 2
+
+        # if we are ahead materially preserve that lead because turn limit can also produce a win by token count
+        if material_diff > 0:
+            score += material_diff * self._evaluation_weights['material_diff_weight']
 
         return score 
     

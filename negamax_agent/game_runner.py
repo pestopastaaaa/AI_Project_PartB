@@ -5,17 +5,17 @@ import sys
 import os
 from multiprocessing import Pool
 from typing import Literal
-import referee
+import referee_modified
 import asyncio
 
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from referee.game import PlayerColor
-from referee.game.board import Board
+from referee_modified.game import PlayerColor
+from referee_modified.game.board import Board
 from negamax_agent.program import Agent as NegamaxAgent
-from referee.game.constants import MAX_TURNS, PLACEMENT_TURNS
-from referee.run import run_game
+from referee_modified.game.constants import MAX_TURNS, PLACEMENT_TURNS
+from referee_modified.run import run_game
 from ga_player import GAPlayer
 
 async def play_single_game_async(candidate_weights, baseline_weights, candidate_color):

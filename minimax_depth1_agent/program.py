@@ -5,7 +5,7 @@ import copy
 import time
 import random
 
-from referee.game import (
+from referee_modified.game import (
     PlayerColor,
     Coord,
     Direction,
@@ -16,8 +16,8 @@ from referee.game import (
     CascadeAction,
 )
 
-from referee.game.board import Board
-from referee.game.constants import BOARD_N
+from referee_modified.game.board import Board
+from referee_modified.game.constants import BOARD_N
 
 
 FIXED_DEPTH = 1
