@@ -20,24 +20,24 @@
     "material_diff_raw": 24.0
   },
   "scaled_linear_weights": {
-    "mobility_raw": 0.05758556643617725,
-    "material_raw": 1.1911727604295441,
-    "position_raw": 0.622398440063809,
-    "threat_raw": 0.4676340219975913,
-    "stack_count_raw": 0.7727123555843102,
-    "opp_elimination_raw": -0.22326495548486971,
-    "endgame_pursuit_raw": 0.83917166699055,
-    "material_diff_raw": 0.3671536606029461
+    "mobility_raw": 0.22499484609282,
+    "material_raw": 1.0910373416505488,
+    "position_raw": 0.6791889681264336,
+    "threat_raw": 0.8318583180691311,
+    "stack_count_raw": 0.27500451715314994,
+    "opp_elimination_raw": -0.4472134849443555,
+    "endgame_pursuit_raw": 1.3117512857689384,
+    "material_diff_raw": 0.25705613368301833
   },
   "raw_feature_coefficients": {
-    "mobility_raw": 0.0014396391609044312,
-    "material_raw": 0.049632198351231005,
-    "position_raw": 0.07779980500797612,
-    "threat_raw": 0.05845425274969891,
-    "stack_count_raw": 0.09658904444803877,
-    "opp_elimination_raw": -0.22326495548486971,
-    "endgame_pursuit_raw": 0.010489645837381874,
-    "material_diff_raw": 0.01529806919178942
+    "mobility_raw": 0.0056248711523205,
+    "material_raw": 0.04545988923543953,
+    "position_raw": 0.0848986210158042,
+    "threat_raw": 0.10398228975864139,
+    "stack_count_raw": 0.03437556464414374,
+    "opp_elimination_raw": -0.4472134849443555,
+    "endgame_pursuit_raw": 0.01639689107211173,
+    "material_diff_raw": 0.01071067223679243
   },
   "base_agent_weights": {
     "mobility_weight": 0.7,
@@ -50,7 +50,7 @@
     "material_diff_weight": 2.0
   },
   "converted_agent_weights": {
-    "mobility_weight": 0.7251936853158275,
+    "mobility_weight": 0.7984352451656086,
     "material_weight": 17.55,
     "position_weight": 2.43,
     "threat_weight": 10.530000000000001,

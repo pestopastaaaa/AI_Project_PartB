@@ -1,5 +1,5 @@
 OPTIMAL_WEIGHTS = {
-    "mobility_weight": 0.7251936853158275,
+    "mobility_weight": 0.7984352451656086,
     "material_weight": 17.55,
     "position_weight": 2.43,
     "threat_weight": 10.530000000000001,

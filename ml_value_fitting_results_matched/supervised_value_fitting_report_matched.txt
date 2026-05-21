@@ -1,58 +1,85 @@
 SUPERVISED VALUE FITTING FROM SELF-PLAY STATES
-Agent module: agent_pvs_aspiration_timed_drawaware
-Self-play games: 30
+Agent module: agent_pvs_aspiration_timed_drawaware_tuned
+Self-play games: 5
 Random placement wrapper: True
 State sample every: 2
 Max states per game: 120
 Features match current _evaluate_bitboard() weighted terms.
 ================================================================================
-Game 001: winner=BLUE_AGENT, stored_states=88
-Game 002: winner=DRAW, stored_states=6
-Game 003: winner=DRAW, stored_states=87
-Game 004: winner=DRAW, stored_states=98
-Game 005: winner=RED_AGENT, stored_states=63
-Game 006: winner=DRAW, stored_states=30
-Game 007: winner=DRAW, stored_states=10
-Game 008: winner=DRAW, stored_states=24
-Game 009: winner=DRAW, stored_states=150
-Game 010: winner=RED_AGENT, stored_states=43
-Game 011: winner=DRAW, stored_states=9
-Game 012: winner=DRAW, stored_states=6
-Game 013: winner=DRAW, stored_states=12
-Game 014: winner=DRAW, stored_states=20
-Game 015: winner=DRAW, stored_states=12
-Game 016: winner=RED_AGENT, stored_states=64
-Game 017: winner=DRAW, stored_states=6
-Game 018: winner=RED_AGENT, stored_states=30
-Game 019: winner=RED_AGENT, stored_states=57
-Game 020: winner=DRAW, stored_states=7
-Game 021: winner=DRAW, stored_states=48
-Game 022: winner=DRAW, stored_states=5
-Game 023: winner=DRAW, stored_states=6
-Game 024: winner=DRAW, stored_states=5
-Game 025: winner=RED_AGENT, stored_states=32
-Game 026: winner=RED_AGENT, stored_states=77
-Game 027: winner=DRAW, stored_states=74
-Game 028: winner=DRAW, stored_states=10
-Game 029: winner=RED_AGENT, stored_states=30
-Game 030: winner=DRAW, stored_states=10
+Game 001: winner=BLUE_AGENT, stored_states=56
+Game 002: winner=BLUE_AGENT, stored_states=84
+Game 003: winner=BLUE_AGENT, stored_states=112
+Game 004: winner=RED_AGENT, stored_states=47
+Game 005: winner=BLUE_AGENT, stored_states=110
 ================================================================================
-Collected dataset rows: 1119
+Collecting candidate-vs-opponent training games...
+Opponents: ['greedy_eval_agent', 'minimax_depth2_agent', 'minimax_depth3_agent']
+================================================================================
+Opponent game 006: candidate=RED, opponent=greedy_eval_agent, winner=CANDIDATE_RED, stored_states=9
+Opponent game 007: candidate=BLUE, opponent=greedy_eval_agent, winner=DRAW, stored_states=21
+Opponent game 008: candidate=RED, opponent=greedy_eval_agent, winner=DRAW, stored_states=5
+Opponent game 009: candidate=BLUE, opponent=greedy_eval_agent, winner=CANDIDATE_BLUE, stored_states=11
+Opponent game 010: candidate=RED, opponent=greedy_eval_agent, winner=CANDIDATE_RED, stored_states=10
+Opponent game 011: candidate=BLUE, opponent=greedy_eval_agent, winner=DRAW, stored_states=3
+Opponent game 012: candidate=RED, opponent=greedy_eval_agent, winner=CANDIDATE_RED, stored_states=14
+Opponent game 013: candidate=BLUE, opponent=greedy_eval_agent, winner=CANDIDATE_BLUE, stored_states=4
+Opponent game 014: candidate=RED, opponent=greedy_eval_agent, winner=DRAW, stored_states=4
+Opponent game 015: candidate=BLUE, opponent=greedy_eval_agent, winner=DRAW, stored_states=35
+Opponent game 016: candidate=RED, opponent=greedy_eval_agent, winner=CANDIDATE_RED, stored_states=5
+Opponent game 017: candidate=BLUE, opponent=greedy_eval_agent, winner=CANDIDATE_BLUE, stored_states=3
+Opponent game 018: candidate=RED, opponent=greedy_eval_agent, winner=CANDIDATE_RED, stored_states=10
+Opponent game 019: candidate=BLUE, opponent=greedy_eval_agent, winner=CANDIDATE_BLUE, stored_states=4
+Opponent game 020: candidate=RED, opponent=greedy_eval_agent, winner=CANDIDATE_RED, stored_states=10
+Opponent game 021: candidate=BLUE, opponent=greedy_eval_agent, winner=DRAW, stored_states=14
+Opponent game 022: candidate=RED, opponent=minimax_depth2_agent, winner=DRAW, stored_states=15
+Opponent game 023: candidate=BLUE, opponent=minimax_depth2_agent, winner=CANDIDATE_BLUE, stored_states=37
+Opponent game 024: candidate=RED, opponent=minimax_depth2_agent, winner=DRAW, stored_states=21
+Opponent game 025: candidate=BLUE, opponent=minimax_depth2_agent, winner=DRAW, stored_states=18
+Opponent game 026: candidate=RED, opponent=minimax_depth2_agent, winner=CANDIDATE_RED, stored_states=23
+Opponent game 027: candidate=BLUE, opponent=minimax_depth2_agent, winner=DRAW, stored_states=22
+Opponent game 028: candidate=RED, opponent=minimax_depth2_agent, winner=DRAW, stored_states=6
+Opponent game 029: candidate=BLUE, opponent=minimax_depth2_agent, winner=DRAW, stored_states=7
+Opponent game 030: candidate=RED, opponent=minimax_depth2_agent, winner=DRAW, stored_states=8
+Opponent game 031: candidate=BLUE, opponent=minimax_depth2_agent, winner=CANDIDATE_BLUE, stored_states=54
+Opponent game 032: candidate=RED, opponent=minimax_depth2_agent, winner=DRAW, stored_states=5
+Opponent game 033: candidate=BLUE, opponent=minimax_depth2_agent, winner=DRAW, stored_states=4
+Opponent game 034: candidate=RED, opponent=minimax_depth2_agent, winner=DRAW, stored_states=20
+Opponent game 035: candidate=BLUE, opponent=minimax_depth2_agent, winner=DRAW, stored_states=5
+Opponent game 036: candidate=RED, opponent=minimax_depth2_agent, winner=DRAW, stored_states=9
+Opponent game 037: candidate=BLUE, opponent=minimax_depth2_agent, winner=DRAW, stored_states=11
+Opponent game 038: candidate=RED, opponent=minimax_depth3_agent, winner=CANDIDATE_RED, stored_states=23
+Opponent game 039: candidate=BLUE, opponent=minimax_depth3_agent, winner=CANDIDATE_BLUE, stored_states=23
+Opponent game 040: candidate=RED, opponent=minimax_depth3_agent, winner=DRAW, stored_states=30
+Opponent game 041: candidate=BLUE, opponent=minimax_depth3_agent, winner=CANDIDATE_BLUE, stored_states=74
+Opponent game 042: candidate=RED, opponent=minimax_depth3_agent, winner=CANDIDATE_RED, stored_states=24
+Opponent game 043: candidate=BLUE, opponent=minimax_depth3_agent, winner=DRAW, stored_states=13
+Opponent game 044: candidate=RED, opponent=minimax_depth3_agent, winner=DRAW, stored_states=18
+Opponent game 045: candidate=BLUE, opponent=minimax_depth3_agent, winner=CANDIDATE_BLUE, stored_states=49
+Opponent game 046: candidate=RED, opponent=minimax_depth3_agent, winner=OPPONENT_BLUE, stored_states=75
+Opponent game 047: candidate=BLUE, opponent=minimax_depth3_agent, winner=DRAW, stored_states=35
+Opponent game 048: candidate=RED, opponent=minimax_depth3_agent, winner=OPPONENT_BLUE, stored_states=75
+Opponent game 049: candidate=BLUE, opponent=minimax_depth3_agent, winner=DRAW, stored_states=7
+Opponent game 050: candidate=RED, opponent=minimax_depth3_agent, winner=DRAW, stored_states=32
+Opponent game 051: candidate=BLUE, opponent=minimax_depth3_agent, winner=CANDIDATE_BLUE, stored_states=41
+Opponent game 052: candidate=RED, opponent=minimax_depth3_agent, winner=CANDIDATE_RED, stored_states=39
+Opponent game 053: candidate=BLUE, opponent=minimax_depth3_agent, winner=CANDIDATE_BLUE, stored_states=23
+================================================================================
+Collected dataset rows: 1417
 Training matched linear value model...
 Training complete.
 
 Scaled learned feature weights:
-  mobility_raw                 0.05758557
-  material_raw                 1.19117276
-  position_raw                 0.62239844
-  threat_raw                   0.46763402
-  stack_count_raw              0.77271236
-  opp_elimination_raw          -0.22326496
-  endgame_pursuit_raw          0.83917167
-  material_diff_raw            0.36715366
+  mobility_raw                 0.22499485
+  material_raw                 1.09103734
+  position_raw                 0.67918897
+  threat_raw                   0.83185832
+  stack_count_raw              0.27500452
+  opp_elimination_raw          -0.44721348
+  endgame_pursuit_raw          1.31175129
+  material_diff_raw            0.25705613
 
 Converted candidate agent weights:
-  mobility_weight              0.725194
+  mobility_weight              0.798435
   material_weight              17.550000
   position_weight              2.430000
   threat_weight                10.530000
@@ -65,4 +92,4 @@ Dataset CSV: ml_value_fitting_results_matched/selfplay_value_dataset_matched.csv
 Training CSV: ml_value_fitting_results_matched/training_log_matched.csv
 Weights JSON: ml_value_fitting_results_matched/learned_linear_weights_matched.json
 Weights snippet: ml_value_fitting_results_matched/learned_weights_snippet_matched.py
-Elapsed: 2575.3s
+Elapsed: 3987.7s

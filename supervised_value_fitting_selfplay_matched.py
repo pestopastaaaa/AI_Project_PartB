@@ -18,7 +18,7 @@ from referee.run import run_game
 # CONFIG
 # ============================================================
 
-AGENT_MODULE = "agent_pvs_aspiration_timed_drawaware"
+AGENT_MODULE = "agent_pvs_aspiration_timed_drawaware_tuned"
 
 RESULTS_DIR = Path("ml_value_fitting_results_matched")
 DATASET_CSV = RESULTS_DIR / "selfplay_value_dataset_matched.csv"
@@ -27,7 +27,7 @@ WEIGHTS_JSON = RESULTS_DIR / "learned_linear_weights_matched.json"
 WEIGHTS_SNIPPET = RESULTS_DIR / "learned_weights_snippet_matched.py"
 REPORT_TXT = RESULTS_DIR / "supervised_value_fitting_report_matched.txt"
 
-NUM_SELFPLAY_GAMES = 30
+NUM_SELFPLAY_GAMES = 5
 USE_RANDOM_PLACEMENT_WRAPPER = True
 
 STATE_SAMPLE_EVERY = 2
@@ -38,8 +38,18 @@ LEARNING_RATE = 0.04
 L2_REGULARISATION = 0.001
 
 WIN_TARGET = 1.0
-DRAW_TARGET = 0.0
+# draw is mildly bad
+DRAW_TARGET = -0.5
 LOSS_TARGET = -1.0
+
+TRAINING_OPPONENTS = [
+    "greedy_eval_agent",
+    "minimax_depth2_agent",
+    "minimax_depth3_agent",
+]
+
+NUM_GAMES_PER_OPPONENT = 8
+USE_OPPONENT_GAMES = True
 
 
 # ============================================================
@@ -362,6 +372,132 @@ class RecordingPlayer(Player):
     def __str__(self):
         return self.label
 
+class RecordingCandidatePlayer(Player):
+    def __init__(
+        self,
+        color: PlayerColor,
+        agent_cls,
+        label: str,
+        recorder: list[StoredState],
+        game_id: int,
+        random_placement: bool,
+        seed: int,
+    ):
+        super().__init__(color)
+        self.agent = agent_cls(color)
+        self.label = label
+        self.recorder = recorder
+        self.game_id = game_id
+        self.random_placement = random_placement
+        self.rng = random.Random(seed)
+
+        self.ply_counter = 0
+        self.stored_this_game = 0
+
+    async def action(self) -> Action:
+        if (
+            self.agent.board.phase.value != 0
+            and self.ply_counter % STATE_SAMPLE_EVERY == 0
+            and self.stored_this_game < MAX_STATES_PER_GAME
+        ):
+            features = extract_matched_eval_features(self.agent.board, self.color)
+
+            self.recorder.append(
+                StoredState(
+                    game_id=self.game_id,
+                    ply=self.ply_counter,
+                    perspective=self.color.name,
+                    features=features,
+                )
+            )
+
+            self.stored_this_game += 1
+
+        self.ply_counter += 1
+
+        if self.random_placement and self.agent.board.phase.value == 0:
+            if hasattr(self.agent, "_get_placement_moves"):
+                moves = self.agent._get_placement_moves()
+                if moves:
+                    return self.rng.choice(moves)
+
+        return self.agent.action(time_remaining=180.0)
+
+    async def update(self, color: PlayerColor, action: Action):
+        self.agent.update(color, action)
+
+    def __str__(self):
+        return self.label
+
+
+class PlainOpponentPlayer(Player):
+    def __init__(self, color: PlayerColor, agent_cls, label: str):
+        super().__init__(color)
+        self.agent = agent_cls(color)
+        self.label = label
+
+    async def action(self) -> Action:
+        return self.agent.action(time_remaining=180.0)
+
+    async def update(self, color: PlayerColor, action: Action):
+        self.agent.update(color, action)
+
+    def __str__(self):
+        return self.label
+
+async def run_candidate_vs_opponent_game(
+    game_id: int,
+    seed: int,
+    opponent_module: str,
+    candidate_as_red: bool,
+) -> tuple[list[StoredState], str]:
+    candidate_cls = load_agent_class(AGENT_MODULE)
+    opponent_cls = load_agent_class(opponent_module)
+
+    stored_states: list[StoredState] = []
+
+    if candidate_as_red:
+        red = RecordingCandidatePlayer(
+            PlayerColor.RED,
+            candidate_cls,
+            label="CANDIDATE_RED",
+            recorder=stored_states,
+            game_id=game_id,
+            random_placement=USE_RANDOM_PLACEMENT_WRAPPER,
+            seed=seed + 1,
+        )
+
+        blue = PlainOpponentPlayer(
+            PlayerColor.BLUE,
+            opponent_cls,
+            label="OPPONENT_BLUE",
+        )
+
+    else:
+        red = PlainOpponentPlayer(
+            PlayerColor.RED,
+            opponent_cls,
+            label="OPPONENT_RED",
+        )
+
+        blue = RecordingCandidatePlayer(
+            PlayerColor.BLUE,
+            candidate_cls,
+            label="CANDIDATE_BLUE",
+            recorder=stored_states,
+            game_id=game_id,
+            random_placement=USE_RANDOM_PLACEMENT_WRAPPER,
+            seed=seed + 2,
+        )
+
+    winner = await run_game(players=[red, blue], event_handlers=[])
+
+    if winner is None:
+        winner_label = "DRAW"
+    else:
+        winner_label = winner.label
+
+    return stored_states, winner_label
 
 async def run_selfplay_game(game_id: int, seed: int) -> tuple[list[StoredState], str]:
     agent_cls = load_agent_class(AGENT_MODULE)
@@ -403,13 +539,19 @@ async def run_selfplay_game(game_id: int, seed: int) -> tuple[list[StoredState],
 # ============================================================
 
 def target_for_state(state: StoredState, winner_label: str) -> float:
+    """
+    Label a stored board state from that state's player's perspective.
+
+    Since the assignment rewards wins, draws are treated as mildly bad,
+    not neutral.
+    """
     if winner_label == "DRAW":
         return DRAW_TARGET
 
-    if state.perspective == "RED" and winner_label == "RED_AGENT":
+    if state.perspective == "RED" and winner_label in ("RED_AGENT", "CANDIDATE_RED"):
         return WIN_TARGET
 
-    if state.perspective == "BLUE" and winner_label == "BLUE_AGENT":
+    if state.perspective == "BLUE" and winner_label in ("BLUE_AGENT", "CANDIDATE_BLUE"):
         return WIN_TARGET
 
     return LOSS_TARGET
@@ -652,6 +794,10 @@ async def main():
 
     start = time.time()
 
+    # ========================================================
+    # 1. SELF-PLAY DATA COLLECTION
+    # ========================================================
+
     for game_id in range(1, NUM_SELFPLAY_GAMES + 1):
         seed = 1_000_000 + game_id
 
@@ -682,6 +828,81 @@ async def main():
             dataset_rows.append(row)
 
         save_dataset(dataset_rows)
+
+    # ========================================================
+    # 2. CANDIDATE VS BENCHMARK OPPONENT DATA COLLECTION
+    # ========================================================
+    # Put the opponent-game block here, after self-play collection
+    # and before the empty-dataset check/training step.
+
+    if USE_OPPONENT_GAMES:
+        log("=" * 80)
+        log("Collecting candidate-vs-opponent training games...")
+        log(f"Opponents: {TRAINING_OPPONENTS}")
+        log("=" * 80)
+
+        opponent_game_id = NUM_SELFPLAY_GAMES + 1
+
+        for opponent in TRAINING_OPPONENTS:
+            for game_num in range(1, NUM_GAMES_PER_OPPONENT + 1):
+                for candidate_as_red in (True, False):
+                    seed = (
+                        2_000_000
+                        + opponent_game_id * 100
+                        + TRAINING_OPPONENTS.index(opponent) * 10
+                        + (0 if candidate_as_red else 1)
+                    )
+
+                    try:
+                        states, winner = await run_candidate_vs_opponent_game(
+                            game_id=opponent_game_id,
+                            seed=seed,
+                            opponent_module=opponent,
+                            candidate_as_red=candidate_as_red,
+                        )
+                    except Exception as e:
+                        log(
+                            f"Opponent game {opponent_game_id} "
+                            f"vs {opponent} ERROR: {repr(e)}"
+                        )
+                        opponent_game_id += 1
+                        continue
+
+                    colour = "RED" if candidate_as_red else "BLUE"
+
+                    log(
+                        f"Opponent game {opponent_game_id:03d}: "
+                        f"candidate={colour}, opponent={opponent}, "
+                        f"winner={winner}, stored_states={len(states)}"
+                    )
+
+                    for state in states:
+                        target = target_for_state(state, winner)
+                        baseline_eval = evaluate_with_weights(
+                            state.features,
+                            BASE_AGENT_WEIGHTS,
+                        )
+
+                        row = {
+                            "game_id": state.game_id,
+                            "ply": state.ply,
+                            "perspective": state.perspective,
+                            "winner": winner,
+                            "target": target,
+                            "baseline_eval_score": baseline_eval,
+                        }
+
+                        for name in FEATURE_NAMES:
+                            row[name] = state.features[name]
+
+                        dataset_rows.append(row)
+
+                    save_dataset(dataset_rows)
+                    opponent_game_id += 1
+
+    # ========================================================
+    # 3. TRAINING
+    # ========================================================
 
     if not dataset_rows:
         raise RuntimeError("No dataset rows collected. Check self-play/game runner.")
@@ -717,7 +938,6 @@ async def main():
     print(json.dumps(converted, indent=2))
     print(f"\nSaved to: {WEIGHTS_SNIPPET}")
     print("IMPORTANT: benchmark these before using them in your final agent.")
-
 
 if __name__ == "__main__":
     asyncio.run(main())
