@@ -1,0 +1,68 @@
+SUPERVISED VALUE FITTING FROM SELF-PLAY STATES
+Agent module: agent_pvs_aspiration_timed_drawaware
+Self-play games: 30
+Random placement wrapper: True
+State sample every: 2
+Max states per game: 120
+Features match current _evaluate_bitboard() weighted terms.
+================================================================================
+Game 001: winner=BLUE_AGENT, stored_states=88
+Game 002: winner=DRAW, stored_states=6
+Game 003: winner=DRAW, stored_states=87
+Game 004: winner=DRAW, stored_states=98
+Game 005: winner=RED_AGENT, stored_states=63
+Game 006: winner=DRAW, stored_states=30
+Game 007: winner=DRAW, stored_states=10
+Game 008: winner=DRAW, stored_states=24
+Game 009: winner=DRAW, stored_states=150
+Game 010: winner=RED_AGENT, stored_states=43
+Game 011: winner=DRAW, stored_states=9
+Game 012: winner=DRAW, stored_states=6
+Game 013: winner=DRAW, stored_states=12
+Game 014: winner=DRAW, stored_states=20
+Game 015: winner=DRAW, stored_states=12
+Game 016: winner=RED_AGENT, stored_states=64
+Game 017: winner=DRAW, stored_states=6
+Game 018: winner=RED_AGENT, stored_states=30
+Game 019: winner=RED_AGENT, stored_states=57
+Game 020: winner=DRAW, stored_states=7
+Game 021: winner=DRAW, stored_states=48
+Game 022: winner=DRAW, stored_states=5
+Game 023: winner=DRAW, stored_states=6
+Game 024: winner=DRAW, stored_states=5
+Game 025: winner=RED_AGENT, stored_states=32
+Game 026: winner=RED_AGENT, stored_states=77
+Game 027: winner=DRAW, stored_states=74
+Game 028: winner=DRAW, stored_states=10
+Game 029: winner=RED_AGENT, stored_states=30
+Game 030: winner=DRAW, stored_states=10
+================================================================================
+Collected dataset rows: 1119
+Training matched linear value model...
+Training complete.
+
+Scaled learned feature weights:
+  mobility_raw                 0.05758557
+  material_raw                 1.19117276
+  position_raw                 0.62239844
+  threat_raw                   0.46763402
+  stack_count_raw              0.77271236
+  opp_elimination_raw          -0.22326496
+  endgame_pursuit_raw          0.83917167
+  material_diff_raw            0.36715366
+
+Converted candidate agent weights:
+  mobility_weight              0.725194
+  material_weight              17.550000
+  position_weight              2.430000
+  threat_weight                10.530000
+  stack_count_weight           2.700000
+  opp_elimination_weight       10.500000
+  endgame_pursuit_weight       8.100000
+  material_diff_weight         2.700000
+
+Dataset CSV: ml_value_fitting_results_matched/selfplay_value_dataset_matched.csv
+Training CSV: ml_value_fitting_results_matched/training_log_matched.csv
+Weights JSON: ml_value_fitting_results_matched/learned_linear_weights_matched.json
+Weights snippet: ml_value_fitting_results_matched/learned_weights_snippet_matched.py
+Elapsed: 2575.3s

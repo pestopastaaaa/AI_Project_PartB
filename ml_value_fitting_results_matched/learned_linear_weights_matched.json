@@ -1,0 +1,62 @@
+{
+  "feature_names": [
+    "mobility_raw",
+    "material_raw",
+    "position_raw",
+    "threat_raw",
+    "stack_count_raw",
+    "opp_elimination_raw",
+    "endgame_pursuit_raw",
+    "material_diff_raw"
+  ],
+  "feature_scales": {
+    "mobility_raw": 40.0,
+    "material_raw": 24.0,
+    "position_raw": 8.0,
+    "threat_raw": 8.0,
+    "stack_count_raw": 8.0,
+    "opp_elimination_raw": 1.0,
+    "endgame_pursuit_raw": 80.0,
+    "material_diff_raw": 24.0
+  },
+  "scaled_linear_weights": {
+    "mobility_raw": 0.05758556643617725,
+    "material_raw": 1.1911727604295441,
+    "position_raw": 0.622398440063809,
+    "threat_raw": 0.4676340219975913,
+    "stack_count_raw": 0.7727123555843102,
+    "opp_elimination_raw": -0.22326495548486971,
+    "endgame_pursuit_raw": 0.83917166699055,
+    "material_diff_raw": 0.3671536606029461
+  },
+  "raw_feature_coefficients": {
+    "mobility_raw": 0.0014396391609044312,
+    "material_raw": 0.049632198351231005,
+    "position_raw": 0.07779980500797612,
+    "threat_raw": 0.05845425274969891,
+    "stack_count_raw": 0.09658904444803877,
+    "opp_elimination_raw": -0.22326495548486971,
+    "endgame_pursuit_raw": 0.010489645837381874,
+    "material_diff_raw": 0.01529806919178942
+  },
+  "base_agent_weights": {
+    "mobility_weight": 0.7,
+    "material_weight": 13.0,
+    "position_weight": 1.8,
+    "threat_weight": 7.8,
+    "stack_count_weight": 2.0,
+    "opp_elimination_weight": 15.0,
+    "endgame_pursuit_weight": 6.0,
+    "material_diff_weight": 2.0
+  },
+  "converted_agent_weights": {
+    "mobility_weight": 0.7251936853158275,
+    "material_weight": 17.55,
+    "position_weight": 2.43,
+    "threat_weight": 10.530000000000001,
+    "stack_count_weight": 2.7,
+    "opp_elimination_weight": 10.5,
+    "endgame_pursuit_weight": 8.100000000000001,
+    "material_diff_weight": 2.7
+  }
+}
