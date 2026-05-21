@@ -13,7 +13,7 @@ import time
 import random
 from collections import OrderedDict
 
-from referee_modified.game import (
+from referee.game import (
     PlayerColor, 
     Coord,
     Action, 
@@ -22,9 +22,9 @@ from referee_modified.game import (
     EatAction, 
     CascadeAction
 )
-from referee_modified.game.board import Board
-from referee_modified.game.constants import BOARD_N
-from referee_modified.game.coord import CARDINAL_DIRECTIONS 
+from referee.game.board import Board
+from referee.game.constants import BOARD_N
+from referee.game.coord import CARDINAL_DIRECTIONS 
 from .bitboard import BitboardState
 
 
